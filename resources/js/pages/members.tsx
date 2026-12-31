@@ -1,12 +1,14 @@
 import { Link, router } from '@inertiajs/react';
 import { type FormEvent, useState } from 'react';
 import { useText } from '../lib/text';
+import { Face } from '../parts/photo';
 import { Screen } from '../parts/shell';
 
 type Person = {
     id: number;
     name: string;
     year: number;
+    photo: string | null;
     profession: string | null;
     city: string | null;
     phone: string | null;
@@ -83,7 +85,10 @@ export default function Members({ filters, years, cities, professions, people, p
                             .filter((person) => person.year === year)
                             .map((person) => (
                                 <div className="pr" key={person.id}>
-                                    <strong style={{ fontSize: 27, lineHeight: 1.3, fontWeight: 600 }}>{person.name}</strong>
+                                    <span className="who">
+                                        {people.some((other) => other.year === year && other.photo) && <Face photo={person.photo} />}
+                                        <strong style={{ fontSize: 27, lineHeight: 1.3, fontWeight: 600 }}>{person.name}</strong>
+                                    </span>
                                     <span style={{ fontSize: 19 }}>{[person.profession, person.city].filter(Boolean).join(', ')}</span>
                                     {person.self ? (
                                         <span className="mu">{t('members.you')}</span>

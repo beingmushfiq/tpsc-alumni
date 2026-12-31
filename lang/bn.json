@@ -61,5 +61,10 @@
     "Your tickets work again.": "আপনার টিকিট আবার চালু হয়েছে।",
     "“:message” must keep :sign.": "“:message” লেখায় :sign রাখতেই হবে।",
     "Your batch has approved you. Welcome: :url": "আপনার ব্যাচ আপনাকে অনুমোদন দিয়েছে। স্বাগতম: :url",
-    "Your reunion money, :amount taka, has been returned and the tickets are cancelled.": "আপনার পুনর্মিলনীর :amount টাকা ফেরত দেওয়া হয়েছে, টিকিট বাতিল।"
+    "Your reunion money, :amount taka, has been returned and the tickets are cancelled.": "আপনার পুনর্মিলনীর :amount টাকা ফেরত দেওয়া হয়েছে, টিকিট বাতিল।",
+    "This photo could not be read. Please choose another one.": "ছবিটি খোলা যায়নি। অন্য একটি ছবি দিন।",
+    "Cancel your reunion registration first, or wait until the reunion is over.": "আগে পুনর্মিলনীর রেজিস্ট্রেশন বাতিল করুন, অথবা অনুষ্ঠান শেষ হওয়া পর্যন্ত অপেক্ষা করুন।",
+    "The password is not right.": "পাসওয়ার্ড ঠিক নয়।",
+    "Your account and information are deleted.": "আপনার অ্যাকাউন্ট ও তথ্য মুছে ফেলা হয়েছে।",
+    ":count members are waiting for your approval: :url": ":count জন সদস্য আপনার অনুমোদনের অপেক্ষায়: :url"
 }

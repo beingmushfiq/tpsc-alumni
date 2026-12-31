@@ -60,4 +60,16 @@ class User extends Authenticatable
 
         return $this->roles->where('role', 'batch_representative')->pluck('batch_id')->all();
     }
+
+    /** How many members wait for this person's approval. */
+    public function waitingForApproval(): int
+    {
+        $batchIds = $this->approvableBatchIds();
+
+        return $batchIds === [] ? 0 : Profile::where('approval', 'pending')
+            ->whereHas('user')
+            ->where('user_id', '!=', $this->id)
+            ->when($batchIds !== null, fn ($query) => $query->whereIn('batch_id', $batchIds))
+            ->count();
+    }
 }

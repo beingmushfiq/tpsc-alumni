@@ -23,6 +23,10 @@ $ground = ['kind' => 'choice', 'name' => ['bn' => 'পেছনের রং', '
     'black' => ['bn' => 'কালো', 'en' => 'Black'],
     'gold' => ['bn' => 'সোনালি', 'en' => 'Gold'],
 ]];
+$count = ['kind' => 'choice', 'name' => ['bn' => 'বাকি দিন ও আসন', 'en' => 'Days and seats left'], 'options' => [
+    'show' => ['bn' => 'দেখান', 'en' => 'Show'],
+    'hide' => ['bn' => 'লুকান', 'en' => 'Hide'],
+]];
 
 return [
     'sections' => [
@@ -30,7 +34,7 @@ return [
         'ledger' => ['name' => ['bn' => 'ব্যাচের খাতা', 'en' => 'Batch ledger'], 'fields' => ['title' => $title, 'text' => $body, 'button' => $button]],
         'months' => ['name' => ['bn' => 'বড় ধাপের তালিকা', 'en' => 'Large steps'], 'fields' => ['title' => $title, 'items' => $list('ধাপ', 'Steps', ['title' => $text('বড় লেখা', 'Large words'), 'text' => $body]), 'text' => $long('নিচের লেখা', 'Text below')]],
         'ticket' => ['name' => ['bn' => 'টিকিটের নিয়ম', 'en' => 'How the ticket works'], 'fields' => ['title' => $title, 'text' => $body]],
-        'register' => ['name' => ['bn' => 'পুনর্মিলনীর রেজিস্ট্রেশন', 'en' => 'Reunion registration'], 'fields' => ['title' => $title, 'text' => $body, 'button' => $button]],
+        'register' => ['name' => ['bn' => 'পুনর্মিলনীর রেজিস্ট্রেশন', 'en' => 'Reunion registration'], 'fields' => ['title' => $title, 'text' => $body, 'button' => $button, 'count' => $count]],
         'asks' => ['name' => ['bn' => 'প্রশ্ন ও উত্তর', 'en' => 'Questions and answers'], 'fields' => ['title' => $title, 'items' => $list('প্রশ্ন', 'Questions', ['title' => $text('প্রশ্ন', 'Question'), 'text' => $long('উত্তর', 'Answer')])]],
         'text' => ['name' => ['bn' => 'লেখা', 'en' => 'Text'], 'fields' => ['title' => $title, 'text' => $body, 'button' => $button, 'href' => $href, 'ground' => $ground]],
         'photo' => ['name' => ['bn' => 'ছবি ও লেখা', 'en' => 'Photo and text'], 'fields' => ['image' => $image('ছবি', 'Photo'), 'alt' => $text('ছবিতে কী আছে', 'What the photo shows'), 'title' => $title, 'text' => $body, 'ground' => $ground]],
@@ -53,7 +57,7 @@ return [
     'fixed_pages' => ['home', 'reunion', 'about', 'committee', 'news'],
 
     // Page addresses that belong to the platform itself.
-    'reserved' => ['admin', 'approvals', 'build', 'cms', 'contact-requests', 'gate', 'images', 'join', 'locale', 'login', 'logout', 'me', 'members', 'money', 'representatives', 'storage', 'tickets', 'up'],
+    'reserved' => ['admin', 'approvals', 'build', 'cms', 'contact-requests', 'gate', 'images', 'join', 'locale', 'login', 'logout', 'me', 'members', 'money', 'photos', 'representatives', 'storage', 'tickets', 'up'],
 
     // SMS texts. "source" is the text used until a super admin writes another one.
     'sms' => [
@@ -62,6 +66,7 @@ return [
         'payment' => ['name' => ['bn' => 'পেমেন্ট মেলেনি', 'en' => 'Payment did not match'], 'source' => 'Your reunion payment did not match: :reason. Please correct it at :url', 'tokens' => ['name', 'reason', 'url'], 'needs' => ['url']],
         'approved' => ['name' => ['bn' => 'ব্যাচ অনুমোদন দিয়েছে', 'en' => 'The batch approved'], 'source' => 'Your batch has approved you. Welcome: :url', 'tokens' => ['name', 'url'], 'needs' => []],
         'refunded' => ['name' => ['bn' => 'টাকা ফেরত', 'en' => 'Money returned'], 'source' => 'Your reunion money, :amount taka, has been returned and the tickets are cancelled.', 'tokens' => ['name', 'amount'], 'needs' => []],
+        'waiting' => ['name' => ['bn' => 'অনুমোদনের অপেক্ষায় সহপাঠী', 'en' => 'Classmates waiting for approval'], 'source' => ':count members are waiting for your approval: :url', 'tokens' => ['name', 'count', 'url'], 'needs' => ['url']],
     ],
 
     // How each filled-in value is written in the CMS.
@@ -69,6 +74,7 @@ return [
         'name' => ['bn' => '{নাম}', 'en' => '{name}'],
         'url' => ['bn' => '{লিংক}', 'en' => '{link}'],
         'code' => ['bn' => '{কোড}', 'en' => '{code}'],
+        'count' => ['bn' => '{সংখ্যা}', 'en' => '{count}'],
         'reason' => ['bn' => '{কারণ}', 'en' => '{reason}'],
         'amount' => ['bn' => '{টাকা}', 'en' => '{amount}'],
     ],

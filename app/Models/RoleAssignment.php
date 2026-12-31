@@ -11,6 +11,11 @@ class RoleAssignment extends Model
 
     protected $fillable = ['user_id', 'role', 'batch_id', 'granted_by'];
 
+    protected function casts(): array
+    {
+        return ['alerted_at' => 'datetime'];
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

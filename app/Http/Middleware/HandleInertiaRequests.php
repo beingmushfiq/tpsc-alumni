@@ -30,6 +30,7 @@ class HandleInertiaRequests extends Middleware
                 'name' => $user->profile?->displayName(),
                 'approved' => $user->isApproved(),
                 'roles' => $user->roles->pluck('role')->unique()->values(),
+                'waiting' => $user->waitingForApproval(),
             ] : null,
         ];
     }

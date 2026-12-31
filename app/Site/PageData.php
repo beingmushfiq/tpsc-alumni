@@ -24,6 +24,7 @@ class PageData
             'open' => $event->isOpen(),
             'date' => $event->starts_at?->timezone('Asia/Dhaka')->format('Y-m-d'),
             'closes' => $event->registration_closes_at?->timezone('Asia/Dhaka')->format('Y-m-d'),
+            'seats' => $event->seat_limit === null ? null : max(0, $event->seat_limit - $event->seatsTaken()),
             'limits' => config('reunion.limits'),
         ];
     }

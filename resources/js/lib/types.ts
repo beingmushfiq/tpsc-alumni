@@ -11,6 +11,7 @@ export type Live = {
     open: boolean;
     date: string | null;
     closes: string | null;
+    seats: number | null;
     limits: Record<string, number>;
 };
 export type Question = {
@@ -26,7 +27,7 @@ export type Shared = {
     site: SiteInfo & { look: Look; words: Record<string, Words>; menu: MenuItem[]; modules: string[] };
     lastYear: number;
     notice: string | null;
-    me: { name: string | null; approved: boolean; roles: string[] } | null;
+    me: { name: string | null; approved: boolean; roles: string[]; waiting: number } | null;
     errors: Record<string, string>;
     [key: string]: unknown;
 };

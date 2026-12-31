@@ -699,6 +699,20 @@ input[type='range'].line::-moz-range-track {
     font-size: clamp(64px, 11.5cqw, 184px);
     line-height: 1.04;
 }
+.left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 48px;
+    margin-bottom: 30px;
+    font-size: 21px;
+    font-weight: 600;
+}
+.left .x {
+    display: block;
+    color: var(--gold);
+    font-size: 84px;
+    line-height: 1;
+}
 .reg dl {
     border-top: 2px solid #fff;
 }
@@ -1198,6 +1212,34 @@ input[type='range'].line::-moz-range-track {
     padding: 14px 0;
     border-bottom: 1px solid var(--rule);
 }
+.who {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.face {
+    display: block;
+    flex: none;
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+}
+.wait {
+    display: inline-block;
+    margin-left: 12px;
+    padding: 0 10px;
+    background: var(--main);
+    color: var(--on-main);
+    font-size: 0.8em;
+}
+.file {
+    position: relative;
+    cursor: pointer;
+}
+.file:focus-within {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
 .pr:last-child {
     border-bottom: 0;
 }
@@ -1363,6 +1405,9 @@ input[type='range'].line::-moz-range-track {
     }
     .pr {
         grid-template-columns: minmax(0, 1fr);
+    }
+    span.face {
+        display: none;
     }
     .sr {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

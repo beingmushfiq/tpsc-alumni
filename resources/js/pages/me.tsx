@@ -1,7 +1,8 @@
 import { Link, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import { useShared, useText } from '../lib/text';
-import { Screen, useOwnPages } from '../parts/shell';
+import { MyPhoto } from '../parts/photo';
+import { OwnPage, Screen, useOwnPages } from '../parts/shell';
 import { Problem } from '../parts/steps';
 
 type Props = {
@@ -12,6 +13,7 @@ type Props = {
         name: string;
         year: number;
         phone: string;
+        photo: string | null;
     };
     registration: {
         status: 'draft' | 'submitted' | 'confirmed' | 'cancelling' | 'cancelled';
@@ -192,13 +194,17 @@ export default function Me({ profile, registration, representative, questions, r
                     )}
                 </div>
                 <aside>
+                    <MyPhoto photo={profile.photo} />
                     {own.map((page) => (
                         <Link key={page.href} href={page.href} className="row" style={{ textDecoration: 'none', fontSize: 23, fontWeight: 600 }}>
-                            {t(page.id)}
+                            <OwnPage {...page} />
                         </Link>
                     ))}
                     <Link href="/join/profile" className="row" style={{ textDecoration: 'none', fontSize: 23, fontWeight: 600 }}>
                         {t('profile.edit')}
+                    </Link>
+                    <Link href="/me/data" className="row" style={{ textDecoration: 'none', fontSize: 23, fontWeight: 600 }}>
+                        {t('data.title')}
                     </Link>
                     {representative && representative !== 'accepted' && (
                         <div className="row">

@@ -1,6 +1,7 @@
 import { router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import { useShared, useText } from '../lib/text';
+import { Face } from '../parts/photo';
 import { Header, Root } from '../parts/shell';
 import { Problem } from '../parts/steps';
 import { Pages } from './members';
@@ -9,6 +10,7 @@ type Person = {
     id: number;
     name: string;
     year: number;
+    photo: string | null;
     refused: boolean;
     group: 'science' | 'humanities' | 'business' | 'other' | null;
     city: string | null;
@@ -25,6 +27,7 @@ function Row({ person }: { person: Person }) {
 
     return (
         <section style={{ padding: '22px 0', borderBottom: '1px solid var(--rule)' }}>
+            {person.photo && <Face photo={person.photo} size={120} />}
             <h2 className="x" style={{ fontSize: 40 }}>
                 {person.name}, {num(person.year)}
             </h2>

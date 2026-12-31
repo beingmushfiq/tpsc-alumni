@@ -1530,5 +1530,105 @@
     "mod.admins": {
         "bn": "শুধু অ্যাডমিন",
         "en": "Admins only"
+    },
+    "photo.add": {
+        "bn": "ছবি দিন",
+        "en": "Add a photo"
+    },
+    "photo.change": {
+        "bn": "ছবি বদলান",
+        "en": "Change photo"
+    },
+    "photo.remove": {
+        "bn": "ছবি সরান",
+        "en": "Remove photo"
+    },
+    "photo.note": {
+        "bn": "অনুমোদিত সদস্যরা আপনার ছবি দেখবেন।",
+        "en": "Approved members can see your photo."
+    },
+    "photo.bad": {
+        "bn": "ছবিটি খোলা যায়নি। অন্য একটি ছবি দিন।",
+        "en": "This photo could not be opened. Choose another one."
+    },
+    "photo.yours": {
+        "bn": "আপনার ছবি",
+        "en": "Your photo"
+    },
+    "reunion.daysLeft": {
+        "bn": "দিন বাকি",
+        "en": "Days left"
+    },
+    "reunion.today": {
+        "bn": "আজই পুনর্মিলনী",
+        "en": "The reunion is today"
+    },
+    "reunion.seatsLeft": {
+        "bn": "আসন বাকি",
+        "en": "Seats left"
+    },
+    "reunion.full": {
+        "bn": "সব আসন পূর্ণ",
+        "en": "All seats are taken"
+    },
+    "data.title": {
+        "bn": "আমার তথ্য",
+        "en": "My information"
+    },
+    "data.copy": {
+        "bn": "একটি কপি নিন",
+        "en": "Take a copy"
+    },
+    "data.copyNote": {
+        "bn": "আপনার প্রোফাইল, রেজিস্ট্রেশন, পেমেন্ট ও প্রশ্নের উত্তর একটি ফাইলে পাবেন। ফাইলটি যেকোনো ব্রাউজারে খোলে।",
+        "en": "You get your profile, registration, payments and answers in one file. It opens in any browser."
+    },
+    "data.download": {
+        "bn": "ফাইল নামান",
+        "en": "Download the file"
+    },
+    "data.delete": {
+        "bn": "অ্যাকাউন্ট মুছুন",
+        "en": "Delete the account"
+    },
+    "data.deleteNote": {
+        "bn": "আপনার নাম, মোবাইল নম্বর, ছবি ও প্রোফাইল মুছে যাবে। এটি আর ফেরানো যায় না।",
+        "en": "Your name, mobile number, photo and profile are deleted. This cannot be undone."
+    },
+    "data.kept": {
+        "bn": "সমিতির হিসাবের জন্য পেমেন্টের পরিমাণ ও ট্রানজেকশন আইডি থাকবে, আপনার নাম ছাড়া।",
+        "en": "For the association's accounts, payment amounts and transaction IDs stay, without your name."
+    },
+    "data.registration": {
+        "bn": "আপনার পুনর্মিলনীর রেজিস্ট্রেশন চালু আছে। আগে সেটি বাতিল করুন, অথবা অনুষ্ঠান শেষ হলে মুছুন।",
+        "en": "You have a reunion registration. Cancel it first, or delete the account after the reunion."
+    },
+    "data.admin": {
+        "bn": "আপনি একমাত্র প্রধান অ্যাডমিন। আগে আরেকজনকে এই দায়িত্ব দিন।",
+        "en": "You are the only full admin. Give someone else that role first."
+    },
+    "data.password": {
+        "bn": "নিশ্চিত করতে পাসওয়ার্ড দিন",
+        "en": "Enter your password to confirm"
+    },
+    "data.deleteYes": {
+        "bn": "চিরতরে মুছুন",
+        "en": "Delete for good"
+    },
+    "data.approval": {
+        "bn": "ব্যাচ অনুমোদন",
+        "en": "Batch approval"
+    },
+    "data.joined": {
+        "bn": "যোগ দেওয়ার তারিখ",
+        "en": "Joined"
+    },
+    "data.group": {
+        "bn": "বিভাগ",
+        "en": "Group"
+    },
+    "data.entered": {
+        "bn": "উপস্থিত ছিলেন",
+        "en": "Attended"
     }
 }

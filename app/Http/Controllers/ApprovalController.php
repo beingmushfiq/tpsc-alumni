@@ -37,6 +37,7 @@ class ApprovalController extends Controller
                 'id' => $profile->user_id,
                 'name' => $profile->displayName(),
                 'year' => $profile->batch->year,
+                'photo' => $profile->photoUrl(),
                 'refused' => $profile->approval === 'rejected',
                 'group' => $profile->study_group,
                 'city' => $profile->city,

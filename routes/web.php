@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CmsController;
 use App\Http\Controllers\GateController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\MyDataController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
@@ -34,6 +35,12 @@ Route::middleware('auth')->group(function () {
     Route::middleware('profile')->group(function () {
         Route::get('/me', [ProfileController::class, 'me']);
         Route::post('/me/questions/{id}', [ProfileController::class, 'answerQuestion']);
+        Route::post('/me/photo', [MyDataController::class, 'savePhoto'])->middleware('throttle:20,60');
+        Route::delete('/me/photo', [MyDataController::class, 'removePhoto']);
+        Route::get('/me/data', [MyDataController::class, 'show']);
+        Route::get('/me/data/download', [MyDataController::class, 'download'])->middleware('throttle:10,60');
+        Route::delete('/me', [MyDataController::class, 'destroy'])->middleware('throttle:sign-in');
+        Route::get('/photos/{userId}', [MyDataController::class, 'photo'])->whereNumber('userId');
         Route::post('/contact-requests/{id}', [MemberController::class, 'answerContact']);
 
         Route::post('/representatives', [RepresentativeController::class, 'offer'])->middleware('profile:approved');

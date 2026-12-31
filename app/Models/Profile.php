@@ -28,6 +28,12 @@ class Profile extends Model
         return $this->belongsTo(Batch::class);
     }
 
+    /** The end of the address changes with the photo, so browsers never show an old one. */
+    public function photoUrl(): ?string
+    {
+        return $this->photo_path ? "/photos/{$this->user_id}?v=".substr(md5($this->photo_path), 0, 8) : null;
+    }
+
     public function displayName(): string
     {
         [$first, $second] = app()->getLocale() === 'en' ? [$this->name_en, $this->name_bn] : [$this->name_bn, $this->name_en];

@@ -77,6 +77,7 @@ return [
             'title' => $t('আশি বছর, এক মাঠে', 'Eighty years, one field'),
             'text' => $t('১৯৪৭ থেকে ২০২৭, সব ব্যাচ একসঙ্গে। পরিবার নিয়ে আসুন।', 'Every batch from 1947 to 2027, together. Bring your family.'),
             'button' => $t('রেজিস্ট্রেশন করুন', 'Register'),
+            'count' => 'show',
         ]),
         $section('steps', 'months', [
             'title' => $t('যেভাবে যোগ দেবেন', 'How to join'),

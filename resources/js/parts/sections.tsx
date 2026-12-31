@@ -209,6 +209,35 @@ function TicketRules({ f, year, name }: Props) {
     );
 }
 
+const dhakaToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());
+
+/** Whole days until the reunion, and the seats nobody has paid for yet. Each shows only when it is known. */
+function Left({ live }: { live: Live }) {
+    const { t, num } = useText();
+    const days = live.date ? Math.round((Date.parse(live.date) - Date.parse(dhakaToday())) / 86400000) : -1;
+    const seats = live.open ? live.seats : null;
+
+    if (days < 0 && seats === null) {
+        return null;
+    }
+
+    return (
+        <div className="left">
+            {days === 0 && <p className="x">{t('reunion.today')}</p>}
+            {days > 0 && (
+                <p>
+                    <span className="x">{num(days)}</span> {t('reunion.daysLeft')}
+                </p>
+            )}
+            {seats !== null && (
+                <p>
+                    {seats > 0 && <span className="x">{num(seats)}</span>} {t(seats > 0 ? 'reunion.seatsLeft' : 'reunion.full')}
+                </p>
+            )}
+        </div>
+    );
+}
+
 function Register({ f, live }: Props) {
     const { say, t, date } = useText();
     const { me } = useShared();
@@ -220,6 +249,7 @@ function Register({ f, live }: Props) {
                 <p className="lead" style={{ marginBottom: 30 }}>
                     {say(words(f, 'text'))}
                 </p>
+                {f.count !== 'hide' && <Left live={live} />}
                 <dl>
                     <div>
                         <dt>{t('reunion.when')}</dt>

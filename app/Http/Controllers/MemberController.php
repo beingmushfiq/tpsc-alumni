@@ -51,6 +51,7 @@ class MemberController extends Controller
                 'id' => $profile->user_id,
                 'name' => $profile->displayName(),
                 'year' => $profile->batch->year,
+                'photo' => $profile->photoUrl(),
                 'profession' => $profile->profession,
                 'city' => $profile->city,
                 'phone' => $this->canSeePhone($viewer, $profile, $requests->get($profile->user_id)) ? $profile->user->phone : null,

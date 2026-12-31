@@ -56,6 +56,7 @@ CREATE TABLE role_assignments (
   batch_id BIGINT UNSIGNED NULL COMMENT 'Set only for a batch representative',
   scope_key BIGINT UNSIGNED AS (IFNULL(batch_id, 0)) STORED,
   granted_by BIGINT UNSIGNED NULL,
+  alerted_at TIMESTAMP NULL COMMENT 'Last SMS about members waiting for approval',
   created_at TIMESTAMP NULL,
   UNIQUE (user_id, role, scope_key),
   CONSTRAINT rep_has_batch CHECK ((role = 'batch_representative') = (batch_id IS NOT NULL)),

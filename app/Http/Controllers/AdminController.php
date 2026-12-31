@@ -171,7 +171,7 @@ class AdminController extends Controller
             'role' => $data['role'],
             'batch_id' => $batchId,
         ], ['granted_by' => $request->user()->id]);
-        ActivityLog::record('role.added', $role, $data);
+        ActivityLog::record('role.added', $role, $role->only(['user_id', 'role', 'batch_id']));
 
         return back()->with('notice', __('Saved.'));
     }

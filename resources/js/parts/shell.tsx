@@ -19,7 +19,7 @@ export function useOwnPages() {
         ['/cms', 'nav.cms', has('super_admin')],
     ];
 
-    return all.filter(([, , shown]) => shown).map(([href, id]) => ({ href, id }));
+    return all.filter(([, , shown]) => shown).map(([href, id]) => ({ href, id, count: href === '/approvals' ? (me?.waiting ?? 0) : 0 }));
 }
 
 export function Root({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {
@@ -46,6 +46,18 @@ export function Root({ title, children, className = '' }: { title: string; child
                 {shown && <p className="notice">{shown}</p>}
             </div>
         </div>
+    );
+}
+
+/** The name of an own page, with how many people wait there. */
+export function OwnPage({ id, count }: { id: TextId; count: number }) {
+    const { t, num } = useText();
+
+    return (
+        <span>
+            {t(id)}
+            {count > 0 && <span className="wait">{num(count)}</span>}
+        </span>
     );
 }
 
@@ -108,7 +120,7 @@ export function Header() {
                     )}
                     {own.map((page) => (
                         <Link key={page.href} href={page.href} className="s">
-                            {t(page.id)}
+                            <OwnPage {...page} />
                         </Link>
                     ))}
                     {me && (

@@ -16,6 +16,15 @@ class ScreenText
         return $texts ??= [...json_decode(file_get_contents(lang_path('screens.json')), true, flags: JSON_THROW_ON_ERROR), ...self::notices()];
     }
 
+    /** One text for pages that the server draws itself, with the same fallback to Bangla as the site. */
+    public static function say(string $id): string
+    {
+        $original = self::defaults()[$id];
+        $own = app(SiteContent::class)->get('messages')['screen'][$id] ?? ['bn' => '', 'en' => ''];
+
+        return app()->getLocale() === 'en' ? ($own['en'] ?: $own['bn'] ?: $original['en']) : ($own['bn'] ?: $original['bn']);
+    }
+
     /**
      * Short messages the server shows, such as "Saved.". Their id is the English text itself.
      *

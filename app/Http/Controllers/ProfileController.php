@@ -99,6 +99,7 @@ class ProfileController extends Controller
                 'name' => $user->profile->displayName(),
                 'year' => $user->profile->batch->year,
                 'phone' => $user->phone,
+                'photo' => $user->profile->photoUrl(),
             ],
             'registration' => $registration ? [
                 'status' => $registration->status,

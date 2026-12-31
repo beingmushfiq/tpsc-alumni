@@ -61,6 +61,12 @@ class Event extends Model
             ->whereIn('status', Registration::HOLDING))->count();
     }
 
+    public function isOver(): bool
+    {
+        return $this->status === 'finished'
+            || ($this->ends_at ?? $this->starts_at?->copy()->addDay())?->isPast() === true;
+    }
+
     /** A member can ask for the money back until the end of the last day, and never once the reunion has begun. */
     public function refundsOpen(): bool
     {
