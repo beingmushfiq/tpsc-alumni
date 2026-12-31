@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Attendee;
 use App\Models\CheckIn;
 use App\Models\Event;
+use App\Models\Registration;
 use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -28,12 +29,15 @@ class GateService
             }
 
             $attendee = Attendee::with('registration.user.profile.batch')->lockForUpdate()->find($ticket->attendee_id);
+            // Locking reads see what another phone has just saved; ordinary ones may still show the state from before the wait.
+            $registration = Registration::sharedLock()->find($attendee->registration_id);
+            $ticket = Ticket::sharedLock()->find($ticket->id);
 
-            if ($attendee->registration->event_id !== $event->id) {
+            if ($registration->event_id !== $event->id) {
                 return ['result' => 'unknown'];
             }
 
-            $checkIn = $attendee->checkIn()->first();
+            $checkIn = $attendee->checkIn()->lockForUpdate()->first();
 
             if ($checkIn) {
                 $isResend = $checkIn->scan_key === $scanKey && $checkIn->ticket_id === $ticket->id;
@@ -41,7 +45,7 @@ class GateService
                 return $this->answer($isResend ? 'ok' : 'used', $attendee, $checkIn);
             }
 
-            if ($ticket->fresh()->status !== 'valid' || $attendee->registration->status !== 'confirmed') {
+            if ($ticket->status !== 'valid' || $registration->status !== 'confirmed') {
                 return $this->answer('void', $attendee);
             }
 
@@ -55,7 +59,7 @@ class GateService
             ]);
 
             return $this->answer('ok', $attendee, $checkIn);
-        });
+        }, attempts: 3);
     }
 
     /** @return array<string, mixed> */

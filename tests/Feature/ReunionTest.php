@@ -225,6 +225,45 @@ class ReunionTest extends TestCase
         $this->get('/admin/people/export')->assertForbidden();
     }
 
+    public function test_money_is_returned_until_the_cut_off_and_the_tickets_stop(): void
+    {
+        $this->setPrices();
+        $user = $this->registered();
+        $ticket = Ticket::first();
+        Event::reunion()->update(['refund_until' => now('Asia/Dhaka')->subDay()->format('Y-m-d')]);
+        $this->actingAs($user)->post('/reunion/cancel')->assertSessionHasErrors('cancel');
+
+        Event::reunion()->update(['refund_until' => now('Asia/Dhaka')->format('Y-m-d')]);
+        $this->post('/reunion/cancel')->assertSessionHasNoErrors();
+        $this->assertSame('void', $this->scan($ticket->code)->json('result'));
+
+        // The member may change their mind until the money is sent.
+        $this->actingAs($user)->post('/reunion/keep')->assertSessionHasNoErrors();
+        $this->assertSame('confirmed', Registration::first()->status);
+        $this->post('/reunion/cancel');
+
+        $treasurer = User::factory()->member(1990)->role('treasurer')->create();
+        $payment = Payment::first();
+        $this->actingAs($treasurer)->get('/money')->assertInertia(fn (AssertableInertia $page) => $page->component('money', false)->has('refunds', 1));
+        $this->post("/money/{$payment->id}/refund", ['refund_reference' => 'rf123456'])->assertSessionHasNoErrors();
+
+        $this->assertSame(['refunded', 'RF123456'], [$payment->fresh()->status, $payment->fresh()->refund_reference]);
+        $this->assertSame('cancelled', Registration::first()->status);
+        $this->assertSame('void', $ticket->fresh()->status);
+        $this->assertSame(0, Event::reunion()->seatsTaken());
+        $this->assertStringContainsString((string) $payment->amount, end($this->sms->sent)[1]);
+        $this->actingAs($user)->post('/reunion/keep')->assertSessionHasErrors('cancel');
+    }
+
+    public function test_no_refund_after_someone_has_entered(): void
+    {
+        $this->setPrices();
+        $user = $this->registered();
+        $this->assertSame('ok', $this->scan(Ticket::first()->code)->json('result'));
+        $this->actingAs($user)->post('/reunion/cancel')->assertSessionHasErrors('cancel');
+        $this->assertSame('confirmed', Registration::first()->status);
+    }
+
     public function test_registration_closes(): void
     {
         Event::reunion()->update(['registration_closes_at' => now()->subMinute()]);

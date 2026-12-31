@@ -15,7 +15,7 @@ class Profile extends Model
 
     protected function casts(): array
     {
-        return ['approved_at' => 'datetime'];
+        return ['approved_at' => 'datetime', 'answers' => 'array'];
     }
 
     public function user(): BelongsTo

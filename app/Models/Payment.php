@@ -7,11 +7,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Payment extends Model
 {
-    protected $fillable = ['user_id', 'registration_id', 'method', 'transaction_id', 'sender_phone', 'amount', 'status', 'reason', 'reviewed_by', 'reviewed_at'];
+    protected $fillable = ['user_id', 'registration_id', 'method', 'transaction_id', 'sender_phone', 'amount', 'status', 'reason', 'reviewed_by', 'reviewed_at', 'refund_reference', 'refunded_by', 'refunded_at'];
 
     protected function casts(): array
     {
-        return ['reviewed_at' => 'datetime'];
+        return ['reviewed_at' => 'datetime', 'refunded_at' => 'datetime'];
     }
 
     public function registration(): BelongsTo

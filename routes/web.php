@@ -3,17 +3,19 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ApprovalController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CmsController;
 use App\Http\Controllers\GateController;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RepresentativeController;
 use App\Http\Controllers\ReunionController;
 use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [HomeController::class, 'show']);
-Route::post('/locale', [HomeController::class, 'locale']);
+Route::get('/', [PageController::class, 'show']);
+Route::post('/locale', [PageController::class, 'locale']);
 
 Route::middleware('guest')->group(function () {
     Route::get('/join', [AuthController::class, 'join']);
@@ -34,16 +36,23 @@ Route::middleware('auth')->group(function () {
         Route::post('/me/questions/{id}', [ProfileController::class, 'answerQuestion']);
         Route::post('/contact-requests/{id}', [MemberController::class, 'answerContact']);
 
-        Route::get('/reunion/register', [ReunionController::class, 'edit']);
-        Route::post('/reunion/register', [ReunionController::class, 'update']);
-        Route::get('/reunion/payment', [ReunionController::class, 'payment']);
-        Route::post('/reunion/payment', [ReunionController::class, 'pay'])->middleware('throttle:10,1');
+        Route::post('/representatives', [RepresentativeController::class, 'offer'])->middleware('profile:approved');
 
-        Route::get('/tickets', [TicketController::class, 'index']);
-        Route::post('/tickets/{id}/reissue', [TicketController::class, 'reissue'])->middleware('throttle:5,60');
+        Route::middleware('module:reunion')->group(function () {
+            Route::get('/reunion/register', [ReunionController::class, 'edit']);
+            Route::post('/reunion/register', [ReunionController::class, 'update']);
+            Route::get('/reunion/payment', [ReunionController::class, 'payment']);
+            Route::post('/reunion/payment', [ReunionController::class, 'pay'])->middleware('throttle:10,1');
+
+            Route::post('/reunion/cancel', [ReunionController::class, 'cancel']);
+            Route::post('/reunion/keep', [ReunionController::class, 'keep']);
+
+            Route::get('/tickets', [TicketController::class, 'index']);
+            Route::post('/tickets/{id}/reissue', [TicketController::class, 'reissue'])->middleware('throttle:5,60');
+        });
     });
 
-    Route::middleware('profile:approved')->group(function () {
+    Route::middleware(['profile:approved', 'module:members'])->group(function () {
         Route::get('/members', [MemberController::class, 'index']);
         Route::post('/members/{userId}/contact', [MemberController::class, 'askContact'])->middleware('throttle:30,60');
     });
@@ -58,6 +67,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:treasurer')->group(function () {
         Route::get('/money', [PaymentController::class, 'index']);
         Route::post('/money/{id}', [PaymentController::class, 'decide']);
+        Route::post('/money/{id}/refund', [PaymentController::class, 'refund']);
         Route::get('/money/export', [PaymentController::class, 'export']);
     });
 
@@ -78,5 +88,18 @@ Route::middleware('auth')->group(function () {
         Route::post('/admin/numbers', [AdminController::class, 'saveNumbers']);
         Route::post('/admin/roles', [AdminController::class, 'addRole']);
         Route::delete('/admin/roles/{id}', [AdminController::class, 'removeRole']);
+        Route::post('/admin/offers/{id}', [RepresentativeController::class, 'decide']);
+
+        Route::get('/cms', [CmsController::class, 'show']);
+        Route::put('/cms', [CmsController::class, 'save']);
+        Route::post('/cms/pages', [CmsController::class, 'addPage']);
+        Route::delete('/cms/pages', [CmsController::class, 'removePage']);
+        Route::post('/cms/publish', [CmsController::class, 'publish']);
+        Route::post('/cms/discard', [CmsController::class, 'discard']);
+        Route::get('/cms/versions', [CmsController::class, 'versions']);
+        Route::post('/cms/images', [CmsController::class, 'upload'])->middleware('throttle:60,1');
     });
 });
+
+// Last, so a page made in the CMS never hides a part of the platform.
+Route::get('/{slug}', [PageController::class, 'show'])->where('slug', '[a-z0-9-]+');

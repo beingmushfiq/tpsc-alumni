@@ -94,7 +94,8 @@ class JoinTest extends TestCase
         User::factory()->member(2005)->create();
         User::factory()->member(2005, 'pending')->create();
 
-        $this->get('/')->assertInertia(fn (AssertableInertia $page) => $page->component('home', false)->where('counts.2005', 1));
-        $this->assertStringNotContainsString('সদস্য', $this->get('/')->viewData('page')['props']['counts']->{2005} ?? '');
+        $response = $this->get('/')->assertInertia(fn (AssertableInertia $page) => $page->component('page', false)->where('live.counts.2005', 1)->has('page.sections', 6));
+        $response->assertDontSee('সদস্য ২০০৫');
+        $this->get('/home')->assertNotFound();
     }
 }

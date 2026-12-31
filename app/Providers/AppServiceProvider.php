@@ -4,12 +4,15 @@ namespace App\Providers;
 
 use App\Services\Sms\LogSmsSender;
 use App\Services\Sms\SmsSender;
+use App\Site\SiteContent;
+use App\Site\SiteTranslator;
 use App\Support\Phone;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Translation\Translator;
 use InvalidArgumentException;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +22,14 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(SmsSender::class, fn () => match (config('services.sms.driver')) {
             'log' => new LogSmsSender,
             default => throw new InvalidArgumentException('Unknown SMS_DRIVER.'),
+        });
+
+        $this->app->scoped(SiteContent::class);
+        $this->app->extend('translator', function (Translator $original) {
+            $translator = new SiteTranslator($original->getLoader(), $original->getLocale());
+            $translator->setFallback($original->getFallback());
+
+            return $translator;
         });
     }
 

@@ -1,0 +1,88 @@
+<?php
+
+/*
+ * What a super admin can choose in the CMS. The words, pictures and order live in the database;
+ * the starting content is in config/site_defaults.php.
+ *
+ * Field kinds: text and long hold Bangla and English, image and link hold one address,
+ * choice holds one of its options, list holds rows of smaller fields.
+ */
+
+$text = fn (string $bn, string $en) => ['kind' => 'text', 'name' => ['bn' => $bn, 'en' => $en]];
+$long = fn (string $bn, string $en) => ['kind' => 'long', 'name' => ['bn' => $bn, 'en' => $en]];
+$image = fn (string $bn, string $en) => ['kind' => 'image', 'name' => ['bn' => $bn, 'en' => $en]];
+$link = fn (string $bn, string $en) => ['kind' => 'link', 'name' => ['bn' => $bn, 'en' => $en]];
+$list = fn (string $bn, string $en, array $fields) => ['kind' => 'list', 'name' => ['bn' => $bn, 'en' => $en], 'fields' => $fields];
+
+$title = $text('শিরোনাম', 'Heading');
+$body = $long('লেখা', 'Text');
+$button = $text('বোতামের লেখা', 'Button text');
+$href = $link('বোতাম কোথায় নেবে', 'Where the button goes');
+$ground = ['kind' => 'choice', 'name' => ['bn' => 'পেছনের রং', 'en' => 'Background'], 'options' => [
+    'white' => ['bn' => 'সাদা', 'en' => 'White'],
+    'black' => ['bn' => 'কালো', 'en' => 'Black'],
+    'gold' => ['bn' => 'সোনালি', 'en' => 'Gold'],
+]];
+
+return [
+    'sections' => [
+        'wall' => ['name' => ['bn' => 'বছরের দেয়াল', 'en' => 'Wall of years'], 'fields' => ['title' => $title, 'button' => $text('বোতামের লেখা, {বছর} বসবে', 'Button text, {year} is filled in'), 'image' => $image('ছবি', 'Photo')]],
+        'ledger' => ['name' => ['bn' => 'ব্যাচের খাতা', 'en' => 'Batch ledger'], 'fields' => ['title' => $title, 'text' => $body, 'button' => $button]],
+        'months' => ['name' => ['bn' => 'বড় ধাপের তালিকা', 'en' => 'Large steps'], 'fields' => ['title' => $title, 'items' => $list('ধাপ', 'Steps', ['title' => $text('বড় লেখা', 'Large words'), 'text' => $body]), 'text' => $long('নিচের লেখা', 'Text below')]],
+        'ticket' => ['name' => ['bn' => 'টিকিটের নিয়ম', 'en' => 'How the ticket works'], 'fields' => ['title' => $title, 'text' => $body]],
+        'register' => ['name' => ['bn' => 'পুনর্মিলনীর রেজিস্ট্রেশন', 'en' => 'Reunion registration'], 'fields' => ['title' => $title, 'text' => $body, 'button' => $button]],
+        'asks' => ['name' => ['bn' => 'প্রশ্ন ও উত্তর', 'en' => 'Questions and answers'], 'fields' => ['title' => $title, 'items' => $list('প্রশ্ন', 'Questions', ['title' => $text('প্রশ্ন', 'Question'), 'text' => $long('উত্তর', 'Answer')])]],
+        'text' => ['name' => ['bn' => 'লেখা', 'en' => 'Text'], 'fields' => ['title' => $title, 'text' => $body, 'button' => $button, 'href' => $href, 'ground' => $ground]],
+        'photo' => ['name' => ['bn' => 'ছবি ও লেখা', 'en' => 'Photo and text'], 'fields' => ['image' => $image('ছবি', 'Photo'), 'alt' => $text('ছবিতে কী আছে', 'What the photo shows'), 'title' => $title, 'text' => $body, 'ground' => $ground]],
+        'numbers' => ['name' => ['bn' => 'বড় সংখ্যা', 'en' => 'Large numbers'], 'fields' => ['title' => $title, 'items' => $list('সংখ্যা', 'Numbers', ['title' => $text('সংখ্যা', 'Number'), 'text' => $body])]],
+        'people' => ['name' => ['bn' => 'কমিটির সদস্য', 'en' => 'Committee members'], 'fields' => ['title' => $title, 'text' => $body, 'items' => $list('সদস্য', 'Members', ['title' => $text('নাম', 'Name'), 'text' => $text('পদ', 'Position'), 'image' => $image('ছবি', 'Photo')])]],
+        'notices' => ['name' => ['bn' => 'নোটিশ', 'en' => 'Notices'], 'fields' => ['title' => $title, 'items' => $list('নোটিশ, নতুনটি উপরে', 'Notices, newest first', ['date' => $text('তারিখ', 'Date'), 'title' => $title, 'text' => $body])]],
+        'contact' => ['name' => ['bn' => 'যোগাযোগ', 'en' => 'Contact'], 'fields' => ['title' => $title, 'text' => $body]],
+        'closing' => ['name' => ['bn' => 'শেষের বড় লেখা', 'en' => 'Large closing words'], 'fields' => ['title' => $title, 'button' => $button, 'href' => $href, 'image' => $image('ছবি', 'Photo')]],
+    ],
+
+    // Tested with the Bangla conjuncts and numerals the site uses.
+    'fonts' => [
+        'anek' => 'আনেক বাংলা',
+        'noto-sans' => 'নোটো সান্স বাংলা',
+        'hind' => 'হিন্দ শিলিগুড়ি',
+        'noto-serif' => 'নোটো সেরিফ বাংলা',
+    ],
+
+    // Pages the platform needs. They can be hidden but not deleted.
+    'fixed_pages' => ['home', 'reunion', 'about', 'committee', 'news'],
+
+    // Page addresses that belong to the platform itself.
+    'reserved' => ['admin', 'approvals', 'build', 'cms', 'contact-requests', 'gate', 'images', 'join', 'locale', 'login', 'logout', 'me', 'members', 'money', 'representatives', 'storage', 'tickets', 'up'],
+
+    // SMS texts. "source" is the text used until a super admin writes another one.
+    'sms' => [
+        'tickets' => ['name' => ['bn' => 'টিকিট তৈরি', 'en' => 'Tickets are ready'], 'source' => 'Your reunion tickets are ready: :url', 'tokens' => ['name', 'url'], 'needs' => ['url']],
+        'code' => ['name' => ['bn' => 'যোগ দেওয়ার কোড', 'en' => 'Joining code'], 'source' => 'Your Tongi Pilot Alumni code is :code. Do not share it.', 'tokens' => ['code'], 'needs' => ['code']],
+        'payment' => ['name' => ['bn' => 'পেমেন্ট মেলেনি', 'en' => 'Payment did not match'], 'source' => 'Your reunion payment did not match: :reason. Please correct it at :url', 'tokens' => ['name', 'reason', 'url'], 'needs' => ['url']],
+        'approved' => ['name' => ['bn' => 'ব্যাচ অনুমোদন দিয়েছে', 'en' => 'The batch approved'], 'source' => 'Your batch has approved you. Welcome: :url', 'tokens' => ['name', 'url'], 'needs' => []],
+        'refunded' => ['name' => ['bn' => 'টাকা ফেরত', 'en' => 'Money returned'], 'source' => 'Your reunion money, :amount taka, has been returned and the tickets are cancelled.', 'tokens' => ['name', 'amount'], 'needs' => []],
+    ],
+
+    // How each filled-in value is written in the CMS.
+    'tokens' => [
+        'name' => ['bn' => '{নাম}', 'en' => '{name}'],
+        'url' => ['bn' => '{লিংক}', 'en' => '{link}'],
+        'code' => ['bn' => '{কোড}', 'en' => '{code}'],
+        'reason' => ['bn' => '{কারণ}', 'en' => '{reason}'],
+        'amount' => ['bn' => '{টাকা}', 'en' => '{amount}'],
+    ],
+
+    // "widest" is the largest audience a module may be opened to.
+    'modules' => [
+        'reunion' => ['name' => ['bn' => 'পুনর্মিলনী', 'en' => 'Reunion'], 'about' => ['bn' => 'রেজিস্ট্রেশন, পেমেন্ট, টিকিট', 'en' => 'Registration, payment, tickets'], 'ready' => true, 'widest' => 'everyone'],
+        'members' => ['name' => ['bn' => 'সদস্য তালিকা', 'en' => 'Member list'], 'about' => ['bn' => 'নাম, ব্যাচ, পেশা, শহর', 'en' => 'Name, batch, profession, city'], 'ready' => true, 'widest' => 'members'],
+        'news' => ['name' => ['bn' => 'খবর ও নোটিশ', 'en' => 'News and notices'], 'about' => ['bn' => 'কমিটির ঘোষণা', 'en' => 'Announcements from the committee'], 'ready' => true, 'widest' => 'everyone'],
+        'souvenir' => ['name' => ['bn' => 'স্মরণিকা ও গ্যালারি', 'en' => 'Souvenir and gallery'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'everyone'],
+        'blood' => ['name' => ['bn' => 'রক্তদান', 'en' => 'Blood bank'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'members'],
+        'jobs' => ['name' => ['bn' => 'চাকরির খবর', 'en' => 'Jobs'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'members'],
+        'mentoring' => ['name' => ['bn' => 'পরামর্শ ও প্রশ্ন', 'en' => 'Mentoring and questions'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'members'],
+        'clubs' => ['name' => ['bn' => 'ক্লাব', 'en' => 'Clubs'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'members'],
+        'giving' => ['name' => ['bn' => 'অনুদান ও তহবিল', 'en' => 'Giving and funds'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'everyone'],
+    ],
+];

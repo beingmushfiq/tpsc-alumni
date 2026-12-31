@@ -6,16 +6,16 @@ use App\Models\ActivityLog;
 use App\Models\Attendee;
 use App\Models\Registration;
 use App\Models\Ticket;
-use App\Services\Sms\SmsSender;
+use App\Services\Sms\MemberSms;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class TicketService
 {
-    public function __construct(private SmsSender $sms) {}
+    public function __construct(private MemberSms $sms) {}
 
     /** Tickets exist only once the payment is confirmed and the batch has approved the member. */
-    public function issueIfReady(Registration $registration): void
+    public function issueIfReady(Registration $registration): bool
     {
         $issued = DB::transaction(function () use ($registration) {
             $registration = Registration::with('attendees', 'user.profile')->lockForUpdate()->find($registration->id);
@@ -31,11 +31,10 @@ class TicketService
         });
 
         if ($issued) {
-            $this->sms->send(
-                $registration->user->phone,
-                __('Your reunion tickets are ready: :url', ['url' => url('/tickets')]),
-            );
+            $this->sms->send($registration->user, 'tickets', ['url' => url('/tickets')]);
         }
+
+        return $issued;
     }
 
     /** Cancels the old code and gives a new one. Returns null when the person has already entered. */

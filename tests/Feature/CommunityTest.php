@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\ContactRequest;
 use App\Models\Profile;
+use App\Models\RepresentativeOffer;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia;
@@ -121,5 +123,32 @@ class CommunityTest extends TestCase
         $this->actingAs($admin)->post('/admin/roles', ['phone' => $manager->phone, 'role' => 'treasurer'])->assertSessionHasNoErrors();
         $this->assertTrue($manager->fresh()->hasRole('treasurer'));
         $this->delete('/admin/roles/'.$admin->roles()->first()->id)->assertSessionHasErrors('role');
+        $this->post('/admin/numbers', ['bkash_number' => null, 'nagad_number' => ''])->assertSessionHasNoErrors();
+        $this->assertNull(Setting::read('bkash_number'));
+    }
+
+    public function test_members_offer_to_represent_and_a_super_admin_confirms_two_at_most(): void
+    {
+        $admin = User::factory()->member(1990)->role('super_admin')->create();
+        $mates = User::factory()->count(3)->member(2005)->create();
+
+        foreach ($mates as $mate) {
+            $this->actingAs($mate)->post('/representatives')->assertSessionHasNoErrors();
+        }
+
+        $offers = RepresentativeOffer::orderBy('id')->get();
+        $this->actingAs($mates[0])->post("/admin/offers/{$offers[0]->id}", ['status' => 'accepted'])->assertForbidden();
+        $this->actingAs($admin)->post("/admin/offers/{$offers[0]->id}", ['status' => 'accepted'])->assertSessionHasNoErrors();
+        $this->post("/admin/offers/{$offers[1]->id}", ['status' => 'accepted'])->assertSessionHasNoErrors();
+        $this->post("/admin/offers/{$offers[2]->id}", ['status' => 'accepted'])->assertSessionHasErrors('offer');
+        $this->post('/admin/roles', ['phone' => $mates[2]->phone, 'role' => 'batch_representative', 'year' => 2005])->assertSessionHasErrors('year');
+        $this->assertTrue($mates[0]->fresh()->hasRole('batch_representative'));
+        $this->assertFalse($mates[2]->fresh()->hasRole('batch_representative'));
+    }
+
+    public function test_someone_waiting_for_approval_cannot_offer(): void
+    {
+        $this->actingAs(User::factory()->member(2005, 'pending')->create())->post('/representatives');
+        $this->assertDatabaseEmpty('representative_offers');
     }
 }

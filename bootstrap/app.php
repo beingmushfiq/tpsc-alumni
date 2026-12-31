@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureActive;
+use App\Http\Middleware\EnsureModule;
 use App\Http\Middleware\EnsureProfile;
 use App\Http\Middleware\EnsureRole;
 use App\Http\Middleware\HandleInertiaRequests;
@@ -19,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->web(append: [EnsureActive::class, SetLocale::class, HandleInertiaRequests::class]);
-        $middleware->alias(['profile' => EnsureProfile::class, 'role' => EnsureRole::class]);
+        $middleware->alias(['profile' => EnsureProfile::class, 'role' => EnsureRole::class, 'module' => EnsureModule::class]);
         $middleware->redirectGuestsTo('/login');
         $middleware->redirectUsersTo('/me');
     })

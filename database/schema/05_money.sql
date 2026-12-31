@@ -35,6 +35,7 @@ CREATE TABLE payments (
   status ENUM('submitted','confirmed','rejected','refunded') NOT NULL DEFAULT 'submitted',
   reason VARCHAR(500) NULL,
   reviewed_by BIGINT UNSIGNED NULL, reviewed_at TIMESTAMP NULL,
+  refund_reference VARCHAR(64) NULL, refunded_by BIGINT UNSIGNED NULL, refunded_at TIMESTAMP NULL,
   created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL,
   -- A rejected ID is freed, so a mistyped entry can be corrected and sent again.
   active_transaction VARCHAR(64) AS (IF(status = 'rejected', NULL, UPPER(transaction_id))) STORED,
@@ -47,7 +48,7 @@ CREATE TABLE payments (
   FOREIGN KEY (donation_id) REFERENCES donations(id),
   FOREIGN KEY (membership_id) REFERENCES memberships(id),
   FOREIGN KEY (enrolment_id) REFERENCES club_enrolments(id),
-  FOREIGN KEY (reviewed_by) REFERENCES users(id)
+  FOREIGN KEY (reviewed_by) REFERENCES users(id), FOREIGN KEY (refunded_by) REFERENCES users(id)
 );
 CREATE TABLE expenses (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

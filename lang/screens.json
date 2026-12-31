@@ -1,0 +1,1534 @@
+{
+    "nav.menu": {
+        "bn": "মেনু",
+        "en": "Menu"
+    },
+    "nav.close": {
+        "bn": "বন্ধ করুন",
+        "en": "Close"
+    },
+    "nav.join": {
+        "bn": "যোগ দিন",
+        "en": "Join"
+    },
+    "nav.login": {
+        "bn": "লগ ইন",
+        "en": "Log in"
+    },
+    "nav.logout": {
+        "bn": "লগ আউট",
+        "en": "Log out"
+    },
+    "nav.me": {
+        "bn": "আমার পাতা",
+        "en": "My page"
+    },
+    "nav.tickets": {
+        "bn": "আমার টিকিট",
+        "en": "My tickets"
+    },
+    "nav.members": {
+        "bn": "সদস্য",
+        "en": "Members"
+    },
+    "nav.approvals": {
+        "bn": "ব্যাচ অনুমোদন",
+        "en": "Batch approvals"
+    },
+    "nav.money": {
+        "bn": "কোষাধ্যক্ষ",
+        "en": "Treasurer"
+    },
+    "nav.gate": {
+        "bn": "গেট",
+        "en": "Gate"
+    },
+    "nav.admin": {
+        "bn": "অ্যাডমিন",
+        "en": "Admin"
+    },
+    "nav.cms": {
+        "bn": "সাইট সাজান",
+        "en": "Edit the site"
+    },
+    "person.name": {
+        "bn": "নাম",
+        "en": "Name"
+    },
+    "person.phone": {
+        "bn": "মোবাইল নম্বর",
+        "en": "Mobile number"
+    },
+    "person.password": {
+        "bn": "পাসওয়ার্ড",
+        "en": "Password"
+    },
+    "person.city": {
+        "bn": "শহর",
+        "en": "City"
+    },
+    "person.profession": {
+        "bn": "পেশা",
+        "en": "Profession"
+    },
+    "person.tshirt": {
+        "bn": "টি-শার্ট",
+        "en": "T-shirt"
+    },
+    "person.food": {
+        "bn": "খাবার",
+        "en": "Food"
+    },
+    "batch.year": {
+        "bn": "ব্যাচের বছর",
+        "en": "Batch year"
+    },
+    "batch.ssc": {
+        "bn": "এসএসসি ব্যাচ",
+        "en": "SSC batch"
+    },
+    "batch.short": {
+        "bn": "ব্যাচ",
+        "en": "Batch"
+    },
+    "batch.of": {
+        "bn": "ব্যাচ :year",
+        "en": "Batch of :year"
+    },
+    "group.science": {
+        "bn": "বিজ্ঞান",
+        "en": "Science"
+    },
+    "group.humanities": {
+        "bn": "মানবিক",
+        "en": "Humanities"
+    },
+    "group.business": {
+        "bn": "ব্যবসায় শিক্ষা",
+        "en": "Business studies"
+    },
+    "group.other": {
+        "bn": "অন্যান্য",
+        "en": "Other"
+    },
+    "type.alumnus": {
+        "bn": "অ্যালামনাস",
+        "en": "Alumnus"
+    },
+    "type.spouse": {
+        "bn": "স্বামী বা স্ত্রী",
+        "en": "Spouse"
+    },
+    "type.child": {
+        "bn": "সন্তান",
+        "en": "Child"
+    },
+    "type.guest": {
+        "bn": "অতিথি",
+        "en": "Guest"
+    },
+    "food.regular": {
+        "bn": "সাধারণ",
+        "en": "Regular"
+    },
+    "food.no_beef": {
+        "bn": "গরুর মাংস ছাড়া",
+        "en": "No beef"
+    },
+    "food.vegetarian": {
+        "bn": "নিরামিষ",
+        "en": "Vegetarian"
+    },
+    "form.optional": {
+        "bn": "(না দিলেও চলে)",
+        "en": "(optional)"
+    },
+    "form.choose": {
+        "bn": "বেছে নিন",
+        "en": "Choose"
+    },
+    "form.yes": {
+        "bn": "হ্যাঁ",
+        "en": "Yes"
+    },
+    "form.no": {
+        "bn": "না",
+        "en": "No"
+    },
+    "form.check": {
+        "bn": "উপরের লাল লেখাগুলো দেখে ঠিক করুন।",
+        "en": "Please correct the lines marked in red above."
+    },
+    "form.save": {
+        "bn": "সংরক্ষণ করুন",
+        "en": "Save"
+    },
+    "form.next": {
+        "bn": "পরের ধাপ",
+        "en": "Next step"
+    },
+    "form.cancel": {
+        "bn": "থাক",
+        "en": "Never mind"
+    },
+    "step.back": {
+        "bn": "ফিরে যান",
+        "en": "Go back"
+    },
+    "step.count": {
+        "bn": "ধাপ :n/:all",
+        "en": "Step :n of :all"
+    },
+    "wall.1947": {
+        "bn": "নিয়মিত ক্লাস শুরু",
+        "en": "Regular classes begin"
+    },
+    "wall.1991": {
+        "bn": "মেয়েদের কলেজ শাখা চালু",
+        "en": "The girls’ college section opens"
+    },
+    "wall.2027": {
+        "bn": "আশি বছর পূর্তি",
+        "en": "Eighty years"
+    },
+    "wall.joined": {
+        "bn": ":n জন যোগ দিয়েছেন",
+        "en": ":n joined so far"
+    },
+    "ledger.empty": {
+        "bn": "এই পাতাটি এখনো ফাঁকা।",
+        "en": "This page is still empty."
+    },
+    "ledger.some": {
+        "bn": "এই পাতায় :n জনের নাম উঠেছে।",
+        "en": "Names on this page so far: :n."
+    },
+    "ledger.write": {
+        "bn": "আপনার নাম লিখুন",
+        "en": "Write your name"
+    },
+    "sample.title": {
+        "bn": "পুনর্মিলনীর টিকিট",
+        "en": "Reunion ticket"
+    },
+    "sample.name": {
+        "bn": "আপনার নাম",
+        "en": "Your name"
+    },
+    "sample.note": {
+        "bn": "নমুনা টিকিট",
+        "en": "Sample ticket"
+    },
+    "sample.new": {
+        "bn": "এখনো স্ক্যান হয়নি",
+        "en": "Not scanned yet"
+    },
+    "sample.in": {
+        "bn": "ভেতরে আসুন",
+        "en": "Come in"
+    },
+    "sample.used": {
+        "bn": "আগেই ব্যবহৃত, ঢোকা যাবে না",
+        "en": "Already used, no entry"
+    },
+    "sample.scan": {
+        "bn": "স্ক্যান করে দেখুন",
+        "en": "Try a scan"
+    },
+    "sample.again": {
+        "bn": "আবার স্ক্যান করুন",
+        "en": "Scan it again"
+    },
+    "sample.reset": {
+        "bn": "নতুন করে দেখুন",
+        "en": "Start over"
+    },
+    "join.title": {
+        "bn": "যোগ দিন",
+        "en": "Join"
+    },
+    "join.phone": {
+        "bn": "আপনার মোবাইল নম্বর",
+        "en": "Your mobile number"
+    },
+    "join.phoneNote": {
+        "bn": "এই নম্বরে একটি কোড যাবে। পরে এই নম্বর দিয়েই লগ ইন করবেন।",
+        "en": "A code will be sent to this number. You will also log in with it later."
+    },
+    "join.send": {
+        "bn": "কোড পাঠান",
+        "en": "Send the code"
+    },
+    "join.haveAccount": {
+        "bn": "আগেই যোগ দিয়েছেন? লগ ইন করুন",
+        "en": "Already joined? Log in"
+    },
+    "join.code": {
+        "bn": "কোডটি লিখুন",
+        "en": "Enter the code"
+    },
+    "join.codeNote": {
+        "bn": "৬ অঙ্কের কোড এসএমএসে পাঠানো হয়েছে।",
+        "en": "A 6 digit code was sent by SMS."
+    },
+    "join.codeLabel": {
+        "bn": "কোড",
+        "en": "Code"
+    },
+    "join.confirm": {
+        "bn": "নিশ্চিত করুন",
+        "en": "Confirm"
+    },
+    "join.again": {
+        "bn": "আবার কোড পাঠান",
+        "en": "Send the code again"
+    },
+    "join.sentAgain": {
+        "bn": "নতুন কোড পাঠানো হয়েছে।",
+        "en": "A new code has been sent."
+    },
+    "login.heading": {
+        "bn": "আবার দেখা হলো",
+        "en": "Welcome back"
+    },
+    "login.note": {
+        "bn": "যোগ দেওয়ার সময় যে নম্বর আর পাসওয়ার্ড দিয়েছিলেন।",
+        "en": "Use the number and password from when you joined."
+    },
+    "login.byCode": {
+        "bn": "এসএমএস কোড দিয়ে ঢুকুন",
+        "en": "Use an SMS code instead"
+    },
+    "profile.batch": {
+        "bn": "আপনি কোন ব্যাচের?",
+        "en": "Which batch are you from?"
+    },
+    "profile.batchNote": {
+        "bn": "ব্যাচ প্রতিনিধি এই তথ্য দেখে আপনাকে চিনবেন।",
+        "en": "Your batch representative recognises you from this."
+    },
+    "profile.locked": {
+        "bn": "ব্যাচ এখন শুধু অ্যাডমিন বদলাতে পারবেন।",
+        "en": "Only an admin can change your batch now."
+    },
+    "profile.name": {
+        "bn": "পুরো নাম",
+        "en": "Full name"
+    },
+    "profile.who": {
+        "bn": "ফোন নম্বর কে দেখবে?",
+        "en": "Who sees your phone number?"
+    },
+    "profile.password": {
+        "bn": "পাসওয়ার্ড ঠিক করুন",
+        "en": "Choose a password"
+    },
+    "profile.passwordNote": {
+        "bn": "অন্তত ৮টি অক্ষর বা সংখ্যা।",
+        "en": "At least 8 characters."
+    },
+    "profile.newPassword": {
+        "bn": "নতুন পাসওয়ার্ড",
+        "en": "New password"
+    },
+    "profile.passwordKeep": {
+        "bn": "ফাঁকা রাখলে আগেরটিই থাকবে।",
+        "en": "Leave empty to keep the current one."
+    },
+    "profile.edit": {
+        "bn": "প্রোফাইল বদলান",
+        "en": "Edit profile"
+    },
+    "who.request": {
+        "bn": "কেউ না, অনুরোধ এলে জানাব",
+        "en": "Nobody, until I accept a request"
+    },
+    "who.batch": {
+        "bn": "শুধু আমার ব্যাচ",
+        "en": "Only my batch"
+    },
+    "who.members": {
+        "bn": "সব অনুমোদিত সদস্য",
+        "en": "All approved members"
+    },
+    "reunion.title": {
+        "bn": "পুনর্মিলনী",
+        "en": "Reunion"
+    },
+    "reunion.register": {
+        "bn": "রেজিস্ট্রেশন করুন",
+        "en": "Register"
+    },
+    "reunion.when": {
+        "bn": "কবে",
+        "en": "When"
+    },
+    "reunion.month": {
+        "bn": "মার্চ ২০২৭",
+        "en": "March 2027"
+    },
+    "reunion.with": {
+        "bn": "সঙ্গে আনতে পারবেন",
+        "en": "You can bring"
+    },
+    "reunion.limits": {
+        "bn": "স্বামী বা স্ত্রী, :child সন্তান, :guest অতিথি",
+        "en": "Spouse, :child children, :guest guests"
+    },
+    "reunion.closes": {
+        "bn": "রেজিস্ট্রেশনের শেষ দিন",
+        "en": "Last day to register"
+    },
+    "reunion.closed": {
+        "bn": "রেজিস্ট্রেশন এখন বন্ধ",
+        "en": "Registration is closed now"
+    },
+    "reunion.closedNote": {
+        "bn": "খুললে এই পাতাতেই রেজিস্ট্রেশন করা যাবে।",
+        "en": "You can register here once it opens."
+    },
+    "family.heading": {
+        "bn": "কে কে আসছেন?",
+        "en": "Who is coming?"
+    },
+    "family.note": {
+        "bn": "প্রত্যেকের আলাদা টিকিট হবে।",
+        "en": "Everyone gets their own ticket."
+    },
+    "family.me": {
+        "bn": "আমি (অ্যালামনাস)",
+        "en": "Me (alumnus)"
+    },
+    "family.less": {
+        "bn": ":kind কমান",
+        "en": "One less: :kind"
+    },
+    "family.more": {
+        "bn": ":kind বাড়ান",
+        "en": "One more: :kind"
+    },
+    "family.each": {
+        "bn": "কার কী মাপ, কী খাবার",
+        "en": "Names, sizes and food"
+    },
+    "family.total": {
+        "bn": "মোট",
+        "en": "Total"
+    },
+    "family.toPay": {
+        "bn": "টাকা পাঠাতে যান",
+        "en": "Go to payment"
+    },
+    "pay.heading": {
+        "bn": ":amount পাঠান",
+        "en": "Send :amount"
+    },
+    "pay.note": {
+        "bn": "বিকাশ বা নগদ অ্যাপে “সেন্ড মানি” করুন, তারপর ট্রানজেকশন আইডি লিখুন।",
+        "en": "Use “Send Money” in the bKash or Nagad app, then enter the transaction ID."
+    },
+    "pay.method": {
+        "bn": "পেমেন্টের মাধ্যম",
+        "en": "Payment method"
+    },
+    "pay.bkash": {
+        "bn": "বিকাশ",
+        "en": "bKash"
+    },
+    "pay.nagad": {
+        "bn": "নগদ",
+        "en": "Nagad"
+    },
+    "pay.to": {
+        "bn": ":method নম্বর",
+        "en": ":method number"
+    },
+    "pay.reference": {
+        "bn": "রেফারেন্সে লিখুন",
+        "en": "Write this as the reference:"
+    },
+    "pay.id": {
+        "bn": "ট্রানজেকশন আইডি",
+        "en": "Transaction ID"
+    },
+    "pay.from": {
+        "bn": "যে নম্বর থেকে পাঠিয়েছেন",
+        "en": "Number you sent it from"
+    },
+    "pay.submit": {
+        "bn": "জমা দিন",
+        "en": "Submit"
+    },
+    "pay.waitHeading": {
+        "bn": "নাম লেখা হয়েছে",
+        "en": "Your list is saved"
+    },
+    "pay.waitNote": {
+        "bn": ":n জনের নাম রাখা আছে। টিকিটের দাম কমিটি এখনো ঠিক করেনি। দাম ঠিক হলে আপনার পাতা থেকে টাকা পাঠিয়ে রেজিস্ট্রেশন শেষ করতে পারবেন।",
+        "en": "People on your list: :n. The committee has not set the ticket prices yet. Once it does, you can pay from your page and finish registering."
+    },
+    "me.waiting": {
+        "bn": "ব্যাচের অনুমোদনের অপেক্ষায়",
+        "en": "Waiting for the batch to approve"
+    },
+    "me.approved": {
+        "bn": "অনুমোদিত সদস্য",
+        "en": "Approved member"
+    },
+    "me.rejected": {
+        "bn": "ব্যাচ আপনাকে চিনতে পারেনি, অ্যাডমিন দেখছেন",
+        "en": "Your batch did not recognise you, an admin is checking"
+    },
+    "me.questions": {
+        "bn": "ব্যাচের প্রশ্ন",
+        "en": "Questions from your batch"
+    },
+    "me.answer": {
+        "bn": "উত্তর পাঠান",
+        "en": "Send answer"
+    },
+    "me.notRegistered": {
+        "bn": "আপনি এখনো রেজিস্ট্রেশন করেননি।",
+        "en": "You have not registered yet."
+    },
+    "me.people": {
+        "bn": "আসছেন",
+        "en": "Coming"
+    },
+    "me.count": {
+        "bn": ":n জন",
+        "en": ":n people"
+    },
+    "me.payment": {
+        "bn": "পেমেন্ট",
+        "en": "Payment"
+    },
+    "me.batchApproval": {
+        "bn": ":year ব্যাচের অনুমোদন",
+        "en": "Approval by the batch of :year"
+    },
+    "me.payRejected": {
+        "bn": "পেমেন্ট মেলেনি: :reason। ঠিক করে আবার জমা দিন।",
+        "en": "The payment did not match: :reason. Please correct it and submit again."
+    },
+    "me.finish": {
+        "bn": "রেজিস্ট্রেশন শেষ করুন",
+        "en": "Finish registering"
+    },
+    "me.changePeople": {
+        "bn": "কারা আসছেন বদলান",
+        "en": "Change who is coming"
+    },
+    "me.cancel": {
+        "bn": "আসতে পারছি না",
+        "en": "I cannot come"
+    },
+    "me.cancelNote": {
+        "bn": "সবার টিকিট বন্ধ হবে, আর কোষাধ্যক্ষ টাকা ফেরত পাঠাবেন।",
+        "en": "Everyone’s tickets stop working, and the treasurer returns your money."
+    },
+    "me.cancelUntil": {
+        "bn": "ফেরত চাওয়ার শেষ দিন :date।",
+        "en": "The last day to ask is :date."
+    },
+    "me.cancelYes": {
+        "bn": "হ্যাঁ, টাকা ফেরত চাই",
+        "en": "Yes, return my money"
+    },
+    "me.cancelNo": {
+        "bn": "না, আমি আসছি",
+        "en": "No, I am coming"
+    },
+    "me.keep": {
+        "bn": "মত বদলেছি, আমি আসছি",
+        "en": "I changed my mind, I am coming"
+    },
+    "me.requests": {
+        "bn": "আপনার নম্বর চেয়েছেন",
+        "en": "They asked for your number"
+    },
+    "me.give": {
+        "bn": "নম্বর দিন",
+        "en": "Share it"
+    },
+    "me.refuse": {
+        "bn": "না",
+        "en": "No"
+    },
+    "status.draft": {
+        "bn": "এখনো জমা হয়নি",
+        "en": "Not submitted yet"
+    },
+    "status.submitted": {
+        "bn": "কোষাধ্যক্ষ মেলাচ্ছেন",
+        "en": "The treasurer is checking it"
+    },
+    "status.confirmed": {
+        "bn": "মিলেছে",
+        "en": "Confirmed"
+    },
+    "status.cancelling": {
+        "bn": "টাকা ফেরতের অপেক্ষায়",
+        "en": "Waiting for the refund"
+    },
+    "status.cancelled": {
+        "bn": "বাতিল, টাকা ফেরত গেছে",
+        "en": "Cancelled and refunded"
+    },
+    "rep.open": {
+        "bn": "আপনার ব্যাচের প্রতিনিধি হতে চান? আপনি বন্ধুদের চিনে অনুমোদন দেবেন।",
+        "en": "Would you represent your batch? You would recognise and approve your classmates."
+    },
+    "rep.offer": {
+        "bn": "প্রতিনিধি হতে চাই",
+        "en": "I would like to"
+    },
+    "rep.pending": {
+        "bn": "প্রতিনিধি হওয়ার প্রস্তাব অ্যাডমিন দেখছেন।",
+        "en": "An admin is looking at your offer to represent the batch."
+    },
+    "rep.yes": {
+        "bn": "আপনি আপনার ব্যাচের প্রতিনিধি।",
+        "en": "You represent your batch."
+    },
+    "rep.declined": {
+        "bn": "এবার অন্য কেউ আপনার ব্যাচের প্রতিনিধি হয়েছেন। ধন্যবাদ।",
+        "en": "Someone else represents your batch this time. Thank you."
+    },
+    "tickets.none": {
+        "bn": "পেমেন্ট মিললে আর ব্যাচ অনুমোদন দিলে টিকিট এখানে আসবে। এসএমএসে জানাব।",
+        "en": "Your tickets appear here once the payment is confirmed and your batch approves you. We will send an SMS."
+    },
+    "tickets.swipe": {
+        "bn": ":nটি টিকিট, পাশে সরান",
+        "en": ":n tickets, swipe sideways"
+    },
+    "tickets.code": {
+        "bn": ":name, গেটে স্ক্যান করার কোড",
+        "en": "Gate code for :name"
+    },
+    "tickets.entered": {
+        "bn": "ভেতরে ঢুকেছেন",
+        "en": "Already inside"
+    },
+    "tickets.save": {
+        "bn": "ছবি হিসেবে সেভ করুন",
+        "en": "Save as a picture"
+    },
+    "tickets.lost": {
+        "bn": "টিকিট হারিয়েছে?",
+        "en": "Lost this ticket?"
+    },
+    "tickets.reissueNote": {
+        "bn": "নতুন কোড নিলে আগের কোডটি আর কাজ করবে না।",
+        "en": "With a new code, the old one stops working."
+    },
+    "tickets.reissueYes": {
+        "bn": "হ্যাঁ, নতুন কোড দিন",
+        "en": "Yes, give me a new code"
+    },
+    "members.heading": {
+        "bn": "কাকে খুঁজছেন?",
+        "en": "Who are you looking for?"
+    },
+    "members.all": {
+        "bn": "সব",
+        "en": "All"
+    },
+    "members.you": {
+        "bn": "আপনি",
+        "en": "You"
+    },
+    "members.ask": {
+        "bn": "নম্বর চেয়ে অনুরোধ",
+        "en": "Ask for the number"
+    },
+    "members.asked": {
+        "bn": "অনুরোধ গেছে",
+        "en": "Request sent"
+    },
+    "members.declined": {
+        "bn": "নম্বর দেননি",
+        "en": "Not shared"
+    },
+    "members.none": {
+        "bn": "কাউকে পাওয়া যায়নি। বানান বদলে দেখুন, বা তাঁকে লিংক পাঠিয়ে ডাকুন।",
+        "en": "Nobody found. Try another spelling, or send them a link to join."
+    },
+    "list.prev": {
+        "bn": "আগের পাতা",
+        "en": "Previous page"
+    },
+    "list.next": {
+        "bn": "পরের পাতা",
+        "en": "Next page"
+    },
+    "list.excel": {
+        "bn": "এক্সেলে নামান",
+        "en": "Download for Excel"
+    },
+    "approve.waiting": {
+        "bn": ":n জন আপনার অপেক্ষায়",
+        "en": ":n waiting for you"
+    },
+    "approve.done": {
+        "bn": "সবার উত্তর দেওয়া হয়েছে",
+        "en": "Everyone has an answer"
+    },
+    "approve.paid": {
+        "bn": "টাকা দিয়েছেন, অনুমোদন পেলেই টিকিট পাবেন",
+        "en": "Has paid, and gets tickets once approved"
+    },
+    "approve.notPaid": {
+        "bn": "এখনো রেজিস্ট্রেশন করেননি",
+        "en": "Has not registered yet"
+    },
+    "approve.refused": {
+        "bn": "ব্যাচ প্রতিনিধি চিনতে পারেননি",
+        "en": "Not recognised by the representative"
+    },
+    "approve.yes": {
+        "bn": "চিনি",
+        "en": "I know them"
+    },
+    "approve.ask": {
+        "bn": "প্রশ্ন করুন",
+        "en": "Ask a question"
+    },
+    "approve.no": {
+        "bn": "চিনি না",
+        "en": "I do not"
+    },
+    "approve.question": {
+        "bn": "কী জানতে চান?",
+        "en": "What would you like to ask?"
+    },
+    "approve.send": {
+        "bn": "প্রশ্ন পাঠান",
+        "en": "Send the question"
+    },
+    "approve.noAnswer": {
+        "bn": "এখনো উত্তর আসেনি",
+        "en": "No answer yet"
+    },
+    "money.waiting": {
+        "bn": ":nটি পেমেন্ট মেলানো বাকি, মোট :sum",
+        "en": ":n payments to check, :sum in total"
+    },
+    "money.done": {
+        "bn": "সব পেমেন্ট মেলানো শেষ",
+        "en": "All payments are checked"
+    },
+    "money.note": {
+        "bn": "বিকাশ বা নগদের স্টেটমেন্টের সঙ্গে আইডি ও টাকা মেলান। পুরোনোটি আগে। এ পর্যন্ত মিলেছে :sum।",
+        "en": "Check the ID and amount against the bKash or Nagad statement. Oldest first. Confirmed so far: :sum."
+    },
+    "money.who": {
+        "bn": "নাম ও ব্যাচ",
+        "en": "Name and batch"
+    },
+    "money.amount": {
+        "bn": "টাকা",
+        "en": "Amount"
+    },
+    "money.how": {
+        "bn": "মাধ্যম ও আইডি",
+        "en": "Method and ID"
+    },
+    "money.decision": {
+        "bn": "সিদ্ধান্ত",
+        "en": "Decision"
+    },
+    "money.match": {
+        "bn": "মিলেছে",
+        "en": "It matches"
+    },
+    "money.noMatch": {
+        "bn": "মেলেনি",
+        "en": "It does not"
+    },
+    "money.reason": {
+        "bn": "কেন মেলেনি?",
+        "en": "Why does it not match?"
+    },
+    "money.sendBack": {
+        "bn": "কারণ জানিয়ে ফেরত দিন",
+        "en": "Send back with the reason"
+    },
+    "money.refunds": {
+        "bn": "টাকা ফেরত দিতে হবে: :n",
+        "en": "Refunds to send: :n"
+    },
+    "money.refundNote": {
+        "bn": "যে নম্বর থেকে এসেছিল সেখানে টাকা পাঠান, তারপর ফেরতের আইডি লিখুন।",
+        "en": "Send the money to the number it came from, then enter the refund’s ID."
+    },
+    "money.refundId": {
+        "bn": "ফেরতের ট্রানজেকশন আইডি",
+        "en": "Refund transaction ID"
+    },
+    "money.returned": {
+        "bn": "ফেরত দিয়েছি",
+        "en": "I sent it"
+    },
+    "admin.members": {
+        "bn": "অনুমোদিত সদস্য",
+        "en": "Approved members"
+    },
+    "admin.pending": {
+        "bn": "অনুমোদনের অপেক্ষায়",
+        "en": "Waiting for approval"
+    },
+    "admin.people": {
+        "bn": "পুনর্মিলনীতে আসছেন",
+        "en": "Coming to the reunion"
+    },
+    "admin.money": {
+        "bn": "মিলানো টাকা",
+        "en": "Money confirmed"
+    },
+    "admin.entered": {
+        "bn": "গেটে ঢুকেছেন",
+        "en": "Entered at the gate"
+    },
+    "admin.noOrders": {
+        "bn": "টি-শার্ট ও খাবারের হিসাব পেমেন্ট আসা শুরু হলে এখানে উঠবে।",
+        "en": "T-shirt and food counts appear here once payments start."
+    },
+    "admin.offers": {
+        "bn": "প্রতিনিধি হতে চান",
+        "en": "Offers to represent a batch"
+    },
+    "admin.offersNote": {
+        "bn": "প্রতি ব্যাচে সর্বোচ্চ দুজন। ফোন করে নিশ্চিত হয়ে নিন।",
+        "en": "Two for each batch at most. Call them to be sure."
+    },
+    "admin.accept": {
+        "bn": "প্রতিনিধি করুন",
+        "en": "Accept"
+    },
+    "admin.decline": {
+        "bn": "না",
+        "en": "Decline"
+    },
+    "admin.reunion": {
+        "bn": "পুনর্মিলনীর নিয়ম",
+        "en": "Reunion settings"
+    },
+    "admin.reunionNote": {
+        "bn": "তারিখ ফাঁকা থাকলে সাইটে শুধু “মার্চ ২০২৭” দেখাবে। শেষ দিন ফাঁকা থাকলে নিজে বন্ধ না করা পর্যন্ত রেজিস্ট্রেশন চলবে।",
+        "en": "Without a date, the site shows only “March 2027”. Without a last day, registration stays open until you close it."
+    },
+    "admin.state": {
+        "bn": "রেজিস্ট্রেশন",
+        "en": "Registration"
+    },
+    "admin.date": {
+        "bn": "পুনর্মিলনীর তারিখ",
+        "en": "Reunion date"
+    },
+    "admin.closes": {
+        "bn": "রেজিস্ট্রেশনের শেষ দিন",
+        "en": "Last day to register"
+    },
+    "admin.refundUntil": {
+        "bn": "টাকা ফেরতের শেষ দিন",
+        "en": "Last day for refunds"
+    },
+    "admin.seats": {
+        "bn": "মোট আসন",
+        "en": "Total seats"
+    },
+    "admin.prices": {
+        "bn": "টিকিটের দাম",
+        "en": "Ticket prices"
+    },
+    "admin.pricesNote": {
+        "bn": "সব ধরনের দাম না বসানো পর্যন্ত কাউকে টাকা দিতে বলা হবে না।",
+        "en": "Nobody is asked to pay until every price is filled in."
+    },
+    "admin.recent": {
+        "bn": "অ্যালামনাস, :year ও পরের ব্যাচ",
+        "en": "Alumnus, batch of :year and later"
+    },
+    "admin.recentFrom": {
+        "bn": "কম দাম কোন ব্যাচ থেকে",
+        "en": "Lower price starts from batch"
+    },
+    "admin.roles": {
+        "bn": "কে কী দায়িত্বে",
+        "en": "Who does what"
+    },
+    "admin.role": {
+        "bn": "দায়িত্ব",
+        "en": "Role"
+    },
+    "admin.addRole": {
+        "bn": "দায়িত্ব দিন",
+        "en": "Give a role"
+    },
+    "admin.remove": {
+        "bn": "সরান",
+        "en": "Remove"
+    },
+    "admin.numbers": {
+        "bn": "টাকা নেওয়ার নম্বর",
+        "en": "Numbers that receive money"
+    },
+    "admin.numbersNote": {
+        "bn": "ফাঁকা রাখলে সেই মাধ্যম সদস্যরা দেখবেন না।",
+        "en": "Leave one empty and members will not see it."
+    },
+    "event.draft": {
+        "bn": "এখনো খোলেনি",
+        "en": "Not open yet"
+    },
+    "event.published": {
+        "bn": "চলছে",
+        "en": "Open"
+    },
+    "event.finished": {
+        "bn": "শেষ",
+        "en": "Finished"
+    },
+    "event.cancelled": {
+        "bn": "বাতিল",
+        "en": "Cancelled"
+    },
+    "role.super_admin": {
+        "bn": "সুপার অ্যাডমিন",
+        "en": "Super admin"
+    },
+    "role.treasurer": {
+        "bn": "কোষাধ্যক্ষ",
+        "en": "Treasurer"
+    },
+    "role.event_manager": {
+        "bn": "ইভেন্ট ম্যানেজার",
+        "en": "Event manager"
+    },
+    "role.batch_representative": {
+        "bn": "ব্যাচ প্রতিনিধি",
+        "en": "Batch representative"
+    },
+    "role.gate_volunteer": {
+        "bn": "গেট স্বেচ্ছাসেবক",
+        "en": "Gate volunteer"
+    },
+    "gate.which": {
+        "bn": "আপনি কোন গেটে?",
+        "en": "Which gate are you at?"
+    },
+    "gate.name": {
+        "bn": "গেটের নাম",
+        "en": "Gate name"
+    },
+    "gate.start": {
+        "bn": "স্ক্যান শুরু করুন",
+        "en": "Start scanning"
+    },
+    "gate.leave": {
+        "bn": "বের হোন",
+        "en": "Leave"
+    },
+    "gate.point": {
+        "bn": "টিকিটের কোডে ক্যামেরা ধরুন",
+        "en": "Point the camera at the ticket code"
+    },
+    "gate.checking": {
+        "bn": "মিলিয়ে দেখছি",
+        "en": "Checking"
+    },
+    "gate.noCamera": {
+        "bn": "ক্যামেরা খোলা যাচ্ছে না। ব্রাউজারে ক্যামেরার অনুমতি দিন, নয়তো নামের তালিকা খুলুন।",
+        "en": "The camera cannot be opened. Allow it in the browser, or use the name list."
+    },
+    "gate.openList": {
+        "bn": "নামের তালিকা খুলুন",
+        "en": "Open the name list"
+    },
+    "gate.list": {
+        "bn": "নামের তালিকা",
+        "en": "Name list"
+    },
+    "gate.find": {
+        "bn": "নাম, মোবাইল নম্বর বা রেফারেন্স",
+        "en": "Name, mobile number or reference"
+    },
+    "gate.search": {
+        "bn": "খুঁজুন",
+        "en": "Search"
+    },
+    "gate.member": {
+        "bn": "সদস্য :name",
+        "en": "with :name"
+    },
+    "gate.let": {
+        "bn": "ঢুকতে দিন",
+        "en": "Let in"
+    },
+    "gate.already": {
+        "bn": "আগেই ঢুকেছেন",
+        "en": "Already inside"
+    },
+    "gate.noTicket": {
+        "bn": "টিকিট নেই",
+        "en": "No ticket"
+    },
+    "gate.nobody": {
+        "bn": "এই নামে কেউ নেই।",
+        "en": "Nobody by that name."
+    },
+    "gate.scan": {
+        "bn": "ক্যামেরায় ফিরুন",
+        "en": "Back to the camera"
+    },
+    "gate.offline": {
+        "bn": "সংযোগ নেই। আবার চেষ্টা করুন।",
+        "en": "No connection. Try again."
+    },
+    "gate.signIn": {
+        "bn": "আবার লগ ইন করতে হবে।",
+        "en": "You need to log in again."
+    },
+    "gate.stopped": {
+        "bn": "স্ক্যান বন্ধ",
+        "en": "Scanning stopped"
+    },
+    "gate.hotspot": {
+        "bn": "ব্যাকআপ হটস্পটে যুক্ত হোন।",
+        "en": "Join the backup hotspot."
+    },
+    "gate.offlineNote": {
+        "bn": "সংযোগ ছাড়া কোডটি আগে ব্যবহার হয়েছে কি না জানা যায় না। হটস্পটও না পেলে ছাপানো নামের তালিকা দেখে ঢোকান।",
+        "en": "Without a connection nobody can tell whether a code was already used. If the hotspot fails too, use the printed name list."
+    },
+    "gate.retry": {
+        "bn": "আবার চেষ্টা করুন",
+        "en": "Try again"
+    },
+    "gate.ok": {
+        "bn": "ভেতরে আসুন",
+        "en": "Come in"
+    },
+    "gate.used": {
+        "bn": "আগেই ঢুকেছেন",
+        "en": "Already used"
+    },
+    "gate.void": {
+        "bn": "কোড বাতিল",
+        "en": "Code cancelled"
+    },
+    "gate.unknown": {
+        "bn": "কোড চেনা যাচ্ছে না",
+        "en": "Unknown code"
+    },
+    "gate.hand": {
+        "bn": "হাতে দিন:",
+        "en": "Hand over:"
+    },
+    "gate.usedNote": {
+        "bn": ":gate, :time। হাতে রিস্টব্যান্ড থাকলে ঢুকতে দিন, না থাকলে ডেস্কে পাঠান।",
+        "en": ":gate, :time. Let them in with a wristband, otherwise send them to the desk."
+    },
+    "gate.voidNote": {
+        "bn": "নতুন কোড নেওয়া হয়েছে বা টিকিট বাতিল হয়েছে। ফোনে নতুন টিকিটটি দেখাতে বলুন।",
+        "en": "A newer code exists or the ticket was cancelled. Ask for the newest ticket on their phone."
+    },
+    "gate.unknownNote": {
+        "bn": "এটি এই পুনর্মিলনীর টিকিট নয়। নাম দিয়ে খুঁজে দেখুন।",
+        "en": "This is not a ticket for this reunion. Try the name list."
+    },
+    "gate.coupons": {
+        "bn": "খাবারের কুপন",
+        "en": "Food coupons"
+    },
+    "gate.wristband": {
+        "bn": "রিস্টব্যান্ড",
+        "en": "Wristband"
+    },
+    "gate.given": {
+        "bn": "দিয়েছি, পরের জন",
+        "en": "Done, next person"
+    },
+    "gate.next": {
+        "bn": "পরের টিকিট স্ক্যান করুন",
+        "en": "Scan the next ticket"
+    },
+    "gate.notSaved": {
+        "bn": "সংরক্ষণ হয়নি। আবার চেষ্টা করুন।",
+        "en": "Not saved. Try again."
+    },
+    "tab.pages": {
+        "bn": "পাতা",
+        "en": "Pages"
+    },
+    "tab.look": {
+        "bn": "চেহারা",
+        "en": "Look"
+    },
+    "tab.form": {
+        "bn": "ফর্ম",
+        "en": "Form"
+    },
+    "tab.messages": {
+        "bn": "বার্তা ও টিকিট",
+        "en": "Messages and ticket"
+    },
+    "tab.modules": {
+        "bn": "মডিউল",
+        "en": "Modules"
+    },
+    "cms.saving": {
+        "bn": "ড্রাফট সেভ হচ্ছে",
+        "en": "Saving the draft"
+    },
+    "cms.waiting": {
+        "bn": "ড্রাফট সেভ আছে, :nটি অংশ প্রকাশের অপেক্ষায়",
+        "en": "Draft saved, :n parts waiting to be published"
+    },
+    "cms.clean": {
+        "bn": "সব বদল প্রকাশ হয়েছে",
+        "en": "Everything is published"
+    },
+    "cms.failed": {
+        "bn": "কাজটি হয়নি। আবার চেষ্টা করুন।",
+        "en": "That did not work. Try again."
+    },
+    "cms.publish": {
+        "bn": "প্রকাশ করুন",
+        "en": "Publish"
+    },
+    "cms.discard": {
+        "bn": "বদল বাদ দিন",
+        "en": "Discard changes"
+    },
+    "cms.discardYes": {
+        "bn": "হ্যাঁ, সব বদল বাদ দিন",
+        "en": "Yes, discard everything"
+    },
+    "cms.page": {
+        "bn": "পাতা",
+        "en": "Page"
+    },
+    "cms.site": {
+        "bn": "নাম, যোগাযোগ ও ফুটার",
+        "en": "Name, contact and footer"
+    },
+    "cms.newPage": {
+        "bn": "নতুন পাতা",
+        "en": "New page"
+    },
+    "cms.pageSettings": {
+        "bn": "পাতার নাম ও মেনু",
+        "en": "Page name and menu"
+    },
+    "cms.pageName": {
+        "bn": "পাতার নাম",
+        "en": "Page name"
+    },
+    "cms.inMenu": {
+        "bn": "মেনুতে দেখান",
+        "en": "Show in the menu"
+    },
+    "cms.removePage": {
+        "bn": "পাতাটি মুছুন",
+        "en": "Delete this page"
+    },
+    "cms.address": {
+        "bn": "ঠিকানা, ইংরেজিতে",
+        "en": "Address, in English letters"
+    },
+    "cms.makePage": {
+        "bn": "পাতা তৈরি করুন",
+        "en": "Create the page"
+    },
+    "cms.screenSize": {
+        "bn": "পর্দার মাপ",
+        "en": "Screen size"
+    },
+    "cms.laptop": {
+        "bn": "ল্যাপটপ",
+        "en": "Laptop"
+    },
+    "cms.phone": {
+        "bn": "ফোন",
+        "en": "Phone"
+    },
+    "cms.history": {
+        "bn": "আগের সংস্করণ",
+        "en": "Earlier versions"
+    },
+    "cms.historyNote": {
+        "bn": "যেটি ফেরাবেন সেটি ড্রাফট হবে। প্রকাশ না করা পর্যন্ত সাইট বদলাবে না।",
+        "en": "A restored version becomes the draft. The site changes only when you publish."
+    },
+    "cms.noHistory": {
+        "bn": "এখনো কিছু প্রকাশ করা হয়নি।",
+        "en": "Nothing has been published yet."
+    },
+    "cms.firstVersion": {
+        "bn": "শুরুর লেখা",
+        "en": "Starting content"
+    },
+    "cms.startContent": {
+        "bn": "প্রথম প্রকাশের আগে যা ছিল",
+        "en": "What was there before the first publish"
+    },
+    "cms.publishedBy": {
+        "bn": ":name প্রকাশ করেছেন",
+        "en": "Published by :name"
+    },
+    "cms.restore": {
+        "bn": "ফেরান",
+        "en": "Restore"
+    },
+    "cms.restoreThis": {
+        "bn": ":n নম্বর সংস্করণ ফেরান",
+        "en": "Restore version :n"
+    },
+    "cms.restored": {
+        "bn": "ড্রাফটে এসেছে",
+        "en": "Now in the draft"
+    },
+    "cms.sections": {
+        "bn": "পাতার অংশ",
+        "en": "Sections"
+    },
+    "cms.missing": {
+        "bn": ":nটি লেখায় ইংরেজি নেই, সেখানে বাংলা দেখাবে।",
+        "en": "Texts without English: :n. The Bangla shows there."
+    },
+    "cms.lacks": {
+        "bn": "ইংরেজি বাকি :n",
+        "en": "English missing: :n"
+    },
+    "cms.addSection": {
+        "bn": "অংশ যোগ করুন",
+        "en": "Add a section"
+    },
+    "cms.removeSection": {
+        "bn": "অংশটি মুছুন",
+        "en": "Delete this section"
+    },
+    "cms.pickSection": {
+        "bn": "পাতার যে অংশ বদলাতে চান, সেটিতে ক্লিক করুন।",
+        "en": "Click the part of the page you want to change."
+    },
+    "cms.edit": {
+        "bn": "সম্পাদনা",
+        "en": "Edit"
+    },
+    "cms.back": {
+        "bn": "সব অংশ",
+        "en": "All sections"
+    },
+    "cms.up": {
+        "bn": ":name, উপরে তুলুন",
+        "en": "Move :name up"
+    },
+    "cms.down": {
+        "bn": ":name, নিচে নামান",
+        "en": "Move :name down"
+    },
+    "cms.show": {
+        "bn": ":name, দেখান",
+        "en": "Show :name"
+    },
+    "cms.hide": {
+        "bn": ":name, লুকান",
+        "en": "Hide :name"
+    },
+    "cms.enEmpty": {
+        "bn": "না লিখলে বাংলাটাই দেখাবে",
+        "en": "Empty shows the Bangla"
+    },
+    "cms.row": {
+        "bn": ":n নম্বর",
+        "en": "Number :n"
+    },
+    "cms.addRow": {
+        "bn": "আরেকটি যোগ করুন",
+        "en": "Add another"
+    },
+    "cms.remove": {
+        "bn": "সরান",
+        "en": "Remove"
+    },
+    "cms.addImage": {
+        "bn": "ছবি দিন",
+        "en": "Add a picture"
+    },
+    "cms.otherImage": {
+        "bn": "অন্য ছবি দিন",
+        "en": "Use another picture"
+    },
+    "cms.uploading": {
+        "bn": "ছবি উঠছে",
+        "en": "Uploading"
+    },
+    "cms.uploadFailed": {
+        "bn": "ছবিটি ওঠেনি। ৬ মেগাবাইটের কম জেপিজি, পিএনজি বা ওয়েবপি দিন।",
+        "en": "The picture was not uploaded. Use a JPG, PNG or WebP under 6 MB."
+    },
+    "cms.preview": {
+        "bn": "যেমন দেখাবে",
+        "en": "How it will look"
+    },
+    "site.name": {
+        "bn": "সাইটের নাম",
+        "en": "Site name"
+    },
+    "site.association": {
+        "bn": "সংগঠনের পুরো নাম",
+        "en": "Full name of the association"
+    },
+    "site.address": {
+        "bn": "ঠিকানা",
+        "en": "Address"
+    },
+    "site.phone": {
+        "bn": "যোগাযোগের ফোন",
+        "en": "Contact phone"
+    },
+    "site.email": {
+        "bn": "ইমেইল",
+        "en": "Email"
+    },
+    "site.facebook": {
+        "bn": "ফেসবুক লিংক",
+        "en": "Facebook link"
+    },
+    "look.heading": {
+        "bn": "সাইটের চেহারা",
+        "en": "How the site looks"
+    },
+    "look.note": {
+        "bn": "এখানে বদলালে পুরো সাইট, টিকিট আর ফোনের পর্দা একসঙ্গে বদলাবে।",
+        "en": "A change here applies to the whole site, the tickets and phone screens together."
+    },
+    "look.main": {
+        "bn": "মূল রং",
+        "en": "Main colour"
+    },
+    "look.mainNote": {
+        "bn": "বোতাম ও বাছাই করা জিনিস",
+        "en": "Buttons and chosen items"
+    },
+    "look.gold": {
+        "bn": "টিকিটের রং",
+        "en": "Ticket colour"
+    },
+    "look.goldNote": {
+        "bn": "টিকিট ও গেটে ঢোকার সংকেত",
+        "en": "Tickets and the entry signal at the gate"
+    },
+    "look.black": {
+        "bn": "গাঢ় রং",
+        "en": "Dark colour"
+    },
+    "look.blackNote": {
+        "bn": "পেছনের রং",
+        "en": "Backgrounds"
+    },
+    "look.badMain": {
+        "bn": "মূল রঙের বোতামে লেখা পড়া কঠিন হবে।",
+        "en": "Text on main colour buttons will be hard to read."
+    },
+    "look.badGold": {
+        "bn": "টিকিটের রঙের ওপর লেখা পড়া কঠিন হবে।",
+        "en": "Text on the ticket colour will be hard to read."
+    },
+    "look.badBlack": {
+        "bn": "গাঢ় রংটি আরও গাঢ় করুন।",
+        "en": "Make the dark colour darker."
+    },
+    "look.badLine": {
+        "bn": "গাঢ় রঙের ওপর মূল রং চোখে পড়বে না।",
+        "en": "The main colour will be hard to see on the dark one."
+    },
+    "look.fine": {
+        "bn": "সব লেখা সহজে পড়া যাবে।",
+        "en": "All text will be easy to read."
+    },
+    "look.font": {
+        "bn": "হরফ",
+        "en": "Font"
+    },
+    "look.logo": {
+        "bn": "লোগো",
+        "en": "Logo"
+    },
+    "look.sample": {
+        "bn": "আপনার বছরে থামুন",
+        "en": "Stop at your year"
+    },
+    "forms.heading": {
+        "bn": "যোগ দেওয়ার প্রশ্ন",
+        "en": "Joining questions"
+    },
+    "forms.note": {
+        "bn": "প্রথম চারটি ছাড়া সিস্টেম চলে না, তাই সেগুলো সরানো যায় না। বাকি উত্তর এক্সেলের তালিকায় যোগ হবে।",
+        "en": "The system needs the first four, so they stay. The other answers go into the Excel list."
+    },
+    "forms.fixed": {
+        "bn": "সব সময় থাকবে",
+        "en": "Always there"
+    },
+    "forms.required": {
+        "bn": "দিতেই হবে",
+        "en": "Required"
+    },
+    "forms.optional": {
+        "bn": "না দিলেও চলে",
+        "en": "Optional"
+    },
+    "forms.hidden": {
+        "bn": "লুকানো",
+        "en": "Hidden"
+    },
+    "forms.hide": {
+        "bn": "লুকান",
+        "en": "Hide"
+    },
+    "forms.new": {
+        "bn": "নতুন প্রশ্ন",
+        "en": "New question"
+    },
+    "forms.add": {
+        "bn": "প্রশ্ন যোগ করুন",
+        "en": "Add the question"
+    },
+    "forms.question": {
+        "bn": "প্রশ্ন",
+        "en": "Question"
+    },
+    "forms.kind": {
+        "bn": "উত্তরের ধরন",
+        "en": "Kind of answer"
+    },
+    "forms.options": {
+        "bn": "যে উত্তরগুলো থেকে বাছবেন",
+        "en": "Answers to choose from"
+    },
+    "forms.addOption": {
+        "bn": "আরেকটি উত্তর",
+        "en": "Another answer"
+    },
+    "forms.preview": {
+        "bn": "সদস্য যেমন দেখবেন",
+        "en": "What members see"
+    },
+    "kind.text": {
+        "bn": "ছোট লেখা",
+        "en": "Short text"
+    },
+    "kind.one": {
+        "bn": "তালিকা থেকে একটি",
+        "en": "One from a list"
+    },
+    "kind.many": {
+        "bn": "একাধিক পছন্দ",
+        "en": "Several from a list"
+    },
+    "kind.yesno": {
+        "bn": "হ্যাঁ বা না",
+        "en": "Yes or no"
+    },
+    "kind.date": {
+        "bn": "তারিখ",
+        "en": "Date"
+    },
+    "msg.heading": {
+        "bn": "বার্তা ও টিকিট",
+        "en": "Messages and ticket"
+    },
+    "msg.signs": {
+        "bn": "পাঠানোর সময় নিজে নিজে বসবে:",
+        "en": "Filled in when sent:"
+    },
+    "msg.lost": {
+        "bn": "লেখায় :sign রাখতেই হবে।",
+        "en": "The text must keep :sign."
+    },
+    "msg.short": {
+        "bn": ":n অক্ষর, একটি এসএমএস। নাম বা লিংক বসলে লম্বা হবে।",
+        "en": ":n characters, one SMS. It grows when a name or link is filled in."
+    },
+    "msg.long": {
+        "bn": ":n অক্ষর, :partsটি এসএমএসের খরচ পড়বে।",
+        "en": ":n characters, billed as :parts SMS."
+    },
+    "msg.original": {
+        "bn": "আগের লেখায় ফিরুন",
+        "en": "Use the original text"
+    },
+    "msg.screen": {
+        "bn": "পর্দার লেখা",
+        "en": "Words on the screens"
+    },
+    "msg.screenNote": {
+        "bn": "বোতাম, নির্দেশ বা নোটিশের যেকোনো লেখা খুঁজে বদলান।",
+        "en": "Find any button, instruction or notice and change it."
+    },
+    "msg.search": {
+        "bn": "লেখাটি খুঁজুন",
+        "en": "Find the words"
+    },
+    "msg.nothing": {
+        "bn": "এমন কোনো লেখা নেই।",
+        "en": "No such words."
+    },
+    "msg.words": {
+        "bn": "লেখা",
+        "en": "Words"
+    },
+    "msg.keep": {
+        "bn": "এগুলো রেখে দিন, নিজে নিজে ভরবে: :signs",
+        "en": "Keep these, they are filled in: :signs"
+    },
+    "msg.ticket": {
+        "bn": "টিকিটের লেখা",
+        "en": "Words on the ticket"
+    },
+    "msg.ticketNote": {
+        "bn": "কিউআর কোড, নাম আর ব্যাচ সব সময় থাকবে।",
+        "en": "The QR code, name and batch always stay."
+    },
+    "msg.top": {
+        "bn": "উপরের লেখা",
+        "en": "Top line"
+    },
+    "msg.bottom": {
+        "bn": "নিচের নির্দেশ",
+        "en": "Instruction at the bottom"
+    },
+    "mod.heading": {
+        "bn": "কোন মডিউল চালু থাকবে",
+        "en": "Which modules are on"
+    },
+    "mod.note": {
+        "bn": "বন্ধ করলে মেনু আর পাতা সরে যায়, তথ্য থেকে যায়। আগে অ্যাডমিন বা একটি ব্যাচ দিয়ে পরীক্ষা করে তারপর সবার জন্য খুলুন।",
+        "en": "Switching one off hides its pages and keeps its data. Try it with admins or one batch before opening it to everyone."
+    },
+    "mod.who": {
+        "bn": ":name, কে দেখবেন",
+        "en": "Who sees :name"
+    },
+    "mod.everyone": {
+        "bn": "সবাই",
+        "en": "Everyone"
+    },
+    "mod.members": {
+        "bn": "অনুমোদিত সদস্য",
+        "en": "Approved members"
+    },
+    "mod.batch": {
+        "bn": "একটি ব্যাচ",
+        "en": "One batch"
+    },
+    "mod.admins": {
+        "bn": "শুধু অ্যাডমিন",
+        "en": "Admins only"
+    }
+}

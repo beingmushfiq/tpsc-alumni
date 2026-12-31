@@ -13,6 +13,7 @@ return new class extends Migration
 
     public function down(): void
     {
+        Schema::dropIfExists('representative_offers');
         Schema::dropIfExists('contact_requests');
         Schema::dropIfExists('role_assignments');
         Schema::dropIfExists('profiles');

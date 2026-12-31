@@ -36,6 +36,7 @@ CREATE TABLE profiles (
   profession VARCHAR(120) NULL, organization VARCHAR(150) NULL,
   city VARCHAR(100) NULL, country CHAR(2) NOT NULL DEFAULT 'BD',
   bio VARCHAR(1000) NULL,
+  answers JSON NULL COMMENT 'Answers to the questions super admins add in the CMS, by question id',
   phone_visibility ENUM('request','batch','members') NOT NULL DEFAULT 'request',
   email_visibility ENUM('request','batch','members') NOT NULL DEFAULT 'request',
   approval ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending',
@@ -51,7 +52,7 @@ CREATE TABLE profiles (
 CREATE TABLE role_assignments (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   user_id BIGINT UNSIGNED NOT NULL,
-  role ENUM('super_admin','treasurer','event_manager','content_editor','batch_representative','gate_volunteer') NOT NULL,
+  role ENUM('super_admin','treasurer','event_manager','batch_representative','gate_volunteer') NOT NULL,
   batch_id BIGINT UNSIGNED NULL COMMENT 'Set only for a batch representative',
   scope_key BIGINT UNSIGNED AS (IFNULL(batch_id, 0)) STORED,
   granted_by BIGINT UNSIGNED NULL,
@@ -71,4 +72,15 @@ CREATE TABLE contact_requests (
   UNIQUE (from_user_id, to_user_id), INDEX (to_user_id, status),
   FOREIGN KEY (from_user_id) REFERENCES users(id) ON DELETE CASCADE,
   FOREIGN KEY (to_user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE TABLE representative_offers (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL, batch_id BIGINT UNSIGNED NOT NULL,
+  status ENUM('pending','accepted','declined') NOT NULL DEFAULT 'pending',
+  decided_by BIGINT UNSIGNED NULL,
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL,
+  UNIQUE (user_id, batch_id), INDEX (status),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (batch_id) REFERENCES batches(id),
+  FOREIGN KEY (decided_by) REFERENCES users(id) ON DELETE SET NULL
 );

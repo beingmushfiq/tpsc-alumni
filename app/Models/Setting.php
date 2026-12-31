@@ -28,6 +28,7 @@ class Setting extends Model
 
     public static function put(string $key, mixed $value): void
     {
-        static::updateOrCreate(['key' => $key], ['value' => $value]);
+        // An emptied setting is removed, because the column does not hold null.
+        $value === null ? static::whereKey($key)->delete() : static::updateOrCreate(['key' => $key], ['value' => $value]);
     }
 }

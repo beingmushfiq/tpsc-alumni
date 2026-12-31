@@ -15,24 +15,27 @@
         "eslint-config-prettier": "^10.0.1",
         "eslint-plugin-react": "^7.37.3",
         "eslint-plugin-react-hooks": "^5.1.0",
+        "globals": "^15.14.0",
         "prettier": "^3.4.2",
         "prettier-plugin-organize-imports": "^4.1.0",
-        "typescript-eslint": "^8.23.0",
-        "globals": "^15.14.0"
+        "typescript-eslint": "^8.23.0"
     },
     "dependencies": {
+        "@fontsource-variable/anek-bangla": "^5.2.0",
+        "@fontsource-variable/noto-sans-bengali": "^6.0.1",
+        "@fontsource-variable/noto-serif-bengali": "^6.0.1",
+        "@fontsource/hind-siliguri": "^6.0.0",
         "@inertiajs/react": "^2.0.0",
+        "@types/qrcode": "^1.5.5",
         "@types/react": "^19.0.3",
         "@types/react-dom": "^19.0.2",
         "@vitejs/plugin-react": "^4.3.4",
         "laravel-vite-plugin": "^1.0",
+        "qr-scanner": "^1.4.2",
+        "qrcode": "^1.5.4",
         "react": "^19.0.0",
         "react-dom": "^19.0.0",
         "typescript": "^5.7.2",
-        "vite": "^6.0",
-        "@fontsource-variable/anek-bangla": "^5.2.0",
-        "qr-scanner": "^1.4.2",
-        "qrcode": "^1.5.4",
-        "@types/qrcode": "^1.5.5"
+        "vite": "^6.0"
     }
 }

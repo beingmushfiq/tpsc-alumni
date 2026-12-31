@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\ActivityLog;
 use App\Models\Batch;
 use App\Models\Profile;
+use App\Models\Registration;
 use App\Models\RoleAssignment;
 use App\Models\User;
 use App\Notifications\ApprovalQuestion;
+use App\Services\Sms\MemberSms;
 use App\Services\TicketService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -29,6 +31,7 @@ class ApprovalController extends Controller
         return Inertia::render('approvals', [
             'years' => $batchIds === null ? [] : Batch::whereIn('id', $batchIds)->orderBy('year')->pluck('year'),
             'total' => $pending->total(),
+            'prevPage' => $pending->previousPageUrl(),
             'nextPage' => $pending->nextPageUrl(),
             'people' => collect($pending->items())->map(fn (Profile $profile) => [
                 'id' => $profile->user_id,
@@ -38,13 +41,13 @@ class ApprovalController extends Controller
                 'group' => $profile->study_group,
                 'city' => $profile->city,
                 'profession' => $profile->profession,
-                'paid' => $profile->user->registrations->whereIn('status', ['submitted', 'confirmed'])->isNotEmpty(),
+                'paid' => $profile->user->registrations->whereIn('status', Registration::HOLDING)->isNotEmpty(),
                 'questions' => $profile->user->notifications->map(fn ($item) => ['text' => $item->data['text'], 'answer' => $item->data['answer'] ?? null])->values(),
             ]),
         ]);
     }
 
-    public function decide(Request $request, int $userId, TicketService $tickets): RedirectResponse
+    public function decide(Request $request, int $userId, TicketService $tickets, MemberSms $sms): RedirectResponse
     {
         $decision = $request->validate(['decision' => ['required', Rule::in(['approved', 'rejected'])]])['decision'];
         $profile = $this->reviewable($request->user())->findOrFail($userId);
@@ -57,7 +60,9 @@ class ApprovalController extends Controller
         ActivityLog::record("member.{$decision}", $profile);
 
         if ($decision === 'approved') {
-            $profile->user->registrations()->where('status', 'confirmed')->get()->each($tickets->issueIfReady(...));
+            // One SMS is enough: with a confirmed payment, the tickets message says it all.
+            $issued = $profile->user->registrations()->where('status', 'confirmed')->get()->filter($tickets->issueIfReady(...))->isNotEmpty();
+            $issued || $sms->send($profile->user, 'approved', ['url' => url('/me')]);
         }
 
         return back();

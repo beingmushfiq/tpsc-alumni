@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ActivityLog;
 use App\Models\Attendee;
+use App\Models\CheckIn;
 use App\Models\Event;
 use App\Models\Payment;
 use App\Models\Registration;
 use App\Models\Setting;
+use App\Services\TicketService;
 use App\Support\Phone;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
@@ -172,6 +175,65 @@ class ReunionController extends Controller
         }
 
         return redirect('/me')->with('notice', __('Your registration is submitted.'));
+    }
+
+    /** Asking for the money back. A draft has nothing to return, so it is simply removed. */
+    public function cancel(Request $request): RedirectResponse
+    {
+        $event = Event::reunion();
+
+        $notice = DB::transaction(function () use ($request, $event) {
+            $registration = Registration::query()
+                ->where('event_id', $event->id)
+                ->where('user_id', $request->user()->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($registration->status === 'draft' && $registration->payments()->doesntExist()) {
+                $registration->attendees()->delete();
+                $registration->delete();
+
+                return __('Your registration is removed.');
+            }
+
+            if ($registration->status !== 'confirmed') {
+                throw ValidationException::withMessages(['cancel' => __('Your payment is still being checked. Ask again once it is confirmed.')]);
+            }
+
+            if (! $event->refundsOpen()) {
+                throw ValidationException::withMessages(['cancel' => __('The last day for refunds has passed.')]);
+            }
+
+            // A gate locks the same rows, so nobody can enter while this is being decided.
+            $people = Attendee::where('registration_id', $registration->id)->lockForUpdate()->pluck('id');
+
+            if (CheckIn::whereIn('attendee_id', $people)->lockForUpdate()->exists()) {
+                throw ValidationException::withMessages(['cancel' => __('Someone has already entered with these tickets.')]);
+            }
+
+            // Tickets are refused at the gate from this moment, before the money goes back.
+            $registration->update(['status' => 'cancelling']);
+            ActivityLog::record('registration.cancelling', $registration);
+
+            return __('The treasurer will return your money.');
+        }, attempts: 3);
+
+        return redirect('/me')->with('notice', $notice);
+    }
+
+    /** Changing one's mind before the treasurer has sent the money back. */
+    public function keep(Request $request, TicketService $tickets): RedirectResponse
+    {
+        $registration = $request->user()->registrations()->where('event_id', Event::reunion()->id)->firstOrFail();
+
+        // One conditional update, so it cannot cross with the treasurer returning the money.
+        if (Registration::whereKey($registration->id)->where('status', 'cancelling')->update(['status' => 'confirmed']) === 0) {
+            throw ValidationException::withMessages(['cancel' => __('The money has already been returned.')]);
+        }
+
+        $tickets->issueIfReady($registration->fresh());
+
+        return redirect('/me')->with('notice', __('Your tickets work again.'));
     }
 
     private function registrationOf(Request $request, Event $event): ?Registration

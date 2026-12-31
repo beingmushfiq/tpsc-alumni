@@ -9,9 +9,12 @@ use App\Models\CheckIn;
 use App\Models\Event;
 use App\Models\Payment;
 use App\Models\Profile;
+use App\Models\Registration;
+use App\Models\RepresentativeOffer;
 use App\Models\RoleAssignment;
 use App\Models\Setting;
 use App\Models\User;
+use App\Site\Answers;
 use App\Support\Csv;
 use App\Support\Phone;
 use Illuminate\Http\RedirectResponse;
@@ -26,12 +29,12 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AdminController extends Controller
 {
-    private const ROLES = ['super_admin', 'treasurer', 'event_manager', 'content_editor', 'batch_representative', 'gate_volunteer'];
+    private const ROLES = ['super_admin', 'treasurer', 'event_manager', 'batch_representative', 'gate_volunteer'];
 
     public function show(Request $request): Response
     {
         $event = Event::reunion()->load('prices');
-        $counted = fn () => Attendee::whereHas('registration', fn ($query) => $query->where('event_id', $event->id)->whereIn('status', ['submitted', 'confirmed']));
+        $counted = fn () => Attendee::whereHas('registration', fn ($query) => $query->where('event_id', $event->id)->whereIn('status', Registration::HOLDING));
         $recentFrom = $event->prices->where('attendee_type', 'alumnus')->max('batch_year_from');
         $price = fn (string $type, ?int $from = null) => $event->prices
             ->where('attendee_type', $type)
@@ -53,6 +56,7 @@ class AdminController extends Controller
                 'status' => $event->status,
                 'date' => $event->starts_at?->timezone('Asia/Dhaka')->format('Y-m-d'),
                 'closes' => $event->registration_closes_at?->timezone('Asia/Dhaka')->format('Y-m-d'),
+                'refund_until' => $event->refund_until?->format('Y-m-d'),
                 'seat_limit' => $event->seat_limit,
                 'recent_from' => $recentFrom && $recentFrom > 1947 ? $recentFrom : 2020,
                 'alumnus' => $price('alumnus', 1947),
@@ -62,7 +66,6 @@ class AdminController extends Controller
                 'guest' => $price('guest'),
                 'bkash_number' => Setting::read('bkash_number'),
                 'nagad_number' => Setting::read('nagad_number'),
-                'contact_phone' => Setting::read('contact_phone'),
             ],
             'roles' => $request->user()->hasRole('super_admin')
                 ? RoleAssignment::with('user.profile', 'batch')->get()->filter(fn (RoleAssignment $item) => $item->user !== null)->map(fn (RoleAssignment $item) => [
@@ -71,6 +74,14 @@ class AdminController extends Controller
                     'year' => $item->batch?->year,
                     'name' => $item->user->profile?->displayName(),
                     'phone' => $item->user->phone,
+                ])->values()
+                : null,
+            'offers' => $request->user()->hasRole('super_admin')
+                ? RepresentativeOffer::with('user.profile', 'batch')->where('status', 'pending')->oldest()->get()->filter(fn (RepresentativeOffer $offer) => $offer->user !== null)->map(fn (RepresentativeOffer $offer) => [
+                    'id' => $offer->id,
+                    'name' => $offer->user->profile?->displayName(),
+                    'phone' => $offer->user->phone,
+                    'year' => $offer->batch->year,
                 ])->values()
                 : null,
         ]);
@@ -82,6 +93,7 @@ class AdminController extends Controller
             'status' => ['required', Rule::in(['draft', 'published', 'finished', 'cancelled'])],
             'date' => 'nullable|date',
             'closes' => 'nullable|date',
+            'refund_until' => 'nullable|date',
             'seat_limit' => 'nullable|integer|min:1|max:100000',
             'recent_from' => 'required|integer|between:1948,'.Batch::lastYear(),
             'alumnus' => 'nullable|integer|min:0|max:1000000',
@@ -98,6 +110,7 @@ class AdminController extends Controller
                 'starts_at' => isset($data['date']) ? Carbon::parse($data['date'], 'Asia/Dhaka')->utc() : null,
                 // Registration stays open until the end of the chosen day in Bangladesh.
                 'registration_closes_at' => isset($data['closes']) ? Carbon::parse($data['closes'], 'Asia/Dhaka')->endOfDay()->utc() : null,
+                'refund_until' => $data['refund_until'] ?? null,
                 'seat_limit' => $data['seat_limit'] ?? null,
             ]);
             $event->prices()->delete();
@@ -118,10 +131,9 @@ class AdminController extends Controller
         $data = $request->validate([
             'bkash_number' => 'nullable|string|max:30',
             'nagad_number' => 'nullable|string|max:30',
-            'contact_phone' => 'nullable|string|max:30',
         ]);
 
-        foreach (['bkash_number', 'nagad_number', 'contact_phone'] as $key) {
+        foreach (['bkash_number', 'nagad_number'] as $key) {
             $typed = $data[$key] ?? null;
 
             if ($typed && ! Phone::normalize($typed)) {
@@ -148,10 +160,16 @@ class AdminController extends Controller
         $user = User::where('phone', Phone::normalize($data['phone']))->first()
             ?? throw ValidationException::withMessages(['phone' => __('Nobody has joined with this number yet.')]);
 
+        $batchId = $data['role'] === 'batch_representative' ? Batch::firstOrCreate(['exam' => 'SSC', 'year' => $data['year']])->id : null;
+
+        if ($batchId && RepresentativeController::isFull($batchId)) {
+            throw ValidationException::withMessages(['year' => __('This batch already has two representatives.')]);
+        }
+
         $role = RoleAssignment::firstOrCreate([
             'user_id' => $user->id,
             'role' => $data['role'],
-            'batch_id' => $data['role'] === 'batch_representative' ? Batch::firstOrCreate(['exam' => 'SSC', 'year' => $data['year']])->id : null,
+            'batch_id' => $batchId,
         ], ['granted_by' => $request->user()->id]);
         ActivityLog::record('role.added', $role, $data);
 
@@ -175,11 +193,13 @@ class AdminController extends Controller
         return back()->with('notice', __('Saved.'));
     }
 
-    public function exportPeople(): StreamedResponse
+    public function exportPeople(Answers $answers): StreamedResponse
     {
+        $extra = $answers->extra();
+
         return Csv::download(
             'reunion-people.csv',
-            ['Reference', 'Status', 'Batch', 'Member', 'Phone', 'Person', 'Type', 'T-shirt', 'Food', 'Price', 'Entered'],
+            ['Reference', 'Status', 'Batch', 'Member', 'Phone', 'Person', 'Type', 'T-shirt', 'Food', 'Price', 'Entered', ...array_map(fn (array $question) => $question['name']['bn'], $extra)],
             Attendee::with('registration.user.profile.batch', 'checkIn')->whereHas('registration', fn ($query) => $query->where('event_id', Event::reunion()->id)),
             fn (Attendee $attendee) => [
                 $attendee->registration->reference,
@@ -193,6 +213,7 @@ class AdminController extends Controller
                 $attendee->food_choice,
                 $attendee->price,
                 $attendee->checkIn?->scanned_at->timezone('Asia/Dhaka')->format('Y-m-d H:i'),
+                ...array_map(fn (array $question) => $answers->readable($question, $attendee->registration->user->profile), $extra),
             ],
         );
     }

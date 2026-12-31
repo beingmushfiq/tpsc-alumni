@@ -6,7 +6,11 @@ use App\Models\Batch;
 use App\Models\ContactRequest;
 use App\Models\Event;
 use App\Models\Profile;
+use App\Models\Registration;
+use App\Models\RepresentativeOffer;
 use App\Models\User;
+use App\Site\Answers;
+use App\Site\Modules;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -18,15 +22,19 @@ use Inertia\Response;
 
 class ProfileController extends Controller
 {
+    public function __construct(private Answers $answers) {}
+
     public function edit(Request $request): Response
     {
         $user = $request->user();
 
         return Inertia::render('join/profile', [
             'profile' => $user->profile ? [
-                ...$user->profile->only(['name_bn', 'name_en', 'study_group', 'profession', 'city', 'phone_visibility']),
+                ...$user->profile->only(['name_bn', 'name_en', 'phone_visibility']),
                 'year' => $user->profile->batch->year,
             ] : null,
+            'answers' => (object) $this->answers->of($user->profile),
+            'questions' => $this->answers->questions(),
             'batchLocked' => $this->batchIsLocked($user),
             'hasPassword' => $user->password !== null,
         ]);
@@ -40,12 +48,10 @@ class ProfileController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:150',
             'year' => 'required|integer|between:'.Batch::FIRST_YEAR.','.Batch::lastYear(),
-            'study_group' => ['nullable', Rule::in(['science', 'humanities', 'business', 'other'])],
-            'profession' => 'nullable|string|max:120',
-            'city' => 'nullable|string|max:100',
             'phone_visibility' => ['required', Rule::in(['request', 'batch', 'members'])],
             'password' => [$user->password === null ? 'required' : 'nullable', Password::min(8)],
-        ]);
+            ...$this->answers->rules(),
+        ], [], $this->answers->names());
 
         if (! $isNew && $this->batchIsLocked($user) && $user->profile->batch->year !== (int) $data['year']) {
             throw ValidationException::withMessages(['year' => __('Your batch can only be changed by an admin now.')]);
@@ -57,11 +63,12 @@ class ProfileController extends Controller
             $nameColumn = preg_match('/\p{Bengali}/u', $data['name']) ? 'name_bn' : 'name_en';
 
             $profile->fill([
-                ...collect($data)->only(['study_group', 'profession', 'city', 'phone_visibility'])->all(),
+                'phone_visibility' => $data['phone_visibility'],
                 $nameColumn => $data['name'],
                 'batch_id' => Batch::firstOrCreate(['exam' => 'SSC', 'year' => $data['year']])->id,
             ]);
             $profile->user_id = $user->id;
+            $this->answers->fill($profile, $data);
 
             if ($profile->approval === 'rejected') {
                 $profile->approval = 'pending';
@@ -74,7 +81,7 @@ class ProfileController extends Controller
             }
         });
 
-        return $isNew ? redirect('/reunion/register') : redirect('/me')->with('notice', __('Saved.'));
+        return $isNew ? redirect(app(Modules::class)->allows('reunion', $user->fresh()) ? '/reunion/register' : '/me') : redirect('/me')->with('notice', __('Saved.'));
     }
 
     public function me(Request $request): Response
@@ -96,8 +103,16 @@ class ProfileController extends Controller
             'registration' => $registration ? [
                 'status' => $registration->status,
                 'people' => $registration->attendees_count,
+                'refundsOpen' => Event::reunion()->refundsOpen(),
+                'refundUntil' => Event::reunion()->refund_until?->format('Y-m-d'),
                 'rejectedReason' => $registration->payments->first()?->status === 'rejected' ? $registration->payments->first()->reason : null,
             ] : null,
+            'representative' => match (true) {
+                $user->roles->where('role', 'batch_representative')->where('batch_id', $user->profile->batch_id)->isNotEmpty() => 'yes',
+                ! $user->isApproved() => null,
+                default => RepresentativeOffer::where('user_id', $user->id)->where('batch_id', $user->profile->batch_id)->value('status')
+                    ?? (RepresentativeController::isFull($user->profile->batch_id) ? null : 'open'),
+            },
             'questions' => $user->unreadNotifications->map(fn ($item) => ['id' => $item->id, 'text' => $item->data['text'], 'from' => $item->data['from']]),
             'requests' => ContactRequest::with('sender.profile.batch')
                 ->where('to_user_id', $user->id)
@@ -129,6 +144,6 @@ class ProfileController extends Controller
     private function batchIsLocked(User $user): bool
     {
         return $user->isApproved()
-            || $user->registrations()->whereIn('status', ['submitted', 'confirmed'])->exists();
+            || $user->registrations()->whereIn('status', Registration::HOLDING)->exists();
     }
 }

@@ -9,11 +9,11 @@ class Event extends Model
 {
     public const TYPES = ['alumnus', 'spouse', 'child', 'guest'];
 
-    protected $fillable = ['slug', 'title_bn', 'title_en', 'about', 'venue', 'starts_at', 'ends_at', 'registration_opens_at', 'registration_closes_at', 'seat_limit', 'status'];
+    protected $fillable = ['slug', 'title_bn', 'title_en', 'about', 'venue', 'starts_at', 'ends_at', 'registration_opens_at', 'registration_closes_at', 'refund_until', 'seat_limit', 'status'];
 
     protected function casts(): array
     {
-        return ['starts_at' => 'datetime', 'ends_at' => 'datetime', 'registration_opens_at' => 'datetime', 'registration_closes_at' => 'datetime'];
+        return ['starts_at' => 'datetime', 'ends_at' => 'datetime', 'registration_opens_at' => 'datetime', 'registration_closes_at' => 'datetime', 'refund_until' => 'date:Y-m-d'];
     }
 
     public function prices(): HasMany
@@ -58,6 +58,16 @@ class Event extends Model
     {
         return Attendee::whereHas('registration', fn ($query) => $query
             ->where('event_id', $this->id)
-            ->whereIn('status', ['submitted', 'confirmed']))->count();
+            ->whereIn('status', Registration::HOLDING))->count();
+    }
+
+    /** A member can ask for the money back until the end of the last day, and never once the reunion has begun. */
+    public function refundsOpen(): bool
+    {
+        $today = now('Asia/Dhaka')->format('Y-m-d');
+
+        return $this->status === 'published'
+            && ($this->refund_until === null || $today <= $this->refund_until->format('Y-m-d'))
+            && ($this->starts_at === null || $this->starts_at->isFuture());
     }
 }
