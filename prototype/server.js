@@ -721,13 +721,11 @@ route('GET', '/tickets', 'profile module:reunion', ({ me }) => {
     return page('tickets', {
         ticket: live('messages').ticket,
         year: me.profile.year,
-        tickets: (registration?.status === 'confirmed' ? registration.people : [])
-            .filter(validTicket)
-            .map((person) => ({
-                ...pick(person, 'type', 'name', 'tshirt_size', 'food_choice'),
-                ...pick(validTicket(person), 'id', 'code'),
-                used: !!person.entered,
-            })),
+        tickets: (registration?.status === 'confirmed' ? registration.people : []).filter(validTicket).map((person) => ({
+            ...pick(person, 'type', 'name', 'tshirt_size', 'food_choice'),
+            ...pick(validTicket(person), 'id', 'code'),
+            used: !!person.entered,
+        })),
     });
 });
 route('POST', '/tickets/{id}/reissue', 'profile module:reunion', ({ me, args }) => {
