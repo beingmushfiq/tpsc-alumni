@@ -54,7 +54,8 @@ class AccountRemoval
             $files = [$profile->photo_path, ...$posts->pluck('cover_path'), ...$pictures->flatMap->files()];
             $phone = $user->phone;
 
-            $user->registrations()->whereDoesntHave('payments')->delete();
+            // Tickets and payments stay for the counts at the gate and the accounts, without names.
+            $user->registrations()->whereDoesntHave('payments')->whereDoesntHave('attendees', fn ($query) => $query->has('tickets'))->delete();
             $kept = $user->registrations()->pluck('id');
             Attendee::whereIn('registration_id', $kept)->update(['name' => '—']);
             $user->registrations()->where('status', 'draft')->update(['status' => 'cancelled']);
@@ -90,7 +91,7 @@ class AccountRemoval
             ])->save();
             $user->forceFill([
                 'phone' => "deleted-{$user->id}",
-                ...array_fill_keys(['phone_verified_at', 'email', 'google_id', 'password', 'remember_token'], null),
+                ...array_fill_keys(['phone_verified_at', 'username', 'email', 'google_id', 'password', 'remember_token'], null),
             ])->save();
             $user->delete();
 

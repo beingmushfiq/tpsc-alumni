@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Attendee;
 use App\Models\Event;
 use App\Models\Payment;
 use App\Models\Registration;
@@ -44,6 +45,20 @@ class EventTest extends TestCase
         $this->actingAs($member)->post("/events/{$event->id}/cancel")->assertSessionHasNoErrors();
         $this->assertSame(0, Registration::count());
         $this->actingAs($late)->post("/events/{$event->id}/register", ['guests' => ['বোন'], 'total' => 0])->assertSessionHasNoErrors();
+    }
+
+    public function test_someone_who_had_a_free_ticket_can_delete_their_account_afterwards(): void
+    {
+        $this->open('events');
+        $event = $this->event(['guest' => 0]);
+        $member = User::factory()->member()->create();
+        $member->forceFill(['username' => 'someone'])->save();
+        $this->actingAs($member)->post("/events/{$event->id}/register", ['guests' => ['ভাই'], 'total' => 0])->assertSessionHasNoErrors();
+        $event->update(['status' => 'finished']);
+
+        $this->delete('/me', ['password' => 'password'])->assertSessionHasNoErrors()->assertRedirect('/');
+        $this->assertSame(['—', '—'], Attendee::pluck('name')->all());
+        $this->assertDatabaseMissing('users', ['username' => 'someone']);
     }
 
     public function test_a_paid_event_waits_for_the_treasurer_and_only_its_own_gate_opens(): void
