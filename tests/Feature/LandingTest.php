@@ -3,9 +3,12 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
 class LandingTest extends TestCase
@@ -52,5 +55,24 @@ class LandingTest extends TestCase
         $this->assertGuest();
         $this->post('/superadmin-login', ['username' => 'The Admin', 'password' => 'a long password'])->assertRedirect('/admin');
         $this->assertAuthenticatedAs($admin);
+    }
+
+    public function test_the_demo_logins_work_on_a_developers_machine_only(): void
+    {
+        $this->seed();
+        $login = ['phone' => 'Mushfiq', 'password' => '12345678'];
+        $this->post('/login', $login)->assertSessionHasErrors('phone');
+
+        $this->withoutMiddleware(ValidateCsrfToken::class);
+        $this->app['env'] = 'local';
+        $this->post('/login', $login)->assertRedirect('/me');
+        $this->post('/logout');
+        $this->post('/locale', ['locale' => 'en']);
+        $this->post('/superadmin-login', ['username' => 'Super Admin', 'password' => '12345678'])->assertRedirect('/admin');
+        $this->assertSame('en', User::where('username', 'Super Admin')->value('locale'));
+
+        $this->app['env'] = 'production';
+        $this->expectException(HttpException::class);
+        $this->app->call([new DatabaseSeeder, 'run']);
     }
 }

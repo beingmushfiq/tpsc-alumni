@@ -66,12 +66,14 @@ class AuthController extends Controller
 
     public function login(): Response
     {
-        return Inertia::render('login');
+        return Inertia::render('login', ['byName' => app()->isLocal()]);
     }
 
     public function password(Request $request): RedirectResponse
     {
-        $phone = $this->phoneFrom($request);
+        // The demo people also have usernames, which work on a developer's machine only.
+        $named = app()->isLocal() ? User::where('username', (string) $request->string('phone')->trim())->value('phone') : null;
+        $phone = $named ?? $this->phoneFrom($request);
         $request->validate(['password' => 'required|string']);
 
         if (! Auth::validate(['phone' => $phone, 'password' => $request->input('password')])) {
@@ -118,6 +120,11 @@ class AuthController extends Controller
 
         Auth::login($user, remember: true);
         $request->session()->regenerate();
+
+        // A language picked just before signing in wins over the one kept from last time.
+        if ($picked = $request->session()->get('locale')) {
+            $user->update(['locale' => $picked]);
+        }
 
         return $user->profile ? redirect()->intended('/me') : redirect('/join/profile');
     }

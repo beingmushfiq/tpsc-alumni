@@ -2,7 +2,7 @@ import { Link, useForm } from '@inertiajs/react';
 import { useText } from '../lib/text';
 import { Problem, Steps } from '../parts/steps';
 
-/** The prototype also signs members in by username. On the real site members use their number. */
+/** The prototype and a developer's machine also sign members in by username. On the real site members use their number. */
 export default function Login({ byName = false }: { byName?: boolean }) {
     const { t } = useText();
     const form = useForm({ phone: '', password: '' });
