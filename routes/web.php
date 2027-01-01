@@ -22,6 +22,8 @@ use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'show']);
+// Facebook and WhatsApp fetch this, so it needs no session.
+Route::get('/share/{year}.jpg', [PageController::class, 'card'])->whereNumber('year')->withoutMiddleware('web')->middleware('throttle:120,1');
 Route::post('/locale', [PageController::class, 'locale']);
 
 Route::middleware('guest')->group(function () {
@@ -30,6 +32,8 @@ Route::middleware('guest')->group(function () {
     Route::get('/join/code', [AuthController::class, 'code']);
     Route::post('/join/code', [AuthController::class, 'verify'])->middleware('throttle:sign-in');
     Route::get('/login', [AuthController::class, 'login'])->name('login');
+    Route::get('/superadmin-login', [AuthController::class, 'superAdmin']);
+    Route::post('/superadmin-login', [AuthController::class, 'superAdminPassword'])->middleware('throttle:sign-in');
     Route::post('/login', [AuthController::class, 'password'])->middleware('throttle:sign-in');
 });
 

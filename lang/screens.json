@@ -2298,5 +2298,33 @@
     "wall.first": {
         "bn": "আপনিই প্রথম যোগ দিন",
         "en": "Be the first to join"
+    },
+    "share.call": {
+        "bn": "ব্যাচের বন্ধুদের ডাকুন",
+        "en": "Call your batchmates"
+    },
+    "share.text": {
+        "bn": "আমাদের :year ব্যাচ এখানে একসঙ্গে হচ্ছে। তুমিও যোগ দাও।",
+        "en": "Our batch of :year is coming together here. Join us."
+    },
+    "share.copy": {
+        "bn": "লিংক কপি করুন",
+        "en": "Copy the link"
+    },
+    "share.copied": {
+        "bn": "লিংক কপি হয়েছে",
+        "en": "Link copied"
+    },
+    "sa.title": {
+        "bn": "সুপার অ্যাডমিন",
+        "en": "Super admin"
+    },
+    "sa.note": {
+        "bn": "শুধু সুপার অ্যাডমিনদের জন্য।",
+        "en": "For super admins only."
+    },
+    "sa.username": {
+        "bn": "ইউজারনেম",
+        "en": "Username"
     }
 }

@@ -37,7 +37,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Model::preventLazyLoading(! $this->app->isProduction());
 
-        $number = fn (Request $request) => Phone::normalize($request->input('phone') ?? $request->session()->get('join.phone')) ?? 'none';
+        $number = fn (Request $request) => Phone::normalize($request->input('phone') ?? $request->session()->get('join.phone')) ?? 'name-'.mb_strtolower(mb_substr((string) $request->string('username'), 0, 60));
 
         // SMS costs money and can be abused, so limits apply to the number and to the connection.
         RateLimiter::for('sms', fn (Request $request) => [

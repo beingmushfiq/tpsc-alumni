@@ -81,6 +81,26 @@ class AuthController extends Controller
         return $this->signIn($request, User::where('phone', $phone)->firstOrFail());
     }
 
+    public function superAdmin(): Response
+    {
+        return Inertia::render('superadmin');
+    }
+
+    public function superAdminPassword(Request $request): RedirectResponse
+    {
+        $data = $request->validate(['username' => 'required|string|max:60', 'password' => 'required|string']);
+        $user = User::where('username', $data['username'])->first();
+
+        // The same answer for everyone, so the page never says who is a super admin.
+        if (! Auth::validate($data) || ! $user?->hasRole('super_admin')) {
+            throw ValidationException::withMessages(['password' => __('The username or password does not match.')]);
+        }
+
+        $request->session()->put('url.intended', url('/admin'));
+
+        return $this->signIn($request, $user);
+    }
+
     public function logout(Request $request): RedirectResponse
     {
         Auth::logout();

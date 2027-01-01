@@ -60,7 +60,7 @@ return [
     'fixed_pages' => ['home', 'reunion', 'about', 'committee', 'news', 'souvenir'],
 
     // Page addresses that belong to the platform itself.
-    'reserved' => ['admin', 'approvals', 'batches', 'blood', 'build', 'cms', 'contact-requests', 'contribute', 'gallery', 'gate', 'images', 'jobs', 'join', 'locale', 'login', 'logout', 'me', 'members', 'money', 'photos', 'pictures', 'representatives', 'review', 'storage', 'tickets', 'up'],
+    'reserved' => ['admin', 'approvals', 'batches', 'blood', 'build', 'cms', 'contact-requests', 'contribute', 'gallery', 'gate', 'images', 'jobs', 'join', 'locale', 'login', 'logout', 'me', 'members', 'money', 'photos', 'pictures', 'representatives', 'review', 'share', 'storage', 'superadmin-login', 'tickets', 'up'],
 
     // SMS texts. "source" is the text used until a super admin writes another one.
     'sms' => [

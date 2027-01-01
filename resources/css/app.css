@@ -513,6 +513,13 @@ textarea.in {
 .strip .btn {
     margin-left: auto;
 }
+.share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+}
 .bar .more {
     margin: 0;
 }

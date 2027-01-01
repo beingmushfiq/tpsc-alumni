@@ -3,6 +3,7 @@ CREATE TABLE users (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   phone VARCHAR(20) NOT NULL UNIQUE COMMENT 'International format, +8801...',
   phone_verified_at TIMESTAMP NULL,
+  username VARCHAR(60) NULL UNIQUE COMMENT 'Super admins only, for their own sign-in page',
   email VARCHAR(191) NULL UNIQUE,
   google_id VARCHAR(191) NULL UNIQUE,
   password VARCHAR(255) NULL,

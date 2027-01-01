@@ -5,6 +5,7 @@ import { useShared, useText } from '../lib/text';
 import type { Live, Section, Words } from '../lib/types';
 import { PhotoWall } from './photo-wall';
 import { Qr } from './qr';
+import { Share } from './share';
 import { WritingList } from './writing-list';
 import { YearPicker, yearIn } from './year-picker';
 
@@ -39,7 +40,8 @@ function useJoinHref() {
 
 function Wall({ f, year, setYear, live }: Props) {
     const { say, t, num, locale } = useText();
-    const { lastYear, site } = useShared();
+    const { lastYear, site, me } = useShared();
+    const batchPage = site.modules.includes('batches');
     const join = useJoinHref();
     const joined = live.counts[year] ?? 0;
     const notes = rows(f).map((row) => ({ year: yearIn((row.title as Words).bn), fact: say(row.text as Words), image: row.image as string }));
@@ -82,17 +84,23 @@ function Wall({ f, year, setYear, live }: Props) {
                         {say(words(f, 'title'))} <span>{joined > 0 ? t('wall.joined', { n: joined }) : t('wall.first')}</span>
                         <small key={year}>{fact}</small>
                     </h1>
-                    {site.modules.includes('batches') && (
+                    {batchPage && !me && (
                         <Link href={`/batches/${year}`} className="more">
                             {t('bp.page')}
                         </Link>
                     )}
                     <div className="go">
                         <YearPicker label={t('batch.yours')} year={year} onChange={setYear} />
-                        {button && (
-                            <Link href={join} className="btn" onClick={() => keepStart({ year })}>
-                                {button}
+                        {batchPage && me ? (
+                            <Link href={`/batches/${year}`} className="btn">
+                                {t('bp.page')}
                             </Link>
+                        ) : (
+                            button && (
+                                <Link href={join} className="btn" onClick={() => keepStart({ year })}>
+                                    {button}
+                                </Link>
+                            )
                         )}
                     </div>
                 </div>
@@ -160,6 +168,7 @@ function Ledger({ f, year, name, setName, live }: Props) {
                         {say(words(f, 'button'))}
                     </Link>
                 )}
+                <Share year={year} />
             </div>
         </section>
     );
@@ -554,21 +563,23 @@ const KINDS: Record<string, (props: Props) => ReactNode> = {
 type SectionsProps = {
     sections: Section[];
     live: Live;
+    /** The year where the wall stops: the batch in a shared link, or the member's own. */
+    start?: number | null;
     style?: CSSProperties;
     /** Wraps each section, so the CMS can make it clickable. */
     wrap?: (section: Section, content: ReactNode) => ReactNode;
 };
 
-export function Sections({ sections, live, style, wrap }: SectionsProps) {
+export function Sections({ sections, live, start, style, wrap }: SectionsProps) {
     const [year, setYear] = useState(FIRST);
     const [name, setName] = useState('');
 
     // The wall rolls from the first batch to a middle one, which shows that the years move.
     useEffect(() => {
-        const timer = setTimeout(() => setYear((now) => (now === FIRST ? 1998 : now)), 350);
+        const timer = setTimeout(() => setYear((now) => (now === FIRST ? (start ?? 1998) : now)), 350);
 
         return () => clearTimeout(timer);
-    }, []);
+    }, [start]);
 
     return (
         <div className="pv" style={style}>

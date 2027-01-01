@@ -81,5 +81,7 @@
     "Close an earlier request first.": "আগে পুরোনো একটি অনুরোধ বন্ধ করুন।",
     "Your job post is live.": "চাকরির খবরটি উঠেছে।",
     "Thank you. An admin will look at it.": "ধন্যবাদ। একজন অ্যাডমিন দেখবেন।",
-    "Choose a time within the next 30 days.": "আগামী ৩০ দিনের মধ্যে একটি সময় বেছে নিন।"
+    "Choose a time within the next 30 days.": "আগামী ৩০ দিনের মধ্যে একটি সময় বেছে নিন।",
+    "Batch of :year, join us": ":year ব্যাচ, যোগ দিন",
+    "The username or password does not match.": "ইউজারনেম বা পাসওয়ার্ড মেলেনি।"
 }

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Batch;
+use App\Site\BatchCard;
 use App\Site\Modules;
 use App\Site\PageData;
 use App\Site\SiteContent;
@@ -16,7 +18,7 @@ class PageController extends Controller
     /** Pages that belong to a module follow its switch. */
     public const MODULES = ['reunion' => 'reunion', 'news' => 'news', 'souvenir' => 'souvenir'];
 
-    public function show(Request $request, SiteContent $site, Modules $modules, PageData $live, string $slug = 'home'): Response|RedirectResponse
+    public function show(Request $request, SiteContent $site, Modules $modules, PageData $live, BatchCard $card, string $slug = 'home'): Response|RedirectResponse
     {
         $page = $site->get("page:{$slug}");
         abort_if($page === null || ($slug === 'home' && $request->path() === 'home'), 404);
@@ -28,11 +30,29 @@ class PageController extends Controller
             return redirect()->guest('/login');
         }
 
+        $home = $slug === 'home';
+        $year = $home ? BatchCard::year($request->query('batch')) : null;
+        $name = $site->get('site')['association']['bn'] ?: $site->get('site')['name']['bn'];
+
         return Inertia::render('page', [
             'slug' => $slug,
             'page' => [...$page, 'sections' => array_values(array_filter($page['sections'], fn (array $section) => ! $section['hidden']))],
             'live' => $live->all($request->user(), array_column($page['sections'], 'type')),
+            // A shared link opens at its batch, and members find the page at their own.
+            'start' => $home ? $year ?? $request->user()?->profile?->batch?->year : null,
+        ])->withViewData('card', [
+            'title' => $year ? __('Batch of :year, join us', ['year' => app()->getLocale() === 'bn' ? BatchCard::bangla($year) : $year]) : ($home ? $name : $page['title']['bn']),
+            'about' => $name,
+            'url' => $year ? url("/?batch={$year}") : $request->url(),
+            'image' => $card->url($year ?? Batch::lastYear()),
         ]);
+    }
+
+    public function card(BatchCard $card, int $year): \Illuminate\Http\Response
+    {
+        abort_unless(BatchCard::year($year), 404);
+
+        return response($card->picture($year), 200, ['Content-Type' => 'image/jpeg', 'Cache-Control' => 'public, max-age=604800']);
     }
 
     public function locale(Request $request): RedirectResponse
