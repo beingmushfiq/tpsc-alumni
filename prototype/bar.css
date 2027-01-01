@@ -1,0 +1,141 @@
+/* The strip above the prototype. It is not part of the platform. */
+.pb,
+.pb-panel,
+.pb-sms,
+.pb-table {
+    font:
+        500 16px/1.5 'Anek Bangla Variable',
+        sans-serif;
+    color: #16110e;
+}
+.pb {
+    display: flex;
+    gap: 8px;
+    height: 48px;
+    padding: 4px 8px;
+    background: #e9e4de;
+}
+.pb form {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+.pb input {
+    flex: 1;
+    min-width: 0;
+    max-width: 420px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #a49b92;
+    background: #fff;
+    font:
+        16px/1 ui-monospace,
+        monospace;
+}
+.pb button,
+.pb-panel button,
+.pb-table > button {
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid #16110e;
+    background: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.pb > button {
+    background: #16110e;
+    color: #fff;
+    white-space: nowrap;
+}
+.pb-panel {
+    position: absolute;
+    z-index: 200;
+    top: 48px;
+    right: 0;
+    width: min(440px, 100%);
+    padding: 20px;
+    background: #fff;
+    box-shadow: 0 18px 50px rgb(0 0 0 / 0.4);
+}
+.pb-panel h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+}
+.pb-panel p {
+    margin: 0;
+}
+.pb-login {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid #d8d1ca;
+}
+.pb-login + h2 {
+    margin-top: 20px;
+}
+.pb-login button {
+    font-family: ui-monospace, monospace;
+    font-size: 15px;
+}
+.pb-panel .pb-who {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 8px 12px;
+    border-color: #a49b92;
+    text-align: left;
+    font-weight: 500;
+}
+.pb-who[aria-pressed='true'] {
+    background: #f6e3b8;
+}
+.pb-who strong,
+.pb-who span {
+    display: block;
+}
+.pb-who + p {
+    margin: 16px 0;
+}
+.pb-sms {
+    position: fixed;
+    z-index: 210;
+    top: 60px;
+    right: 12px;
+    width: min(360px, calc(100% - 24px));
+    pointer-events: none;
+}
+.pb-sms p {
+    margin: 0 0 8px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 2px solid #16110e;
+    overflow-wrap: anywhere;
+}
+.pb-sms strong {
+    display: block;
+}
+.pb-table {
+    position: fixed;
+    z-index: 220;
+    inset: 0;
+    padding: 20px;
+    background: #fff;
+    overflow: auto;
+}
+.pb-table > div {
+    overflow-x: auto;
+}
+.pb-table td {
+    padding: 6px 12px;
+    border: 1px solid #d8d1ca;
+    white-space: nowrap;
+}
+.pb-table tr:first-child {
+    font-weight: 700;
+}
