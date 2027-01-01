@@ -40,5 +40,11 @@ export default [
     {
         ignores: ['vendor', 'node_modules', 'public', 'bootstrap/ssr', 'tailwind.config.js'],
     },
+    {
+        // The prototype writes checks as `test || fail(...)`.
+        files: ['prototype/**'],
+        languageOptions: { globals: { ...globals.node } },
+        rules: { '@typescript-eslint/no-unused-expressions': 'off' },
+    },
     prettier, // Turn off all rules that might conflict with Prettier
 ];

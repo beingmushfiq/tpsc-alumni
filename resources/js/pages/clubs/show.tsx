@@ -114,7 +114,7 @@ function CourseLine({ course, numbers }: { course: Course; numbers: Numbers }) {
 
 export default function ClubPage({ club, mine, runs, waiting, count, officers, sessions, courses, materials, numbers }: Props) {
     const { t, say, num, date } = useText();
-    const { errors } = useShared();
+    const { errors, me } = useShared();
     const [leaving, setLeaving] = useState(false);
     const post = (action: 'join' | 'leave') =>
         router.post(`/clubs/${club.id}/${action}`, {}, { preserveScroll: true, onSuccess: () => setLeaving(false) });
@@ -131,6 +131,11 @@ export default function ClubPage({ club, mine, runs, waiting, count, officers, s
                     <Link href={`/clubs/${club.id}/desk`} className="btn dk">
                         {t('cl.run')}
                         {waiting > 0 && <span className="wait">{num(waiting)}</span>}
+                    </Link>
+                )}
+                {me?.roles.includes('super_admin') && (
+                    <Link href={`/clubs/${club.id}/edit`} className="sm">
+                        {t('jb.edit')}
                     </Link>
                 )}
                 {mine === 'active' && (

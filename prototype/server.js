@@ -6,7 +6,7 @@
 import data from './data.json';
 import { sample } from './sample.js';
 
-const KEY = 'tpsc.prototype.3';
+const KEY = 'tpsc.prototype.4';
 const FIRST = 1947;
 export const LAST = 2027;
 const TYPES = ['alumnus', 'spouse', 'child', 'guest'];
@@ -218,8 +218,9 @@ const ready = (year) => TYPES.every((type) => price(type, year) !== null && pric
 const isOpen = () => db.event.status === 'published' && (!db.event.closes || db.event.closes >= today());
 const refundsOpen = () =>
     db.event.status === 'published' && (!db.event.refund_until || today() <= db.event.refund_until) && (!db.event.date || db.event.date > today());
-const taken = () => db.registrations.filter((item) => HOLDING.includes(item.status)).flatMap((item) => item.people).length;
-const mine = (one) => db.registrations.find((item) => item.user === one.id);
+const taken = () => db.registrations.filter((item) => !item.event && HOLDING.includes(item.status)).flatMap((item) => item.people).length;
+/** The reunion registration. Those of other events carry the event's id. */
+const mine = (one) => db.registrations.find((item) => item.user === one.id && !item.event);
 const facts = (one) => ({
     counts: counted(db.users.filter(approved).map((other) => other.profile.year)),
     open: isOpen(),
@@ -240,7 +241,7 @@ const pages = (items, query, size) => {
         next: items.length > at * size ? link(at + 1) : null,
     };
 };
-function issue(registration) {
+export function issue(registration) {
     const owner = user(registration.user);
 
     if (registration.status !== 'confirmed' || !approved(owner) || registration.people.every((person) => person.tickets.length)) {
@@ -266,7 +267,28 @@ export const page = (component, props) => ({ component, props });
 export const go = (to, notice) => ({ to, notice: notice && tr(notice) });
 export const back = (notice) => ({ back: true, notice: notice && tr(notice) });
 export const json = (body, status = 200) => ({ json: body, status });
-export const tools = { id, now, today, fail, need, phoneOf, yes, user, nameOf, has, approved, allows, live, sms, pick, pages, words, english, DAY };
+export const tools = {
+    tr,
+    id,
+    now,
+    today,
+    fail,
+    need,
+    phoneOf,
+    yes,
+    user,
+    nameOf,
+    has,
+    approved,
+    allows,
+    live,
+    sms,
+    pick,
+    pages,
+    words,
+    english,
+    DAY,
+};
 const missing = () => ({
     to: '/',
     notice: db.locale === 'bn' ? 'এই পাতাটি নেই, বা আপনার জন্য খোলা নয়।' : 'This page does not exist, or is not open to you.',
@@ -638,7 +660,7 @@ route('POST', '/reunion/register', 'profile module:reunion', ({ me, input }) => 
     return go('/reunion/payment');
 });
 const total = (registration, year) => registration.people.reduce((sum, person) => sum + Number(price(person.type, year)), 0);
-const numbers = () =>
+export const numbers = () =>
     Object.fromEntries(
         [
             ['bkash', db.numbers.bkash_number],
@@ -667,7 +689,8 @@ route('GET', '/reunion/payment', 'profile module:reunion', ({ me }) => {
         reference: registration.reference,
     });
 });
-route('POST', '/reunion/payment', 'profile module:reunion', ({ me, input }) => {
+/** Notes money that someone says they sent. `subject` saves what it is for and gives the amount. */
+export function collect(me, input, subject) {
     need(input, 'transaction_id', 'sender_phone');
     const transaction = String(input.transaction_id).trim().toUpperCase();
     /^[A-Z0-9]{6,20}$/.test(transaction) ||
@@ -675,21 +698,26 @@ route('POST', '/reunion/payment', 'profile module:reunion', ({ me, input }) => {
     const sender = phoneOf(input.sender_phone) ?? fail('sender_phone', 'Enter a correct mobile number.');
     db.payments.some((item) => item.transaction_id === transaction) &&
         fail('transaction_id', 'This transaction ID has already been used. Please check it again.');
-    const registration = mine(me);
-    db.event.seat_limit && taken() + registration.people.length > db.event.seat_limit && fail('total', 'There are not enough seats left.');
-    registration.people.forEach((person) => (person.price = Number(price(person.type, me.profile.year))));
-    registration.total = total(registration, me.profile.year);
-    registration.status = 'submitted';
     db.payments.push({
+        ...subject(),
         id: id(),
-        registration: registration.id,
-        user: me.id,
+        user: me?.id ?? null,
         method: input.method,
         transaction_id: transaction,
         sender_phone: sender,
-        amount: registration.total,
         status: 'submitted',
         at: now(),
+    });
+}
+route('POST', '/reunion/payment', 'profile module:reunion', ({ me, input }) => {
+    const registration = mine(me);
+    db.event.seat_limit && taken() + registration.people.length > db.event.seat_limit && fail('total', 'There are not enough seats left.');
+    collect(me, input, () => {
+        registration.people.forEach((person) => (person.price = Number(price(person.type, me.profile.year))));
+        registration.total = total(registration, me.profile.year);
+        registration.status = 'submitted';
+
+        return { registration: registration.id, amount: registration.total };
     });
 
     return go('/me', 'Your registration is submitted.');
@@ -716,21 +744,26 @@ route('POST', '/reunion/keep', 'profile module:reunion', ({ me }) => {
 
     return go('/me', 'Your tickets work again.');
 });
-route('GET', '/tickets', 'profile module:reunion', ({ me }) => {
-    const registration = mine(me);
+const eventOf = (registration) => db.events.find((event) => event.id === registration.event);
+route('GET', '/tickets', 'profile', ({ me }) => {
+    const held = db.registrations.filter((item) => item.user === me.id && item.status === 'confirmed' && eventOf(item)?.status !== 'cancelled');
 
     return page('tickets', {
         ticket: live('messages').ticket,
         year: me.profile.year,
-        tickets: (registration?.status === 'confirmed' ? registration.people : []).filter(validTicket).map((person) => ({
-            ...pick(person, 'type', 'name', 'tshirt_size', 'food_choice'),
-            ...pick(validTicket(person), 'id', 'code'),
-            used: !!person.entered,
-        })),
+        tickets: held.flatMap((registration) =>
+            registration.people.filter(validTicket).map((person) => ({
+                ...pick(person, 'type', 'name', 'tshirt_size', 'food_choice'),
+                ...pick(validTicket(person), 'id', 'code'),
+                used: !!person.entered,
+                event: registration.event ? pick(eventOf(registration), 'title', 'starts', 'venue') : null,
+            })),
+        ),
     });
 });
-route('POST', '/tickets/{id}/reissue', 'profile module:reunion', ({ me, args }) => {
-    const person = mine(me).people.find((one) => String(validTicket(one)?.id) === args[0]);
+route('POST', '/tickets/{id}/reissue', 'profile', ({ me, args }) => {
+    const people = db.registrations.filter((item) => item.user === me.id).flatMap((item) => item.people);
+    const person = people.find((one) => String(validTicket(one)?.id) === args[0]);
 
     if (person.entered) {
         return back('This ticket has already been used to enter.');
@@ -963,10 +996,17 @@ route('POST', '/approvals/{id}/question', 'role:batch_representative,super_admin
 
     return back('Your question has been sent.');
 });
+/** What other modules say a payment is for, and what they do once it is matched or refused. */
+export const purposes = [];
+export const settled = [];
 const row = (payment) => ({
     ...pick(payment, 'id', 'method', 'transaction_id', 'sender_phone', 'amount', 'at'),
-    name: nameOf(user(payment.user)),
-    year: user(payment.user)?.profile.year,
+    name: payment.donor ?? nameOf(user(payment.user)),
+    year: payment.donor ? null : (user(payment.user)?.profile.year ?? null),
+    for: purposes.map((purpose) => purpose(payment)).find(Boolean) ?? {
+        bn: 'আশি বছর পূর্তির পুনর্মিলনী',
+        en: 'Eighty year reunion',
+    },
 });
 const sum = (status) => db.payments.filter((item) => item.status === status).reduce((all, item) => all + item.amount, 0);
 const paidFor = (payment) => db.registrations.find((item) => item.id === payment.registration);
@@ -988,10 +1028,16 @@ route('POST', '/money/{id}', 'role:treasurer', ({ input, args }) => {
     const payment = db.payments.find((item) => String(item.id) === args[0]);
     const registration = paidFor(payment);
     Object.assign(payment, { status: input.decision, reason: input.reason || null });
-    registration.status = input.decision === 'confirmed' ? 'confirmed' : 'draft';
-    input.decision === 'confirmed'
-        ? issue(registration)
-        : sms(user(payment.user).phone, 'payment', { name: nameOf(user(payment.user)), reason: input.reason, url: '/me' });
+
+    if (registration) {
+        registration.status = input.decision === 'confirmed' ? 'confirmed' : 'draft';
+        issue(registration);
+    }
+
+    settled.forEach((settle) => settle(payment));
+    input.decision === 'rejected' &&
+        payment.user &&
+        sms(user(payment.user).phone, 'payment', { name: nameOf(user(payment.user)), reason: input.reason, url: '/me' });
 
     return back();
 });
@@ -1006,8 +1052,11 @@ route('POST', '/money/{id}/refund', 'role:treasurer', ({ input, args }) => {
 
     return back('Saved.');
 });
-const everyone = () =>
-    db.registrations.flatMap((registration) => registration.people.map((person) => ({ person, registration, owner: user(registration.user) })));
+/** Everyone at one event. The reunion has no event id on its registrations; its own id is 1. */
+export const everyone = (event = 1) =>
+    db.registrations
+        .filter((registration) => (registration.event ?? 1) === Number(event))
+        .flatMap((registration) => registration.people.map((person) => ({ person, registration, owner: user(registration.user) })));
 const describe = ({ person, owner }) => ({
     name: person.name,
     type: person.type,
@@ -1016,9 +1065,13 @@ const describe = ({ person, owner }) => ({
     tshirt: person.tshirt_size,
     food: person.food_choice,
 });
-route('GET', '/gate', 'role:gate_volunteer,event_manager,super_admin', () => page('gate', {}));
+const gateEvents = () => [
+    ...(live('modules').reunion.on ? [{ id: 1, title: { bn: 'আশি বছর পূর্তির পুনর্মিলনী', en: 'Eighty year reunion' } }] : []),
+    ...(live('modules').events.on ? db.events.filter((event) => event.status === 'published').map((event) => pick(event, 'id', 'title')) : []),
+];
+route('GET', '/gate', 'role:gate_volunteer,event_manager,super_admin', () => page('gate', { events: gateEvents() }));
 route('POST', '/gate/scan', 'role:gate_volunteer,event_manager,super_admin', ({ input }) => {
-    const entry = everyone().find(({ person }) => person.tickets.some((ticket) => ticket.code === input.code));
+    const entry = everyone(input.event).find(({ person }) => person.tickets.some((ticket) => ticket.code === input.code));
 
     if (!entry) {
         return json({ result: 'unknown' });
@@ -1042,7 +1095,7 @@ route('POST', '/gate/scan', 'role:gate_volunteer,event_manager,super_admin', ({ 
 });
 route('POST', '/gate/search', 'role:gate_volunteer,event_manager,super_admin', ({ input }) =>
     json(
-        everyone()
+        everyone(input.event)
             .filter(
                 ({ person, registration, owner }) =>
                     registration.status === 'confirmed' &&
@@ -1478,7 +1531,7 @@ export const exports = {
     '/money/export': () => [
         ['Name', 'Batch', 'Amount', 'Method', 'Transaction ID', 'Status'],
         ...db.payments.map((item) => [
-            nameOf(user(item.user)),
+            item.donor ?? nameOf(user(item.user)),
             user(item.user)?.profile.year,
             item.amount,
             item.method,

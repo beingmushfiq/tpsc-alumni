@@ -1,5 +1,6 @@
 /* Made-up people and content for the prototype. Nobody here is real. */
 import data from './data.json';
+import { community } from './sample-more.js';
 
 const day = 86400000;
 const ago = (days) => new Date(Date.now() - days * day).toISOString();
@@ -43,8 +44,8 @@ const attendee = (id, type, name, tshirt_size, food_choice, price, code = null, 
 
 export function sample() {
     const docs = structuredClone(data.defaults);
-    docs.modules.blood.on = true;
-    docs.modules.jobs.on = true;
+    ['blood', 'jobs', 'events', 'mentoring', 'clubs', 'giving', 'membership'].forEach((module) => (docs.modules[module].on = true));
+    const more = community();
 
     return {
         next: 1000,
@@ -92,6 +93,7 @@ export function sample() {
         },
         numbers: { bkash_number: '+8801700000000', nagad_number: '+8801700000000' },
         registrations: [
+            ...more.registrations,
             {
                 id: 1,
                 user: 2,
@@ -132,7 +134,9 @@ export function sample() {
                 people: [attendee(7, 'alumnus', 'আবদুল করিম', 'L', 'regular', 1500)],
             },
         ],
+        ...more.tables,
         payments: [
+            ...more.payments,
             {
                 id: 1,
                 registration: 1,

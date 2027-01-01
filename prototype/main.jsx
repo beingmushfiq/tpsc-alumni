@@ -10,7 +10,8 @@ import { createRoot } from 'react-dom/client';
 import '../resources/css/app.css';
 import './bar.css';
 import { Bar } from './bar.jsx';
-import { ask, exports, source } from './server.js';
+import { table } from './more.js';
+import { ask, source } from './server.js';
 
 const HERE = '/prototype-here';
 let address = '/';
@@ -95,10 +96,12 @@ addEventListener(
         const link = event.target.closest?.('a[href]');
         const href = link?.getAttribute('href');
 
-        if (exports[href]) {
+        const detail = href && table(href);
+
+        if (detail) {
             event.preventDefault();
             event.stopPropagation();
-            dispatchEvent(new CustomEvent('prototype:table', { detail: exports[href]() }));
+            dispatchEvent(new CustomEvent('prototype:table', { detail }));
         }
     },
     true,
