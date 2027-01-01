@@ -1,7 +1,7 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { lookStyle } from '../lib/look';
-import { type TextId, useShared, useText } from '../lib/text';
+import { digits, type TextId, useShared, useText } from '../lib/text';
 import type { Words } from '../lib/types';
 
 /** The pages each kind of person can open, in the order they are shown. */
@@ -54,7 +54,7 @@ export function Root({ title, children, className = '' }: { title: string; child
             <Head title={`${title} | ${say(site.name)}`} />
             {children}
             <div role="status" aria-live="polite">
-                {shown && <p className="notice">{shown}</p>}
+                {shown && <p className="notice">{digits(shown, locale)}</p>}
             </div>
         </div>
     );

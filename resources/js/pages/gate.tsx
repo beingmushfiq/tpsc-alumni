@@ -50,13 +50,10 @@ function Camera({ onCode, onFail }: { onCode: (code: string) => void; onFail: ()
 
 export default function Gate({ events }: { events: { id: number; title: Words }[] }) {
     const { t, say, num, date } = useText();
-    const [event, setEvent] = useState(() => {
-        const kept = Number(localStorage.getItem('tpsc.gate.event'));
-
-        return events.some((item) => item.id === kept) ? kept : events[0]?.id;
-    });
+    const kept = events.find((item) => item.id === Number(localStorage.getItem('tpsc.gate.event')))?.id;
+    const [event, setEvent] = useState(kept ?? events[0]?.id);
     const [gate, setGate] = useState(() => localStorage.getItem('tpsc.gate') ?? '');
-    const [view, setView] = useState<View>({ at: gate ? 'scan' : 'gate' });
+    const [view, setView] = useState<View>({ at: gate && (kept || events.length < 2) ? 'scan' : 'gate' });
     const [term, setTerm] = useState('');
     const [found, setFound] = useState<Found[] | null>(null);
     const [problem, setProblem] = useState('');
@@ -100,8 +97,8 @@ export default function Gate({ events }: { events: { id: number; title: Words }[
             setProblem(t('gate.notSaved'));
         }
     };
-    const search = async (event: FormEvent) => {
-        event.preventDefault();
+    const search = async (submit: FormEvent) => {
+        submit.preventDefault();
         setProblem('');
 
         try {
@@ -161,7 +158,7 @@ export default function Gate({ events }: { events: { id: number; title: Words }[
     const bar = (
         <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600, minHeight: 44, alignItems: 'center' }}>
             <button type="button" className="plain" style={{ minHeight: 44 }} onClick={() => setView({ at: 'gate' })}>
-                {gate}
+                {[gate, events.length > 1 && say(events.find((item) => item.id === event)?.title)].filter(Boolean).join(', ')}
             </button>
             <Link href="/me">{t('gate.leave')}</Link>
         </div>
@@ -308,7 +305,7 @@ export default function Gate({ events }: { events: { id: number; title: Words }[
                         </p>
                     )}
                     <p style={{ marginTop: 6, fontSize: 20 }}>
-                        {guest && `${t(`type.${guest.type}`)}. `}
+                        {guest && `${t(`type.${guest.type}`)}, `}
                         {notes[result]}
                     </p>
                     {ok && guest?.tshirt && (

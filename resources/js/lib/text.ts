@@ -69,7 +69,7 @@ export function useText() {
                 locale,
             );
 
-            return Object.entries(values).reduce((line, [name, value]) => line.replaceAll(`:${name}`, digits(value, locale)), text);
+            return text.replace(/:(\w+)/g, (all, name: string) => (name in values ? digits(values[name], locale) : all));
         },
     };
 }

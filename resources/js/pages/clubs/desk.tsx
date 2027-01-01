@@ -184,7 +184,7 @@ function Sessions({ desk, sessions, courses, members }: { desk: string } & Pick<
     return (
         <section className="part">
             <div className="act" style={{ justifyContent: 'space-between', marginBottom: 16 }}>
-                <h2 className="x h2">{t('cl.sessions')}</h2>
+                <h2 className="x h2">{t('cd.sessions')}</h2>
                 {!adding && (
                     <button type="button" className="sm k" onClick={() => setAdding(true)}>
                         {t('cd.addSession')}

@@ -1564,8 +1564,14 @@ input[type='range'].line::-moz-range-track {
         --row: 124px;
     }
     .wl a,
-    .wl a.no {
+    .wl a.no,
+    .wl .it,
+    .wl .it.no {
         grid-template-columns: minmax(0, 1fr);
+    }
+    .when {
+        grid-template-columns: 92px minmax(0, 1fr);
+        gap: 18px;
     }
     .art,
     .mem {
@@ -1915,8 +1921,21 @@ input[type='range'].line::-moz-range-track {
     .no-print {
         display: none !important;
     }
-    .pg {
+    .pg,
+    .wd {
         padding: 0;
+    }
+    .cert {
+        min-height: 184mm;
+        gap: 6mm;
+        padding: 9mm 14mm;
+        align-content: space-between;
+    }
+    .cert .big-year {
+        font-size: 40mm;
+    }
+    .cert h1 {
+        font-size: 14mm;
     }
     @page {
         size: A4 landscape;

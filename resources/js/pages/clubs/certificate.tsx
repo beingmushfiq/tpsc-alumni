@@ -38,7 +38,9 @@ export default function Certificate({ name, year, course, club, trainer, on, url
                                 </>
                             )}
                             <br />
-                            <span className="id">{t('ce.code', { code })}</span>
+                            <span className="id">
+                                {t('ce.code')} {code}
+                            </span>
                         </p>
                         <div className="code">
                             <Qr text={url} label={t('ce.check')} />

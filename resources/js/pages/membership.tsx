@@ -35,6 +35,7 @@ export default function Membership({ fees, current, checking, rejected, numbers 
             ) : (
                 <form
                     className="narrow"
+                    style={{ marginTop: 44 }}
                     onSubmit={(event) => {
                         event.preventDefault();
                         form.post('/membership', { preserveScroll: true, onSuccess: () => setPlan(null) });

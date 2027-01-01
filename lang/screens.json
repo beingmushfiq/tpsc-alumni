@@ -3048,8 +3048,8 @@
         "en": "Given on :date"
     },
     "ce.code": {
-        "bn": "কোড :code",
-        "en": "Code :code"
+        "bn": "কোড",
+        "en": "Code"
     },
     "ce.check": {
         "bn": "কোডটি স্ক্যান করলে এই পাতা খোলে, তাই সনদ আসল কি না যে কেউ দেখতে পারেন।",
@@ -3310,5 +3310,9 @@
     "ms.none": {
         "bn": "ফি এখনো ঠিক হয়নি।",
         "en": "The fees are not set yet."
+    },
+    "cd.sessions": {
+        "bn": "আসর",
+        "en": "Meetings"
     }
 }
