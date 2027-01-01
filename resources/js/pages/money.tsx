@@ -1,6 +1,7 @@
 import { router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import { useText } from '../lib/text';
+import type { Words } from '../lib/types';
 import { Screen } from '../parts/shell';
 import { Problem } from '../parts/steps';
 import { Pages } from './members';
@@ -12,14 +13,15 @@ type Payment = {
     sender_phone: string;
     amount: number;
     name: string;
-    year: number;
+    year: number | null;
+    for: Words;
     at: string;
 };
 type Props = { count: number; sum: number; confirmed: number; refunds: Payment[]; payments: Payment[]; prev: string | null; next: string | null };
 
 /** One line of the list. The same form asks for a reason or for the refund's transaction ID. */
 function Line({ payment, refund = false }: { payment: Payment; refund?: boolean }) {
-    const { t, num, money, date } = useText();
+    const { t, say, num, money, date } = useText();
     const [writing, setWriting] = useState(refund);
     const field = refund ? 'refund_reference' : 'reason';
     const form = useForm<Record<string, string>>({ [field]: '', decision: 'rejected' });
@@ -27,7 +29,9 @@ function Line({ payment, refund = false }: { payment: Payment; refund?: boolean 
     return (
         <tr>
             <th scope="row">
-                {payment.name}, {num(payment.year)}
+                {[payment.name, payment.year && num(payment.year)].filter(Boolean).join(', ')}
+                <br />
+                <span style={{ fontWeight: 500 }}>{say(payment.for)}</span>
             </th>
             <td className="n x" style={{ fontSize: 30 }}>
                 {money(payment.amount)}

@@ -3,6 +3,7 @@ import QrScanner from 'qr-scanner';
 import { type FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { api, ApiError } from '../lib/api';
 import { useText } from '../lib/text';
+import type { Words } from '../lib/types';
 import { Root } from '../parts/shell';
 
 type Guest = {
@@ -10,8 +11,8 @@ type Guest = {
     type: 'alumnus' | 'spouse' | 'child' | 'guest';
     batch: number;
     member: string;
-    tshirt: string;
-    food: 'regular' | 'no_beef' | 'vegetarian';
+    tshirt: string | null;
+    food: 'regular' | 'no_beef' | 'vegetarian' | null;
 };
 type Found = Guest & { code: string | null; entered: boolean };
 type Answer = { result: 'ok' | 'used' | 'void' | 'unknown'; attendee?: Guest; check_in?: { id: number; gate: string; at: string } | null };
@@ -47,8 +48,13 @@ function Camera({ onCode, onFail }: { onCode: (code: string) => void; onFail: ()
     return <video ref={video} playsInline muted />;
 }
 
-export default function Gate() {
-    const { t, num, date } = useText();
+export default function Gate({ events }: { events: { id: number; title: Words }[] }) {
+    const { t, say, num, date } = useText();
+    const [event, setEvent] = useState(() => {
+        const kept = Number(localStorage.getItem('tpsc.gate.event'));
+
+        return events.some((item) => item.id === kept) ? kept : events[0]?.id;
+    });
     const [gate, setGate] = useState(() => localStorage.getItem('tpsc.gate') ?? '');
     const [view, setView] = useState<View>({ at: gate ? 'scan' : 'gate' });
     const [term, setTerm] = useState('');
@@ -62,7 +68,7 @@ export default function Gate() {
             setView({ at: 'busy' });
 
             try {
-                const answer = await api<Answer>('POST', '/gate/scan', { code: scan.code, gate, scan_key: scan.key });
+                const answer = await api<Answer>('POST', '/gate/scan', { code: scan.code, gate, scan_key: scan.key, event });
                 setGiven({ tshirt_given: true, coupons_given: true });
                 setProblem('');
                 setView({ at: 'answer', answer });
@@ -77,7 +83,7 @@ export default function Gate() {
                 }
             }
         },
-        [gate, t],
+        [gate, event, t],
     );
     const read = (code: string) => void send({ code, key: crypto.randomUUID() });
     const next = () => {
@@ -99,7 +105,7 @@ export default function Gate() {
         setProblem('');
 
         try {
-            setFound(await api<Found[]>('POST', '/gate/search', { q: term }));
+            setFound(await api<Found[]>('POST', '/gate/search', { q: term, event }));
         } catch (error) {
             setProblem((error instanceof ApiError && error.message) || t('gate.offline'));
         }
@@ -110,12 +116,13 @@ export default function Gate() {
             <Root title={t('nav.gate')}>
                 <form
                     className="gate"
-                    onSubmit={(event) => {
-                        event.preventDefault();
+                    onSubmit={(submit) => {
+                        submit.preventDefault();
                         const name = gate.trim();
 
                         if (name) {
                             localStorage.setItem('tpsc.gate', name);
+                            localStorage.setItem('tpsc.gate.event', String(event));
                             setGate(name);
                             setView({ at: 'scan' });
                         }
@@ -123,6 +130,18 @@ export default function Gate() {
                 >
                     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                         <h1 className="x h">{t('gate.which')}</h1>
+                        {events.length > 1 && (
+                            <label className="fd">
+                                {t('gate.event')}
+                                <select className="in" value={event} onChange={(change) => setEvent(Number(change.target.value))}>
+                                    {events.map((item) => (
+                                        <option key={item.id} value={item.id}>
+                                            {say(item.title)}
+                                        </option>
+                                    ))}
+                                </select>
+                            </label>
+                        )}
                         <label className="fd">
                             {t('gate.name')}
                             <input className="in" maxLength={50} value={gate} onChange={(event) => setGate(event.target.value)} />
@@ -266,7 +285,7 @@ export default function Gate() {
     const { result, attendee: guest, check_in: entry } = view.answer;
     const ok = result === 'ok';
     const notes = {
-        ok: t('gate.hand'),
+        ok: guest?.tshirt ? t('gate.hand') : t('gate.welcome'),
         used: entry ? t('gate.usedNote', { gate: entry.gate, time: date(entry.at, true) }) : '',
         void: t('gate.voidNote'),
         unknown: t('gate.unknownNote'),
@@ -292,7 +311,7 @@ export default function Gate() {
                         {guest && `${t(`type.${guest.type}`)}. `}
                         {notes[result]}
                     </p>
-                    {ok && guest && (
+                    {ok && guest?.tshirt && (
                         <div style={{ marginTop: 26, borderTop: '3px solid' }}>
                             <label
                                 style={{ display: 'flex', alignItems: 'center', gap: 16, borderBottom: '1px solid', fontSize: 22, fontWeight: 600 }}
@@ -326,7 +345,7 @@ export default function Gate() {
                                     onChange={(event) => setGiven({ ...given, coupons_given: event.target.checked })}
                                 />
                                 <span style={{ flex: 1 }}>{t('gate.coupons')}</span>
-                                {t(`food.${guest.food}`)}
+                                {t(`food.${guest.food ?? 'regular'}`)}
                             </label>
                             <p style={{ padding: '14px 0', fontSize: 22, fontWeight: 600 }}>{t('gate.wristband')}</p>
                         </div>
@@ -340,9 +359,9 @@ export default function Gate() {
                         type="button"
                         className="btn dk"
                         style={{ minHeight: 68, fontSize: 22 }}
-                        onClick={() => (ok && entry ? void finish(entry.id) : next())}
+                        onClick={() => (ok && entry && guest?.tshirt ? void finish(entry.id) : next())}
                     >
-                        {ok ? t('gate.given') : t('gate.next')}
+                        {ok && guest?.tshirt ? t('gate.given') : t('gate.next')}
                     </button>
                     {!ok && (
                         <button type="button" className="btn gh" onClick={() => setView({ at: 'list' })}>

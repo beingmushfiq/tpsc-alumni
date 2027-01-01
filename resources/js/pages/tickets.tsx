@@ -10,15 +10,23 @@ type Ticket = {
     code: string;
     name: string;
     type: 'alumnus' | 'spouse' | 'child' | 'guest';
-    tshirt_size: string;
-    food_choice: 'regular' | 'no_beef' | 'vegetarian';
+    tshirt_size: string | null;
+    food_choice: 'regular' | 'no_beef' | 'vegetarian' | null;
     used: boolean;
+    /** Empty for the reunion, whose ticket is designed in the CMS. */
+    event: { title: Words; starts: string | null; venue: string | null } | null;
 };
 
 export default function Tickets({ ticket: design, year, tickets }: { ticket: { top: Words; bottom: Words }; year: number; tickets: Ticket[] }) {
-    const { t, say, num } = useText();
+    const { t, say, num, date } = useText();
     const { site } = useShared();
     const [asking, setAsking] = useState<number | null>(null);
+
+    const heading = (ticket: Ticket) => say(ticket.event?.title ?? design.top);
+    const extra = (ticket: Ticket) =>
+        ticket.event
+            ? [ticket.event.starts && date(ticket.event.starts, true), ticket.event.venue].filter(Boolean).join(', ')
+            : `${t('person.tshirt')} ${ticket.tshirt_size}, ${t(`food.${ticket.food_choice ?? 'regular'}`)}`;
 
     /** Draws the ticket as a picture, so it can be shown at the gate without a connection. */
     const save = async (ticket: Ticket) => {
@@ -36,7 +44,7 @@ export default function Tickets({ ticket: design, year, tickets }: { ticket: { t
             pen.font = `${weight} ${size}px ${face}`;
             pen.fillText(text, 60, y, width - 120);
         };
-        write(say(design.top), 90, 40);
+        write(heading(ticket), 90, 40);
         write(num(year), 320, 260, 800);
         write(ticket.name, 420, 60);
         write(t(`type.${ticket.type}`), 485, 40, 500);
@@ -56,7 +64,7 @@ export default function Tickets({ ticket: design, year, tickets }: { ticket: { t
         }
 
         pen.fillStyle = getComputedStyle(document.querySelector('.tc')!).color;
-        write(`${t('person.tshirt')} ${ticket.tshirt_size}, ${t(`food.${ticket.food_choice}`)}`, 1390, 40);
+        write(extra(ticket), 1390, 40);
         write(say(design.bottom), 1450, 36, 500);
         const link = document.createElement('a');
         link.download = `ticket-${year}-${ticket.id}.png`;
@@ -86,7 +94,7 @@ export default function Tickets({ ticket: design, year, tickets }: { ticket: { t
                             <div key={ticket.id} style={{ flex: 'none', scrollSnapAlign: 'center' }}>
                                 <article className="tc">
                                     <div style={{ padding: '18px 22px 14px' }}>
-                                        <div style={{ fontWeight: 600 }}>{say(design.top)}</div>
+                                        <div style={{ fontWeight: 600 }}>{heading(ticket)}</div>
                                         <div className="x" style={{ fontSize: 118, lineHeight: 1 }}>
                                             {num(year)}
                                         </div>
@@ -105,9 +113,7 @@ export default function Tickets({ ticket: design, year, tickets }: { ticket: { t
                                         </div>
                                     </div>
                                     <div style={{ borderTop: '3px dashed', padding: '14px 22px 16px', fontWeight: 600 }}>
-                                        <div>
-                                            {t('person.tshirt')} {ticket.tshirt_size}, {t(`food.${ticket.food_choice}`)}
-                                        </div>
+                                        <div>{extra(ticket)}</div>
                                         <div style={{ fontWeight: 500 }}>{say(design.bottom)}</div>
                                     </div>
                                 </article>

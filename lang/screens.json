@@ -2326,5 +2326,989 @@
     "sa.username": {
         "bn": "ইউজারনেম",
         "en": "Username"
+    },
+    "nav.mentors": {
+        "bn": "পরামর্শ",
+        "en": "Mentoring"
+    },
+    "nav.questions": {
+        "bn": "প্রশ্নের বোর্ড",
+        "en": "Question board"
+    },
+    "nav.events": {
+        "bn": "অনুষ্ঠান",
+        "en": "Events"
+    },
+    "nav.clubs": {
+        "bn": "ক্লাব",
+        "en": "Clubs"
+    },
+    "nav.giving": {
+        "bn": "অনুদান",
+        "en": "Giving"
+    },
+    "nav.membership": {
+        "bn": "সদস্য ফি",
+        "en": "Paid membership"
+    },
+    "nav.funds": {
+        "bn": "তহবিল ও সদস্য ফি",
+        "en": "Funds and fees"
+    },
+    "pay.noNumber": {
+        "bn": "টাকা নেওয়ার নম্বর এখনো ঠিক হয়নি। পরে আবার দেখুন।",
+        "en": "There is no number to pay to yet. Please look again later."
+    },
+    "mn.heading": {
+        "bn": "কার পরামর্শ দরকার?",
+        "en": "Whose advice do you need?"
+    },
+    "mn.lead": {
+        "bn": "পড়াশোনা, চাকরি বা ব্যবসা নিয়ে যাঁরা সময় দিতে চান, তাঁরা এখানে আছেন। রাজি হলে দুজনই দুজনের নম্বর পাবেন।",
+        "en": "These members are glad to give their time on study, work or business. Once one says yes, you both see each other’s number."
+    },
+    "mn.offer": {
+        "bn": "আমি পরামর্শ দিতে চাই",
+        "en": "I can give advice"
+    },
+    "mn.topic": {
+        "bn": "কোন বিষয়ে পরামর্শ দেবেন?",
+        "en": "What can you advise on?"
+    },
+    "mn.topicNote": {
+        "bn": "যেমন ব্যাংকের চাকরির প্রস্তুতি",
+        "en": "For example, preparing for a bank job"
+    },
+    "mn.details": {
+        "bn": "আরও বলুন, কখন সময় দিতে পারবেন",
+        "en": "Tell more, and when you have time"
+    },
+    "mn.mine": {
+        "bn": "আপনার দেওয়া বিষয়",
+        "en": "What you offer"
+    },
+    "mn.pause": {
+        "bn": "কিছুদিন বন্ধ রাখুন",
+        "en": "Pause for now"
+    },
+    "mn.resume": {
+        "bn": "আবার চালু করুন",
+        "en": "Open again"
+    },
+    "mn.nobody": {
+        "bn": "এখনো কেউ অনুরোধ পাঠাননি।",
+        "en": "Nobody has asked yet."
+    },
+    "mn.yes": {
+        "bn": "রাজি, নম্বর দিন",
+        "en": "Yes, share my number"
+    },
+    "mn.no": {
+        "bn": "এবার পারছি না",
+        "en": "Not this time"
+    },
+    "mn.finish": {
+        "bn": "কথা শেষ",
+        "en": "We are done"
+    },
+    "mn.finished": {
+        "bn": "শেষ হয়েছে",
+        "en": "Finished"
+    },
+    "mn.pending": {
+        "bn": "উত্তরের অপেক্ষায়",
+        "en": "Waiting for an answer"
+    },
+    "mn.accepted": {
+        "bn": "রাজি হয়েছেন",
+        "en": "Said yes"
+    },
+    "mn.declined": {
+        "bn": "এবার পারছেন না",
+        "en": "Cannot this time"
+    },
+    "mn.withdraw": {
+        "bn": "অনুরোধ তুলে নিন",
+        "en": "Take it back"
+    },
+    "mn.asked": {
+        "bn": "আপনার অনুরোধ",
+        "en": "Your requests"
+    },
+    "mn.ask": {
+        "bn": "পরামর্শ চাই",
+        "en": "Ask for advice"
+    },
+    "mn.note": {
+        "bn": "কী জানতে চান?",
+        "en": "What would you like to know?"
+    },
+    "mn.send": {
+        "bn": "অনুরোধ পাঠান",
+        "en": "Send the request"
+    },
+    "mn.sent": {
+        "bn": "অনুরোধ পাঠানো হয়েছে",
+        "en": "Request sent"
+    },
+    "mn.all": {
+        "bn": "যাঁরা পরামর্শ দেন",
+        "en": "Who gives advice"
+    },
+    "mn.search": {
+        "bn": "বিষয়, পেশা বা নাম",
+        "en": "Topic, profession or name"
+    },
+    "mn.none": {
+        "bn": "এখনো কেউ নেই। আপনিই প্রথম হতে পারেন।",
+        "en": "Nobody yet. You could be the first."
+    },
+    "qs.heading": {
+        "bn": "প্রশ্ন করুন, উত্তর দিন",
+        "en": "Ask and answer"
+    },
+    "qs.ask": {
+        "bn": "প্রশ্ন করুন",
+        "en": "Ask a question"
+    },
+    "qs.title": {
+        "bn": "আপনার প্রশ্ন",
+        "en": "Your question"
+    },
+    "qs.body": {
+        "bn": "একটু বুঝিয়ে বলুন",
+        "en": "Explain a little"
+    },
+    "qs.send": {
+        "bn": "বোর্ডে দিন",
+        "en": "Put it on the board"
+    },
+    "qs.all": {
+        "bn": "সব প্রশ্ন",
+        "en": "All questions"
+    },
+    "qs.waiting": {
+        "bn": "উত্তর আসেনি",
+        "en": "No answer yet"
+    },
+    "qs.mine": {
+        "bn": "আমার প্রশ্ন",
+        "en": "My questions"
+    },
+    "qs.search": {
+        "bn": "প্রশ্ন বা উত্তরে খুঁজুন",
+        "en": "Search questions and answers"
+    },
+    "qs.count": {
+        "bn": ":nটি উত্তর",
+        "en": ":n answers"
+    },
+    "qs.noAnswer": {
+        "bn": "এখনো উত্তর নেই",
+        "en": "No answers yet"
+    },
+    "qs.none": {
+        "bn": "এখানে কোনো প্রশ্ন নেই।",
+        "en": "There are no questions here."
+    },
+    "qs.gone": {
+        "bn": "সাবেক সদস্য",
+        "en": "Former member"
+    },
+    "qs.answer": {
+        "bn": "আপনার উত্তর",
+        "en": "Your answer"
+    },
+    "qs.sendAnswer": {
+        "bn": "উত্তর দিন",
+        "en": "Send the answer"
+    },
+    "qs.why": {
+        "bn": "কী সমস্যা?",
+        "en": "What is wrong?"
+    },
+    "qs.remove": {
+        "bn": "মুছুন",
+        "en": "Delete"
+    },
+    "qs.removeYes": {
+        "bn": "হ্যাঁ, মুছে দিন",
+        "en": "Yes, delete it"
+    },
+    "qs.hidden": {
+        "bn": "এটি লুকানো আছে",
+        "en": "This is hidden"
+    },
+    "qs.hide": {
+        "bn": "লুকিয়ে দিন",
+        "en": "Hide it"
+    },
+    "qs.show": {
+        "bn": "আবার দেখান",
+        "en": "Show it again"
+    },
+    "ev.heading": {
+        "bn": "সামনে যা আছে",
+        "en": "What is coming up"
+    },
+    "ev.new": {
+        "bn": "নতুন অনুষ্ঠান",
+        "en": "New event"
+    },
+    "ev.none": {
+        "bn": "সামনে কোনো অনুষ্ঠান নেই।",
+        "en": "Nothing is planned yet."
+    },
+    "ev.past": {
+        "bn": "আগের অনুষ্ঠান",
+        "en": "Past events"
+    },
+    "ev.free": {
+        "bn": "বিনা খরচে",
+        "en": "Free"
+    },
+    "ev.seats": {
+        "bn": ":nটি আসন বাকি",
+        "en": ":n places left"
+    },
+    "ev.full": {
+        "bn": "সব আসন শেষ",
+        "en": "All places are taken"
+    },
+    "ev.closes": {
+        "bn": "নাম দেওয়ার শেষ দিন :date",
+        "en": "The last day to sign up is :date"
+    },
+    "ev.join": {
+        "bn": "আপনি আসছেন?",
+        "en": "Are you coming?"
+    },
+    "ev.guest": {
+        "bn": ":n নম্বর অতিথির নাম",
+        "en": "Name of guest :n"
+    },
+    "ev.addGuest": {
+        "bn": "অতিথি যোগ করুন, :price",
+        "en": "Add a guest, :price"
+    },
+    "ev.addGuestFree": {
+        "bn": "অতিথি যোগ করুন",
+        "en": "Add a guest"
+    },
+    "ev.lessGuest": {
+        "bn": "একজন কমান",
+        "en": "One less"
+    },
+    "ev.send": {
+        "bn": "আমি আসছি",
+        "en": "I am coming"
+    },
+    "ev.in": {
+        "bn": "আপনি আসছেন",
+        "en": "You are coming"
+    },
+    "ev.leaveYes": {
+        "bn": "হ্যাঁ, নাম তুলে নিন",
+        "en": "Yes, take my name off"
+    },
+    "ev.signIn": {
+        "bn": "নাম দিতে আগে লগ ইন করুন বা যোগ দিন।",
+        "en": "Log in or join first to sign up."
+    },
+    "ev.wait": {
+        "bn": "ব্যাচ অনুমোদন দিলে নাম দিতে পারবেন।",
+        "en": "You can sign up once your batch approves you."
+    },
+    "ev.cancelledNote": {
+        "bn": "অনুষ্ঠানটি হচ্ছে না। টাকা দিয়ে থাকলে ফেরত চাইতে পারেন।",
+        "en": "This event is called off. If you paid, you can ask for your money back."
+    },
+    "ev.draft": {
+        "bn": "খসড়া",
+        "en": "Draft"
+    },
+    "ev.published": {
+        "bn": "প্রকাশিত",
+        "en": "Published"
+    },
+    "ev.finished": {
+        "bn": "শেষ",
+        "en": "Finished"
+    },
+    "ev.cancelled": {
+        "bn": "বাতিল",
+        "en": "Called off"
+    },
+    "ev.nameBn": {
+        "bn": "নাম, বাংলায়",
+        "en": "Name in Bangla"
+    },
+    "ev.nameEn": {
+        "bn": "নাম, ইংরেজিতে",
+        "en": "Name in English"
+    },
+    "ev.about": {
+        "bn": "বিস্তারিত",
+        "en": "About it"
+    },
+    "ev.venue": {
+        "bn": "কোথায়",
+        "en": "Where"
+    },
+    "ev.starts": {
+        "bn": "শুরু",
+        "en": "Starts"
+    },
+    "ev.ends": {
+        "bn": "শেষ",
+        "en": "Ends"
+    },
+    "ev.refund": {
+        "bn": "টাকা ফেরত চাওয়ার শেষ দিন",
+        "en": "Last day to ask for money back"
+    },
+    "ev.price": {
+        "bn": "সদস্যের খরচ, টাকা",
+        "en": "Price for a member, taka"
+    },
+    "ev.priceNote": {
+        "bn": "বিনা খরচে হলে ০ লিখুন।",
+        "en": "Write 0 if it is free."
+    },
+    "ev.guestPrice": {
+        "bn": "অতিথির খরচ, টাকা",
+        "en": "Price for a guest, taka"
+    },
+    "ev.guestNote": {
+        "bn": "ফাঁকা রাখলে অতিথি আনা যাবে না।",
+        "en": "Leave empty if guests cannot come."
+    },
+    "ev.limit": {
+        "bn": "মোট আসন",
+        "en": "Places in all"
+    },
+    "ev.state": {
+        "bn": "অবস্থা",
+        "en": "State"
+    },
+    "ev.already": {
+        "bn": ":n জন নাম দিয়েছেন। দাম বদলালে তাঁদের টিকিটের দাম বদলাবে না।",
+        "en": ":n people have signed up. A new price does not change theirs."
+    },
+    "gate.event": {
+        "bn": "কোন অনুষ্ঠান?",
+        "en": "Which event?"
+    },
+    "gate.welcome": {
+        "bn": "স্বাগতম",
+        "en": "Welcome"
+    },
+    "cl.heading": {
+        "bn": "ক্লাব",
+        "en": "Clubs"
+    },
+    "cl.new": {
+        "bn": "নতুন ক্লাব",
+        "en": "New club"
+    },
+    "cl.none": {
+        "bn": "এখনো কোনো ক্লাব নেই।",
+        "en": "There are no clubs yet."
+    },
+    "cl.members": {
+        "bn": "সদস্য :n জন",
+        "en": ":n members"
+    },
+    "cl.next": {
+        "bn": "পরের আসর :when",
+        "en": "Next meeting :when"
+    },
+    "cl.in": {
+        "bn": "আপনি এই ক্লাবে আছেন",
+        "en": "You are in this club"
+    },
+    "cl.pending": {
+        "bn": "ক্লাবের উত্তরের অপেক্ষায়",
+        "en": "Waiting for the club to answer"
+    },
+    "cl.closed": {
+        "bn": "বন্ধ",
+        "en": "Closed"
+    },
+    "cl.active": {
+        "bn": "চালু",
+        "en": "Open"
+    },
+    "cl.join": {
+        "bn": "ক্লাবে যোগ দিন",
+        "en": "Join the club"
+    },
+    "cl.ask": {
+        "bn": "যোগ দিতে চাই",
+        "en": "Ask to join"
+    },
+    "cl.leave": {
+        "bn": "ক্লাব ছাড়ুন",
+        "en": "Leave the club"
+    },
+    "cl.leaveYes": {
+        "bn": "হ্যাঁ, ছেড়ে দিন",
+        "en": "Yes, leave"
+    },
+    "cl.run": {
+        "bn": "ক্লাব চালান",
+        "en": "Run the club"
+    },
+    "cl.sessions": {
+        "bn": "সামনের আসর",
+        "en": "Meetings"
+    },
+    "cl.noSessions": {
+        "bn": "এখনো কোনো আসর ঠিক হয়নি।",
+        "en": "No meetings are planned yet."
+    },
+    "cl.online": {
+        "bn": "অনলাইনে",
+        "en": "Online"
+    },
+    "cl.enter": {
+        "bn": "অনলাইনে ঢুকুন",
+        "en": "Join online"
+    },
+    "cl.courses": {
+        "bn": "কোর্স",
+        "en": "Courses"
+    },
+    "cl.trainer": {
+        "bn": "প্রশিক্ষক :name",
+        "en": "Taught by :name"
+    },
+    "cl.enrol": {
+        "bn": "ভর্তি হন",
+        "en": "Enrol"
+    },
+    "cl.enrolled": {
+        "bn": "আপনি ভর্তি আছেন।",
+        "en": "You are enrolled."
+    },
+    "cl.attendance": {
+        "bn": "হাজিরা :n%, সনদ পেতে :need% লাগবে",
+        "en": "Attendance :n%, a certificate needs :need%"
+    },
+    "cl.certificate": {
+        "bn": "সনদ দেখুন",
+        "en": "See the certificate"
+    },
+    "cl.officers": {
+        "bn": "দায়িত্বে আছেন",
+        "en": "Who runs it"
+    },
+    "cl.materials": {
+        "bn": "পড়ার জিনিস",
+        "en": "Materials"
+    },
+    "cl.materialsIn": {
+        "bn": "ক্লাবের সদস্যরা দেখতে পান।",
+        "en": "Members of the club can see these."
+    },
+    "cl.noMaterials": {
+        "bn": "এখনো কিছু যোগ হয়নি।",
+        "en": "Nothing here yet."
+    },
+    "cl.slug": {
+        "bn": "ওয়েব ঠিকানা, ইংরেজি ছোট হাতের অক্ষরে",
+        "en": "Web address, in small English letters"
+    },
+    "cl.category": {
+        "bn": "ধরন",
+        "en": "Kind"
+    },
+    "cl.rule": {
+        "bn": "কীভাবে যোগ দেবে",
+        "en": "How people join"
+    },
+    "cl.ruleOpen": {
+        "bn": "যে কেউ সরাসরি",
+        "en": "Anyone, at once"
+    },
+    "cl.ruleAsk": {
+        "bn": "অনুরোধ করে, ক্লাব অনুমোদন দিলে",
+        "en": "By asking, when the club says yes"
+    },
+    "cc.skill": {
+        "bn": "দক্ষতা উন্নয়ন",
+        "en": "Skill development"
+    },
+    "cc.language": {
+        "bn": "ভাষা শিক্ষা",
+        "en": "Language learning"
+    },
+    "cc.literature": {
+        "bn": "সাহিত্য",
+        "en": "Literature"
+    },
+    "cc.debate": {
+        "bn": "বিতর্ক",
+        "en": "Debate"
+    },
+    "cc.science_tech": {
+        "bn": "বিজ্ঞান ও প্রযুক্তি",
+        "en": "Science and technology"
+    },
+    "cc.sports": {
+        "bn": "খেলাধুলা",
+        "en": "Sports"
+    },
+    "cc.arts": {
+        "bn": "শিল্প ও সংস্কৃতি",
+        "en": "Arts and culture"
+    },
+    "cc.photography": {
+        "bn": "ফটোগ্রাফি",
+        "en": "Photography"
+    },
+    "cc.volunteering": {
+        "bn": "স্বেচ্ছাসেবা",
+        "en": "Volunteering"
+    },
+    "cc.career": {
+        "bn": "ক্যারিয়ার",
+        "en": "Career"
+    },
+    "cc.other": {
+        "bn": "অন্যান্য",
+        "en": "Other"
+    },
+    "cr.member": {
+        "bn": "সদস্য",
+        "en": "Member"
+    },
+    "cr.moderator": {
+        "bn": "সমন্বয়ক",
+        "en": "Coordinator"
+    },
+    "cr.secretary": {
+        "bn": "সম্পাদক",
+        "en": "Secretary"
+    },
+    "cr.president": {
+        "bn": "সভাপতি",
+        "en": "President"
+    },
+    "cs.draft": {
+        "bn": "খসড়া",
+        "en": "Draft"
+    },
+    "cs.open": {
+        "bn": "ভর্তি চলছে",
+        "en": "Open for enrolment"
+    },
+    "cs.running": {
+        "bn": "ক্লাস চলছে",
+        "en": "Running"
+    },
+    "cs.finished": {
+        "bn": "শেষ হয়েছে",
+        "en": "Finished"
+    },
+    "cs.cancelled": {
+        "bn": "বাতিল",
+        "en": "Called off"
+    },
+    "cm.present": {
+        "bn": "এসেছেন",
+        "en": "Came"
+    },
+    "cm.late": {
+        "bn": "দেরিতে",
+        "en": "Late"
+    },
+    "cm.absent": {
+        "bn": "আসেননি",
+        "en": "Absent"
+    },
+    "cd.page": {
+        "bn": "ক্লাবের পাতা",
+        "en": "Club page"
+    },
+    "cd.waiting": {
+        "bn": "যোগ দিতে চান",
+        "en": "Want to join"
+    },
+    "cd.accept": {
+        "bn": "নিন",
+        "en": "Accept"
+    },
+    "cd.refuse": {
+        "bn": "না",
+        "en": "No"
+    },
+    "cd.role": {
+        "bn": ":name, দায়িত্ব",
+        "en": "Role of :name"
+    },
+    "cd.remove": {
+        "bn": "সরান",
+        "en": "Remove"
+    },
+    "cd.attendance": {
+        "bn": "হাজিরা নিন",
+        "en": "Take attendance"
+    },
+    "cd.attendanceAgain": {
+        "bn": "হাজিরা দেখুন",
+        "en": "See attendance"
+    },
+    "cd.nobody": {
+        "bn": "এখনো কেউ নেই।",
+        "en": "Nobody yet."
+    },
+    "cd.addSession": {
+        "bn": "আসর যোগ করুন",
+        "en": "Add a meeting"
+    },
+    "cd.sessionTitle": {
+        "bn": "আসরের নাম",
+        "en": "Name of the meeting"
+    },
+    "cd.forCourse": {
+        "bn": "কোন কোর্সের",
+        "en": "For which course"
+    },
+    "cd.wholeClub": {
+        "bn": "পুরো ক্লাবের",
+        "en": "The whole club"
+    },
+    "cd.minutes": {
+        "bn": "কত মিনিট",
+        "en": "How many minutes"
+    },
+    "cd.link": {
+        "bn": "লিংক",
+        "en": "Link"
+    },
+    "cd.linkNote": {
+        "bn": "শুধু যাঁদের আসর, তাঁরাই লিংক দেখবেন।",
+        "en": "Only the people it is for can see the link."
+    },
+    "cd.cancelSession": {
+        "bn": "বাতিল করুন",
+        "en": "Call it off"
+    },
+    "cd.addCourse": {
+        "bn": "কোর্স যোগ করুন",
+        "en": "Add a course"
+    },
+    "cd.courseTitle": {
+        "bn": "কোর্সের নাম",
+        "en": "Name of the course"
+    },
+    "cd.trainer": {
+        "bn": "প্রশিক্ষক",
+        "en": "Teacher"
+    },
+    "cd.fee": {
+        "bn": "ফি, টাকা",
+        "en": "Fee, taka"
+    },
+    "cd.need": {
+        "bn": "সনদ পেতে কত শতাংশ হাজিরা",
+        "en": "Attendance needed for a certificate, percent"
+    },
+    "cd.unpaid": {
+        "bn": "পেমেন্ট মেলেনি এখনো",
+        "en": "Payment not matched yet"
+    },
+    "cd.certNote": {
+        "bn": "যাঁদের হাজিরা :n% বা বেশি, তাঁরা সনদ পাবেন।",
+        "en": "Everyone with :n% attendance or more gets a certificate."
+    },
+    "cd.certificates": {
+        "bn": "সনদ দিন",
+        "en": "Give certificates"
+    },
+    "cd.materialTitle": {
+        "bn": "নাম",
+        "en": "Name"
+    },
+    "cd.addMaterial": {
+        "bn": "যোগ করুন",
+        "en": "Add it"
+    },
+    "ce.title": {
+        "bn": "সনদ",
+        "en": "Certificate"
+    },
+    "ce.text": {
+        "bn": ":year ব্যাচ। :club আয়োজিত “:course” কোর্স সফলভাবে শেষ করেছেন।",
+        "en": "Batch of :year, has completed the course “:course” run by :club."
+    },
+    "ce.on": {
+        "bn": "সনদ দেওয়া হয়েছে :date",
+        "en": "Given on :date"
+    },
+    "ce.code": {
+        "bn": "কোড :code",
+        "en": "Code :code"
+    },
+    "ce.check": {
+        "bn": "কোডটি স্ক্যান করলে এই পাতা খোলে, তাই সনদ আসল কি না যে কেউ দেখতে পারেন।",
+        "en": "Scanning the code opens this page, so anyone can check that the certificate is real."
+    },
+    "ce.print": {
+        "bn": "প্রিন্ট করুন",
+        "en": "Print"
+    },
+    "gv.heading": {
+        "bn": "স্কুলের জন্য, সবার জন্য",
+        "en": "For the school, for everyone"
+    },
+    "gv.lead": {
+        "bn": "প্রতিটি তহবিলে কত এসেছে আর কোথায় খরচ হয়েছে, সবাই দেখতে পান।",
+        "en": "Everyone can see how much came into each fund and where it went."
+    },
+    "gv.none": {
+        "bn": "এখনো কোনো তহবিল খোলা হয়নি।",
+        "en": "No fund is open yet."
+    },
+    "gv.target": {
+        "bn": "লক্ষ্য :sum।",
+        "en": "The target is :sum."
+    },
+    "gv.givers": {
+        "bn": ":nটি অনুদান এসেছে।",
+        "en": ":n gifts so far."
+    },
+    "gv.closed": {
+        "bn": "বন্ধ",
+        "en": "Closed"
+    },
+    "gv.give": {
+        "bn": "অনুদান দিন",
+        "en": "Give"
+    },
+    "gv.amount": {
+        "bn": "কত টাকা",
+        "en": "How many taka"
+    },
+    "gv.unnamed": {
+        "bn": "আমার নাম দেখাবেন না",
+        "en": "Do not show my name"
+    },
+    "gv.spent": {
+        "bn": "খরচ হয়েছে",
+        "en": "Spent"
+    },
+    "gv.left": {
+        "bn": "হাতে আছে",
+        "en": "In hand"
+    },
+    "gv.expenses": {
+        "bn": "কোথায় খরচ হয়েছে",
+        "en": "Where it went"
+    },
+    "gv.noExpenses": {
+        "bn": "এখনো কোনো খরচ হয়নি।",
+        "en": "Nothing has been spent yet."
+    },
+    "gv.gifts": {
+        "bn": "যাঁরা দিয়েছেন",
+        "en": "Who gave"
+    },
+    "gv.noGifts": {
+        "bn": "প্রথম অনুদানটি আপনার হতে পারে।",
+        "en": "The first gift could be yours."
+    },
+    "gv.someone": {
+        "bn": "নাম প্রকাশে অনিচ্ছুক",
+        "en": "Someone who stays unnamed"
+    },
+    "gt.general": {
+        "bn": "সাধারণ তহবিল",
+        "en": "General fund"
+    },
+    "gt.scholarship": {
+        "bn": "শিক্ষাবৃত্তি",
+        "en": "Scholarship"
+    },
+    "gt.emergency": {
+        "bn": "জরুরি সহায়তা",
+        "en": "Emergency help"
+    },
+    "gh.heading": {
+        "bn": "সহায়তা চাই",
+        "en": "Ask for help"
+    },
+    "gh.lead": {
+        "bn": "নিজের জন্য, বা স্কুলের কোনো ছাত্রছাত্রী কিংবা পরিচিত কারও জন্য আবেদন করতে পারেন।",
+        "en": "You can ask for yourself, for a student of the school or for someone you know."
+    },
+    "gh.private": {
+        "bn": "আপনার লেখা শুধু সুপার অ্যাডমিন ও কোষাধ্যক্ষ পড়বেন। হিসাবে টাকার অঙ্ক থাকবে, নাম থাকবে না।",
+        "en": "Only the super admins and the treasurer read what you write. The accounts show the amount, never a name."
+    },
+    "gh.ask": {
+        "bn": "আবেদন করুন",
+        "en": "Ask for help"
+    },
+    "gh.mine": {
+        "bn": "আপনার আবেদন",
+        "en": "Your requests"
+    },
+    "gh.none": {
+        "bn": "এখন কোনো সহায়তা তহবিল খোলা নেই।",
+        "en": "No help fund is open now."
+    },
+    "gh.fund": {
+        "bn": "কোন তহবিল",
+        "en": "Which fund"
+    },
+    "gh.who": {
+        "bn": "কার জন্য",
+        "en": "Who is it for"
+    },
+    "gh.details": {
+        "bn": "কী দরকার, কেন দরকার",
+        "en": "What is needed, and why"
+    },
+    "gh.amount": {
+        "bn": "কত টাকা লাগবে",
+        "en": "How many taka are needed"
+    },
+    "gh.send": {
+        "bn": "আবেদন পাঠান",
+        "en": "Send the request"
+    },
+    "gs.submitted": {
+        "bn": "দেখা হচ্ছে",
+        "en": "Being looked at"
+    },
+    "gs.reviewing": {
+        "bn": "দেখা হচ্ছে",
+        "en": "Being looked at"
+    },
+    "gs.approved": {
+        "bn": "অনুমোদিত",
+        "en": "Approved"
+    },
+    "gs.declined": {
+        "bn": "এবার দেওয়া যাচ্ছে না",
+        "en": "Not possible this time"
+    },
+    "gs.paid": {
+        "bn": "টাকা দেওয়া হয়েছে",
+        "en": "Paid"
+    },
+    "gd.funds": {
+        "bn": "তহবিল",
+        "en": "Funds"
+    },
+    "gd.new": {
+        "bn": "নতুন তহবিল",
+        "en": "New fund"
+    },
+    "gd.open": {
+        "bn": "খোলা",
+        "en": "Open"
+    },
+    "gd.type": {
+        "bn": "ধরন",
+        "en": "Kind"
+    },
+    "gd.target": {
+        "bn": "লক্ষ্য, টাকা",
+        "en": "Target, taka"
+    },
+    "gd.sums": {
+        "bn": "এসেছে :in, খরচ :out, হাতে :left",
+        "en": "In :in, out :out, in hand :left"
+    },
+    "gd.spend": {
+        "bn": "খরচ লিখুন",
+        "en": "Write down a cost"
+    },
+    "gd.spendNote": {
+        "bn": "এটি সবাই দেখবেন, তাই কারও নাম লিখবেন না।",
+        "en": "Everyone sees this, so write no names."
+    },
+    "gd.what": {
+        "bn": "কিসের খরচ",
+        "en": "What was it for"
+    },
+    "gd.on": {
+        "bn": "কবে",
+        "en": "When"
+    },
+    "gd.fees": {
+        "bn": "সদস্য ফি",
+        "en": "Membership fees"
+    },
+    "gd.feesNote": {
+        "bn": "ফাঁকা রাখলে ওই ফি নেওয়া হবে না। এখন ফি দেওয়া সদস্য :n জন।",
+        "en": "Leave one empty to not offer it. Paid members now: :n."
+    },
+    "gd.help": {
+        "bn": "সহায়তার আবেদন",
+        "en": "Requests for help"
+    },
+    "gd.noHelp": {
+        "bn": "এখন কোনো আবেদন নেই।",
+        "en": "There are no requests now."
+    },
+    "gd.asked": {
+        "bn": "চেয়েছেন :sum",
+        "en": "Asked for :sum"
+    },
+    "gd.approve": {
+        "bn": "কত টাকা দেবেন",
+        "en": "How many taka to give"
+    },
+    "gd.yes": {
+        "bn": "অনুমোদন দিন",
+        "en": "Approve"
+    },
+    "gd.no": {
+        "bn": "এবার নয়",
+        "en": "Not this time"
+    },
+    "gd.paid": {
+        "bn": "টাকা দিয়েছি",
+        "en": "I have paid it"
+    },
+    "ms.heading": {
+        "bn": "সদস্য ফি দিয়ে পাশে থাকুন",
+        "en": "Support us with a membership"
+    },
+    "ms.lead": {
+        "bn": "সাইটের সদস্যপদ সবার জন্য বিনা খরচে। যাঁরা চান, তাঁরা ফি দিয়ে অ্যাসোসিয়েশনের কাজে সাহায্য করেন।",
+        "en": "Being a member of the site stays free for everyone. Those who wish to can pay a fee to support the association."
+    },
+    "ms.annual": {
+        "bn": "বার্ষিক",
+        "en": "Annual"
+    },
+    "ms.annualNote": {
+        "bn": "টাকা মেলার দিন থেকে এক বছর",
+        "en": "One year from the day the payment is matched"
+    },
+    "ms.lifetime": {
+        "bn": "আজীবন",
+        "en": "Lifetime"
+    },
+    "ms.lifetimeNote": {
+        "bn": "একবারই দিতে হয়",
+        "en": "Paid only once"
+    },
+    "ms.isLifetime": {
+        "bn": "আপনি আজীবন সদস্য",
+        "en": "You are a lifetime member"
+    },
+    "ms.isAnnual": {
+        "bn": "আপনার সদস্যপদ :date পর্যন্ত",
+        "en": "Your membership runs until :date"
+    },
+    "ms.none": {
+        "bn": "ফি এখনো ঠিক হয়নি।",
+        "en": "The fees are not set yet."
     }
 }
