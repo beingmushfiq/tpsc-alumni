@@ -6,7 +6,7 @@
 import data from './data.json';
 import { sample } from './sample.js';
 
-const KEY = 'tpsc.prototype.2';
+const KEY = 'tpsc.prototype.3';
 const FIRST = 1947;
 export const LAST = 2027;
 const TYPES = ['alumnus', 'spouse', 'child', 'guest'];

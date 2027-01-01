@@ -7,13 +7,14 @@ const on = (days) => new Date(Date.now() + days * day + 6 * 3600000).toISOString
 const t = (bn, en = '') => ({ bn, en });
 
 const MEMBER = import.meta.env.VITE_PROTOTYPE_MEMBER || 'Member';
+const BATCH = Number(import.meta.env.VITE_PROTOTYPE_BATCH || 1998);
 const people = [
     // id, name, batch, profession, city, approval, phone visibility
     [1, 'সুপার অ্যাডমিন', 1998, 'সংগঠক', 'টঙ্গী', 'approved', 'request'],
     [2, 'মাহবুব আলম', 2005, 'শিক্ষক', 'টঙ্গী', 'approved', 'members'],
     [3, 'তানভীর হাসান', 2019, 'শিক্ষার্থী', 'গাজীপুর', 'approved', 'batch'],
     [4, 'রহিম উদ্দিন', 2005, 'ব্যবসায়ী', 'ঢাকা', 'pending', 'request'],
-    [5, MEMBER, 1998, '', 'টঙ্গী', 'approved', 'request'],
+    [5, MEMBER, BATCH, '', 'টঙ্গী', 'approved', 'request'],
     [6, 'আবদুল করিম', 1968, 'অবসরপ্রাপ্ত প্রকৌশলী', 'টঙ্গী', 'approved', 'members'],
     [7, 'নাসরিন সুলতানা', 1998, 'ব্যাংকার', 'ঢাকা', 'approved', 'batch'],
     [8, 'কামরুল ইসলাম', 1985, 'আইনজীবী', 'ঢাকা', 'approved', 'request'],

@@ -3,10 +3,11 @@ import { useEffect, useState } from 'react';
 import { ask, current, db, onSms, reset } from './server.js';
 
 const MEMBER = import.meta.env.VITE_PROTOTYPE_MEMBER || 'Member';
+const BATCH = (import.meta.env.VITE_PROTOTYPE_BATCH || '1998').replace(/\d/g, (digit) => '০১২৩৪৫৬৭৮৯'[digit]);
 const PASSWORD = import.meta.env.VITE_PROTOTYPE_PASSWORD || 'prototype';
 const PEOPLE = [
     { who: null, name: 'ভিজিটর', what: 'লগ ইন ছাড়া সাইট যেমন দেখায়', to: '/' },
-    { who: 5, name: 'অ্যালামনাই মেম্বার', what: `${MEMBER}, ব্যাচ ১৯৯৮। রেজিস্ট্রেশন, টিকিট, রক্ত, চাকরি`, to: '/me' },
+    { who: 5, name: 'অ্যালামনাই মেম্বার', what: `${MEMBER}, ব্যাচ ${BATCH}। রেজিস্ট্রেশন, টিকিট, রক্ত, চাকরি`, to: '/me' },
     { who: 1, name: 'সুপার অ্যাডমিন', what: 'অ্যাডমিন, কোষাধ্যক্ষ, অনুমোদন আর CMS', to: '/admin' },
     { who: 2, name: 'ব্যাচ প্রতিনিধি', what: 'মাহবুব আলম, ব্যাচ ২০০৫। সহপাঠীদের অনুমোদন দেন', to: '/approvals' },
     { who: 3, name: 'গেট স্বেচ্ছাসেবক', what: 'তানভীর হাসান। টিকিট স্ক্যান করেন', to: '/gate' },
