@@ -12,14 +12,18 @@ export function useOwnPages() {
         ['/me', 'nav.me', !!me],
         ['/tickets', 'nav.tickets', !!me && site.modules.includes('reunion')],
         ['/members', 'nav.members', me?.approved && site.modules.includes('members')],
+        ['/contribute', 'nav.contribute', me?.approved && site.modules.includes('souvenir')],
         ['/approvals', 'nav.approvals', has('batch_representative', 'super_admin')],
         ['/money', 'nav.money', has('treasurer')],
         ['/gate', 'nav.gate', has('gate_volunteer', 'event_manager', 'super_admin')],
         ['/admin', 'nav.admin', has('event_manager', 'super_admin')],
+        ['/review', 'nav.review', has('super_admin')],
         ['/cms', 'nav.cms', has('super_admin')],
     ];
 
-    return all.filter(([, , shown]) => shown).map(([href, id]) => ({ href, id, count: href === '/approvals' ? (me?.waiting ?? 0) : 0 }));
+    return all
+        .filter(([, , shown]) => shown)
+        .map(([href, id]) => ({ href, id, count: { '/approvals': me?.waiting, '/review': me?.toReview }[href] ?? 0 }));
 }
 
 export function Root({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {

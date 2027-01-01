@@ -13,9 +13,9 @@ export function Face({ photo, size = 60 }: { photo: string | null; size?: number
 }
 
 /** Makes a phone photo small before it is sent, which saves mobile data and turns it the right way up. */
-async function shrink(file: File): Promise<File> {
+export async function shrink(file: File, limit = 1280): Promise<File> {
     const picture = await createImageBitmap(file);
-    const scale = Math.min(1, 1280 / Math.max(picture.width, picture.height));
+    const scale = Math.min(1, limit / Math.max(picture.width, picture.height));
     const canvas = document.createElement('canvas');
     canvas.width = Math.round(picture.width * scale);
     canvas.height = Math.round(picture.height * scale);

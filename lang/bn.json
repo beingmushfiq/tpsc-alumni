@@ -66,5 +66,10 @@
     "Cancel your reunion registration first, or wait until the reunion is over.": "আগে পুনর্মিলনীর রেজিস্ট্রেশন বাতিল করুন, অথবা অনুষ্ঠান শেষ হওয়া পর্যন্ত অপেক্ষা করুন।",
     "The password is not right.": "পাসওয়ার্ড ঠিক নয়।",
     "Your account and information are deleted.": "আপনার অ্যাকাউন্ট ও তথ্য মুছে ফেলা হয়েছে।",
-    ":count members are waiting for your approval: :url": ":count জন সদস্য আপনার অনুমোদনের অপেক্ষায়: :url"
+    ":count members are waiting for your approval: :url": ":count জন সদস্য আপনার অনুমোদনের অপেক্ষায়: :url",
+    "Thank you. It appears once a super admin approves it.": "ধন্যবাদ। একজন অ্যাডমিন দেখে দিলেই এটি উঠবে।",
+    "The last day for sending has passed.": "পাঠানোর শেষ দিন পেরিয়ে গেছে।",
+    "Please wait until the earlier ones are checked.": "আগেরগুলো যাচাই হওয়া পর্যন্ত অপেক্ষা করুন।",
+    "The writer has just changed this. Please read it again.": "লেখক এইমাত্র এটি বদলেছেন। আবার পড়ে দেখুন।",
+    "Removed.": "মুছে ফেলা হয়েছে।"
 }

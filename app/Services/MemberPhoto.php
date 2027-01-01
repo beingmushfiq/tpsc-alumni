@@ -7,37 +7,22 @@ use App\Models\User;
 use App\Site\Modules;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
-use Illuminate\Validation\ValidationException;
-use Throwable;
 
-/** Profile photos. They stay outside the public folder, because only approved members may see them. */
+/** Profile photos, kept as small squares that only approved members may see. */
 class MemberPhoto
 {
     private const SIZE = 640;
 
-    /** Draws the photo again as a small square, which also drops hidden data such as where it was taken. */
+    public function __construct(private Pictures $pictures) {}
+
     public function save(Profile $profile, UploadedFile $file): void
     {
-        try {
-            $source = imagecreatefromstring($file->get());
-        } catch (Throwable) {
-            $source = false;
-        }
-
-        $source ?: throw ValidationException::withMessages(['photo' => __('This photo could not be read. Please choose another one.')]);
-
-        [$width, $height] = [imagesx($source), imagesy($source)];
+        $image = $this->pictures->open($file);
+        [$width, $height] = [imagesx($image), imagesy($image)];
         $side = min($width, $height);
-        $square = imagecreatetruecolor(self::SIZE, self::SIZE);
-        imagefill($square, 0, 0, imagecolorallocate($square, 255, 255, 255));
+        $path = $this->pictures->name('photos');
         // In a tall photo the face is usually above the middle.
-        imagecopyresampled($square, $source, 0, 0, intdiv($width - $side, 2), intdiv($height - $side, 4), self::SIZE, self::SIZE, $side, $side);
-
-        ob_start();
-        imagejpeg($square, null, 84);
-        $path = 'photos/'.Str::lower(Str::random(32)).'.jpg';
-        $this->disk()->put($path, ob_get_clean());
+        $this->pictures->write($image, $path, self::SIZE, self::SIZE, [intdiv($width - $side, 2), intdiv($height - $side, 4), $side, $side]);
 
         $this->change($profile, $path);
     }
@@ -61,11 +46,6 @@ class MemberPhoto
     {
         $old = $profile->photo_path;
         $profile->forceFill(['photo_path' => $path])->save();
-        $old && $this->disk()->delete($old);
-    }
-
-    private function disk()
-    {
-        return Storage::disk('local');
+        $old && Storage::disk('local')->delete($old);
     }
 }

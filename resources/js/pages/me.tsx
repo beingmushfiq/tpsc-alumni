@@ -200,6 +200,11 @@ export default function Me({ profile, registration, representative, questions, r
                             <OwnPage {...page} />
                         </Link>
                     ))}
+                    {site.modules.includes('batches') && (
+                        <Link href={`/batches/${profile.year}`} className="row" style={{ textDecoration: 'none', fontSize: 23, fontWeight: 600 }}>
+                            {t('bp.page')}
+                        </Link>
+                    )}
                     <Link href="/join/profile" className="row" style={{ textDecoration: 'none', fontSize: 23, fontWeight: 600 }}>
                         {t('profile.edit')}
                     </Link>

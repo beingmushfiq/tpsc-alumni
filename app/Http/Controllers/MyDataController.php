@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Photo;
+use App\Models\Post;
 use App\Models\Profile;
 use App\Services\AccountRemoval;
 use App\Services\MemberPhoto;
+use App\Services\Pictures;
 use App\Site\Answers;
 use App\Site\ScreenText;
 use Illuminate\Http\RedirectResponse;
@@ -31,8 +34,7 @@ class MyDataController extends Controller
 
     public function savePhoto(Request $request, MemberPhoto $photos): RedirectResponse
     {
-        // The size limit keeps a hostile picture from using up the server's memory.
-        $request->validate(['photo' => 'required|file|mimes:jpg,jpeg,png,webp|max:6144|dimensions:min_width=100,min_height=100,max_width=2400,max_height=2400']);
+        $request->validate(['photo' => 'required|'.Pictures::RULES]);
         $photos->save($request->user()->profile, $request->file('photo'));
 
         return back()->with('notice', __('Saved.'));
@@ -64,6 +66,8 @@ class MyDataController extends Controller
             'photo' => $photo ? 'data:image/jpeg;base64,'.base64_encode($photo) : null,
             'extra' => $answers->extra(),
             'answers' => $answers,
+            'writing' => Post::where('user_id', $user->id)->get(),
+            'pictures' => Photo::where('user_id', $user->id)->get(),
             't' => ScreenText::say(...),
         ])->render(), 200, [
             'Content-Type' => 'text/html; charset=UTF-8',

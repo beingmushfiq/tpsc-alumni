@@ -1,6 +1,6 @@
 import { Link, router } from '@inertiajs/react';
 import { type FormEvent, useState } from 'react';
-import { useText } from '../lib/text';
+import { useShared, useText } from '../lib/text';
 import { Face } from '../parts/photo';
 import { Screen } from '../parts/shell';
 
@@ -28,6 +28,7 @@ type Props = {
 
 export default function Members({ filters, years, cities, professions, people, prev, next }: Props) {
     const { t, num } = useText();
+    const { site } = useShared();
     const [name, setName] = useState(filters.q ?? '');
     const find = (part: Filters) =>
         router.get(
@@ -78,7 +79,13 @@ export default function Members({ filters, years, cities, professions, people, p
             {groups.map((year) => (
                 <section className="grp" key={year}>
                     <h2 className="x" style={{ fontSize: 104, lineHeight: 1 }}>
-                        {num(year)}
+                        {site.modules.includes('batches') ? (
+                            <Link href={`/batches/${year}`} style={{ textDecoration: 'none' }}>
+                                {num(year)}
+                            </Link>
+                        ) : (
+                            num(year)
+                        )}
                     </h2>
                     <div>
                         {people

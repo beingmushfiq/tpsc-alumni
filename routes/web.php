@@ -3,7 +3,9 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ApprovalController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BatchController;
 use App\Http\Controllers\CmsController;
+use App\Http\Controllers\ContributionController;
 use App\Http\Controllers\GateController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\MyDataController;
@@ -12,6 +14,8 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RepresentativeController;
 use App\Http\Controllers\ReunionController;
+use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\SouvenirController;
 use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +30,14 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'login'])->name('login');
     Route::post('/login', [AuthController::class, 'password'])->middleware('throttle:sign-in');
 });
+
+Route::middleware('module:souvenir')->group(function () {
+    Route::get('/souvenir/writings', [SouvenirController::class, 'index']);
+    Route::get('/souvenir/{id}', [SouvenirController::class, 'read'])->whereNumber('id');
+    Route::get('/gallery', [SouvenirController::class, 'gallery']);
+});
+Route::get('/batches/{year}', [BatchController::class, 'show'])->whereNumber('year')->middleware('module:batches');
+Route::get('/pictures/{kind}/{id}', [SouvenirController::class, 'picture'])->whereIn('kind', ['small', 'large', 'cover'])->whereNumber('id');
 
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -57,6 +69,13 @@ Route::middleware('auth')->group(function () {
             Route::get('/tickets', [TicketController::class, 'index']);
             Route::post('/tickets/{id}/reissue', [TicketController::class, 'reissue'])->middleware('throttle:5,60');
         });
+    });
+
+    Route::middleware(['profile:approved', 'module:souvenir'])->group(function () {
+        Route::get('/contribute', [ContributionController::class, 'show']);
+        Route::post('/contribute/writing', [ContributionController::class, 'saveWriting'])->middleware('throttle:30,60');
+        Route::post('/contribute/photo', [ContributionController::class, 'savePhoto'])->middleware('throttle:60,60');
+        Route::delete('/contribute/{kind}/{id}', [ContributionController::class, 'remove'])->whereIn('kind', ['writing', 'photo'])->whereNumber('id');
     });
 
     Route::middleware(['profile:approved', 'module:members'])->group(function () {
@@ -96,6 +115,10 @@ Route::middleware('auth')->group(function () {
         Route::post('/admin/roles', [AdminController::class, 'addRole']);
         Route::delete('/admin/roles/{id}', [AdminController::class, 'removeRole']);
         Route::post('/admin/offers/{id}', [RepresentativeController::class, 'decide']);
+
+        Route::get('/review', [ReviewController::class, 'index']);
+        Route::post('/review/settings', [ReviewController::class, 'settings']);
+        Route::post('/review/{kind}/{id}', [ReviewController::class, 'decide'])->whereIn('kind', ['writing', 'photo'])->whereNumber('id');
 
         Route::get('/cms', [CmsController::class, 'show']);
         Route::put('/cms', [CmsController::class, 'save']);

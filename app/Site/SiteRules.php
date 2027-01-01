@@ -212,6 +212,13 @@ class SiteRules
                 continue;
             }
 
+            if (! isset($input[$id])) {
+                // An older version may come from before this module was built.
+                $clean[$id] = ['on' => false, 'who' => 'admins', 'year' => null];
+
+                continue;
+            }
+
             $allowed = $module['widest'] === 'everyone' ? ['everyone', 'members', 'batch', 'admins'] : ['members', 'batch', 'admins'];
             $who = $input[$id]['who'] ?? null;
             in_array($who, $allowed, true) || self::fail(__('Choose who can see each module.'));

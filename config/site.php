@@ -41,6 +41,8 @@ return [
         'numbers' => ['name' => ['bn' => 'বড় সংখ্যা', 'en' => 'Large numbers'], 'fields' => ['title' => $title, 'items' => $list('সংখ্যা', 'Numbers', ['title' => $text('সংখ্যা', 'Number'), 'text' => $body])]],
         'people' => ['name' => ['bn' => 'কমিটির সদস্য', 'en' => 'Committee members'], 'fields' => ['title' => $title, 'text' => $body, 'items' => $list('সদস্য', 'Members', ['title' => $text('নাম', 'Name'), 'text' => $text('পদ', 'Position'), 'image' => $image('ছবি', 'Photo')])]],
         'notices' => ['name' => ['bn' => 'নোটিশ', 'en' => 'Notices'], 'fields' => ['title' => $title, 'items' => $list('নোটিশ, নতুনটি উপরে', 'Notices, newest first', ['date' => $text('তারিখ', 'Date'), 'title' => $title, 'text' => $body])]],
+        'writings' => ['name' => ['bn' => 'স্মরণিকার লেখা', 'en' => 'Souvenir writing'], 'fields' => ['title' => $title, 'text' => $body, 'button' => $button]],
+        'gallery' => ['name' => ['bn' => 'ছবির গ্যালারি', 'en' => 'Photo gallery'], 'fields' => ['title' => $title, 'text' => $body, 'button' => $button]],
         'contact' => ['name' => ['bn' => 'যোগাযোগ', 'en' => 'Contact'], 'fields' => ['title' => $title, 'text' => $body]],
         'closing' => ['name' => ['bn' => 'শেষের বড় লেখা', 'en' => 'Large closing words'], 'fields' => ['title' => $title, 'button' => $button, 'href' => $href, 'image' => $image('ছবি', 'Photo')]],
     ],
@@ -54,10 +56,10 @@ return [
     ],
 
     // Pages the platform needs. They can be hidden but not deleted.
-    'fixed_pages' => ['home', 'reunion', 'about', 'committee', 'news'],
+    'fixed_pages' => ['home', 'reunion', 'about', 'committee', 'news', 'souvenir'],
 
     // Page addresses that belong to the platform itself.
-    'reserved' => ['admin', 'approvals', 'build', 'cms', 'contact-requests', 'gate', 'images', 'join', 'locale', 'login', 'logout', 'me', 'members', 'money', 'photos', 'representatives', 'storage', 'tickets', 'up'],
+    'reserved' => ['admin', 'approvals', 'batches', 'build', 'cms', 'contact-requests', 'contribute', 'gallery', 'gate', 'images', 'join', 'locale', 'login', 'logout', 'me', 'members', 'money', 'photos', 'pictures', 'representatives', 'review', 'storage', 'tickets', 'up'],
 
     // SMS texts. "source" is the text used until a super admin writes another one.
     'sms' => [
@@ -84,7 +86,8 @@ return [
         'reunion' => ['name' => ['bn' => 'পুনর্মিলনী', 'en' => 'Reunion'], 'about' => ['bn' => 'রেজিস্ট্রেশন, পেমেন্ট, টিকিট', 'en' => 'Registration, payment, tickets'], 'ready' => true, 'widest' => 'everyone'],
         'members' => ['name' => ['bn' => 'সদস্য তালিকা', 'en' => 'Member list'], 'about' => ['bn' => 'নাম, ব্যাচ, পেশা, শহর', 'en' => 'Name, batch, profession, city'], 'ready' => true, 'widest' => 'members'],
         'news' => ['name' => ['bn' => 'খবর ও নোটিশ', 'en' => 'News and notices'], 'about' => ['bn' => 'কমিটির ঘোষণা', 'en' => 'Announcements from the committee'], 'ready' => true, 'widest' => 'everyone'],
-        'souvenir' => ['name' => ['bn' => 'স্মরণিকা ও গ্যালারি', 'en' => 'Souvenir and gallery'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'everyone'],
+        'souvenir' => ['name' => ['bn' => 'স্মরণিকা ও গ্যালারি', 'en' => 'Souvenir and gallery'], 'about' => ['bn' => 'সদস্যদের লেখা আর ছবি', 'en' => 'Writing and photos from members'], 'ready' => true, 'widest' => 'everyone'],
+        'batches' => ['name' => ['bn' => 'ব্যাচের পাতা', 'en' => 'Batch pages'], 'about' => ['bn' => 'প্রতি ব্যাচের লেখা, ছবি ও স্মরণ', 'en' => 'Writing, photos and remembrance for each batch'], 'ready' => true, 'widest' => 'everyone'],
         'blood' => ['name' => ['bn' => 'রক্তদান', 'en' => 'Blood bank'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'members'],
         'jobs' => ['name' => ['bn' => 'চাকরির খবর', 'en' => 'Jobs'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'members'],
         'mentoring' => ['name' => ['bn' => 'পরামর্শ ও প্রশ্ন', 'en' => 'Mentoring and questions'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'members'],

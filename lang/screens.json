@@ -1580,8 +1580,8 @@
         "en": "Take a copy"
     },
     "data.copyNote": {
-        "bn": "আপনার প্রোফাইল, রেজিস্ট্রেশন, পেমেন্ট ও প্রশ্নের উত্তর একটি ফাইলে পাবেন। ফাইলটি যেকোনো ব্রাউজারে খোলে।",
-        "en": "You get your profile, registration, payments and answers in one file. It opens in any browser."
+        "bn": "আপনার প্রোফাইল, রেজিস্ট্রেশন, পেমেন্ট, লেখা ও ছবি একটি ফাইলে পাবেন। ফাইলটি যেকোনো ব্রাউজারে খোলে।",
+        "en": "You get your profile, registration, payments, writing and photos in one file. It opens in any browser."
     },
     "data.download": {
         "bn": "ফাইল নামান",
@@ -1592,8 +1592,8 @@
         "en": "Delete the account"
     },
     "data.deleteNote": {
-        "bn": "আপনার নাম, মোবাইল নম্বর, ছবি ও প্রোফাইল মুছে যাবে। এটি আর ফেরানো যায় না।",
-        "en": "Your name, mobile number, photo and profile are deleted. This cannot be undone."
+        "bn": "আপনার নাম, মোবাইল নম্বর, ছবি, প্রোফাইল এবং স্মরণিকায় পাঠানো সবকিছু মুছে যাবে। এটি আর ফেরানো যায় না।",
+        "en": "Your name, mobile number, photo, profile and everything you sent to the souvenir are deleted. This cannot be undone."
     },
     "data.kept": {
         "bn": "সমিতির হিসাবের জন্য পেমেন্টের পরিমাণ ও ট্রানজেকশন আইডি থাকবে, আপনার নাম ছাড়া।",
@@ -1630,5 +1630,309 @@
     "data.entered": {
         "bn": "উপস্থিত ছিলেন",
         "en": "Attended"
+    },
+    "nav.contribute": {
+        "bn": "লেখা ও ছবি পাঠান",
+        "en": "Send writing and photos"
+    },
+    "nav.review": {
+        "bn": "লেখা ও ছবি যাচাই",
+        "en": "Check writing and photos"
+    },
+    "sv.all": {
+        "bn": "সব লেখা পড়ুন",
+        "en": "Read everything"
+    },
+    "sv.by": {
+        "bn": "লিখেছেন :name",
+        "en": "By :name"
+    },
+    "sv.none": {
+        "bn": "এখনো কোনো লেখা ওঠেনি।",
+        "en": "No writing here yet."
+    },
+    "sv.noneFound": {
+        "bn": "এমন কোনো লেখা পাওয়া যায়নি।",
+        "en": "Nothing matches."
+    },
+    "sv.search": {
+        "bn": "শিরোনাম, লেখক বা লেখার কথা",
+        "en": "Title, writer or words in the text"
+    },
+    "sv.before": {
+        "bn": "আগের লেখা",
+        "en": "Previous"
+    },
+    "sv.after": {
+        "bn": "পরের লেখা",
+        "en": "Next"
+    },
+    "sv.remember": {
+        "bn": "স্মরণে",
+        "en": "In memory"
+    },
+    "ph.heading": {
+        "bn": "পুরোনো দিনের ছবি",
+        "en": "Photos from those days"
+    },
+    "ph.none": {
+        "bn": "এখনো কোনো ছবি ওঠেনি।",
+        "en": "No photos here yet."
+    },
+    "ph.album": {
+        "bn": "অ্যালবাম",
+        "en": "Album"
+    },
+    "ph.decade": {
+        "bn": "দশক",
+        "en": "Decade"
+    },
+    "ph.decadeOf": {
+        "bn": ":year এর দশক",
+        "en": "The :year's"
+    },
+    "ph.open": {
+        "bn": "ছবিটি বড় করে দেখুন",
+        "en": "See the photo large"
+    },
+    "ph.of": {
+        "bn": ":n / :all",
+        "en": "Photo :n of :all"
+    },
+    "ph.prev": {
+        "bn": "আগের ছবি",
+        "en": "Previous photo"
+    },
+    "ph.next": {
+        "bn": "পরের ছবি",
+        "en": "Next photo"
+    },
+    "bp.title": {
+        "bn": ":year ব্যাচ",
+        "en": "Batch of :year"
+    },
+    "bp.joined": {
+        "bn": ":n জন যোগ দিয়েছেন",
+        "en": "Members so far: :n"
+    },
+    "bp.nobody": {
+        "bn": "এই ব্যাচের প্রথম জন আপনি হতে পারেন।",
+        "en": "You could be the first from this batch."
+    },
+    "bp.reps": {
+        "bn": "প্রতিনিধি: :names",
+        "en": "Representatives: :names"
+    },
+    "bp.people": {
+        "bn": "ব্যাচের বন্ধুরা",
+        "en": "The batch"
+    },
+    "bp.allPeople": {
+        "bn": "সবাইকে দেখুন",
+        "en": "See everyone"
+    },
+    "bp.writing": {
+        "bn": "এই ব্যাচের লেখা",
+        "en": "Writing from this batch"
+    },
+    "bp.photos": {
+        "bn": "এই ব্যাচের ছবি",
+        "en": "Photos from this batch"
+    },
+    "bp.remember": {
+        "bn": "যাঁদের মনে রাখি",
+        "en": "Those we remember"
+    },
+    "bp.page": {
+        "bn": "ব্যাচের পাতা",
+        "en": "Batch page"
+    },
+    "bp.prev": {
+        "bn": "আগের ব্যাচ",
+        "en": "Earlier batch"
+    },
+    "bp.next": {
+        "bn": "পরের ব্যাচ",
+        "en": "Later batch"
+    },
+    "ct.note": {
+        "bn": "একজন অ্যাডমিন দেখে দেওয়ার পর আপনার লেখা বা ছবি স্মরণিকায় উঠবে।",
+        "en": "Your writing or photo joins the souvenir once an admin has checked it."
+    },
+    "ct.what": {
+        "bn": "কী পাঠাবেন?",
+        "en": "What would you like to send?"
+    },
+    "ct.story": {
+        "bn": "লেখা",
+        "en": "Writing"
+    },
+    "ct.photo": {
+        "bn": "ছবি",
+        "en": "Photos"
+    },
+    "ct.memorial": {
+        "bn": "প্রয়াত কারও স্মৃতি",
+        "en": "A memory of someone who has died"
+    },
+    "ct.until": {
+        "bn": "পাঠানোর শেষ দিন :date",
+        "en": "The last day for sending is :date"
+    },
+    "ct.closed": {
+        "bn": "স্মরণিকার জন্য লেখা ও ছবি নেওয়া শেষ হয়েছে।",
+        "en": "Writing and photos for the souvenir are no longer being taken."
+    },
+    "ct.title": {
+        "bn": "শিরোনাম",
+        "en": "Title"
+    },
+    "ct.who": {
+        "bn": "তাঁর নাম",
+        "en": "Their name"
+    },
+    "ct.whose": {
+        "bn": "তাঁর এসএসসি ব্যাচ",
+        "en": "Their SSC batch"
+    },
+    "ct.body": {
+        "bn": "আপনার লেখা",
+        "en": "Your writing"
+    },
+    "ct.memory": {
+        "bn": "তাঁকে নিয়ে কিছু কথা",
+        "en": "Some words about them"
+    },
+    "ct.cover": {
+        "bn": "সঙ্গে একটি ছবি",
+        "en": "A photo to go with it"
+    },
+    "ct.byline": {
+        "bn": "লেখকের নাম, যদি অন্য কারও লেখা হয়",
+        "en": "Writer's name, if someone else wrote it"
+    },
+    "ct.batch": {
+        "bn": "লেখকের ব্যাচ",
+        "en": "Writer's batch"
+    },
+    "ct.pick": {
+        "bn": "ছবি বেছে নিন",
+        "en": "Choose photos"
+    },
+    "ct.pickOne": {
+        "bn": "ছবি বেছে নিন",
+        "en": "Choose a photo"
+    },
+    "ct.caption": {
+        "bn": "ছবিতে কী বা কারা আছেন",
+        "en": "What or who is in the photo"
+    },
+    "ct.taken": {
+        "bn": "কোন সালে তোলা",
+        "en": "Year it was taken"
+    },
+    "ct.people": {
+        "bn": "ছবির মানুষদের আপত্তি থাকতে পারে, এমন ছবি পাঠাবেন না।",
+        "en": "Please do not send a photo that the people in it may object to."
+    },
+    "ct.send": {
+        "bn": "পাঠান",
+        "en": "Send"
+    },
+    "ct.sendAll": {
+        "bn": ":nটি ছবি পাঠান",
+        "en": "Send (:n)"
+    },
+    "ct.sending": {
+        "bn": "পাঠানো হচ্ছে…",
+        "en": "Sending…"
+    },
+    "ct.notSent": {
+        "bn": "যেগুলো পাঠানো যায়নি, নিচে রইল। আবার চেষ্টা করুন।",
+        "en": "Those that could not be sent are still below. Please try again."
+    },
+    "ct.mine": {
+        "bn": "আপনি যা পাঠিয়েছেন",
+        "en": "What you have sent"
+    },
+    "ct.submitted": {
+        "bn": "যাচাইয়ের অপেক্ষায়",
+        "en": "Waiting to be checked"
+    },
+    "ct.published": {
+        "bn": "প্রকাশিত",
+        "en": "Published"
+    },
+    "ct.rejected": {
+        "bn": "ফেরত এসেছে: :reason",
+        "en": "Returned: :reason"
+    },
+    "ct.edit": {
+        "bn": "বদলান",
+        "en": "Change"
+    },
+    "ct.remove": {
+        "bn": "মুছুন",
+        "en": "Remove"
+    },
+    "ct.sure": {
+        "bn": "সত্যিই মুছবেন?",
+        "en": "Remove for good?"
+    },
+    "rv.waiting": {
+        "bn": "অপেক্ষায়",
+        "en": "Waiting"
+    },
+    "rv.published": {
+        "bn": "প্রকাশিত",
+        "en": "Published"
+    },
+    "rv.nothing": {
+        "bn": "যাচাই করার কিছু নেই।",
+        "en": "There is nothing to check."
+    },
+    "rv.writing": {
+        "bn": "লেখা",
+        "en": "Writing"
+    },
+    "rv.photos": {
+        "bn": "ছবি",
+        "en": "Photos"
+    },
+    "rv.from": {
+        "bn": "পাঠিয়েছেন :name, :year",
+        "en": "From :name, :year"
+    },
+    "rv.approve": {
+        "bn": "প্রকাশ করুন",
+        "en": "Publish"
+    },
+    "rv.save": {
+        "bn": "বদল সংরক্ষণ করুন",
+        "en": "Save changes"
+    },
+    "rv.return": {
+        "bn": "ফেরত দিন",
+        "en": "Return it"
+    },
+    "rv.takeDown": {
+        "bn": "নামিয়ে ফেলুন",
+        "en": "Take it down"
+    },
+    "rv.reason": {
+        "bn": "কী বদলাতে হবে? প্রেরক এটি দেখবেন।",
+        "en": "What should change? The sender sees this."
+    },
+    "rv.until": {
+        "bn": "লেখা ও ছবি পাঠানোর শেষ দিন",
+        "en": "Last day for sending"
+    },
+    "rv.untilNote": {
+        "bn": "খালি রাখলে সব সময় পাঠানো যাবে।",
+        "en": "Leave it empty to keep it open."
+    },
+    "ph.all": {
+        "bn": "সব ছবি দেখুন",
+        "en": "See every photo"
     }
 }

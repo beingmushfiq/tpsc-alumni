@@ -22,7 +22,7 @@ class CmsController extends Controller
 {
     public function __construct(private SiteContent $site) {}
 
-    public function show(PageData $live): Response
+    public function show(Request $request, PageData $live): Response
     {
         return Inertia::render('cms', [
             'documents' => $this->site->drafts(),
@@ -37,7 +37,7 @@ class CmsController extends Controller
                 'fixedPages' => config('site.fixed_pages'),
                 'builtIn' => array_keys(SiteRules::BUILT_IN),
             ],
-            'live' => $live->all(),
+            'live' => $live->all($request->user()),
         ]);
     }
 

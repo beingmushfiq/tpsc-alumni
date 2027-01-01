@@ -5,6 +5,8 @@ namespace App\Services;
 use App\Models\ActivityLog;
 use App\Models\Attendee;
 use App\Models\ContactRequest;
+use App\Models\Photo;
+use App\Models\Post;
 use App\Models\Registration;
 use App\Models\RepresentativeOffer;
 use App\Models\RoleAssignment;
@@ -36,7 +38,7 @@ class AccountRemoval
 
     public function remove(User $user): void
     {
-        $photo = DB::transaction(function () use ($user) {
+        $files = DB::transaction(function () use ($user) {
             $user = User::lockForUpdate()->findOrFail($user->id);
 
             match ($this->obstacle($user, lock: true)) {
@@ -46,7 +48,9 @@ class AccountRemoval
             };
 
             $profile = $user->profile;
-            $photo = $profile->photo_path;
+            $posts = Post::where('user_id', $user->id)->get();
+            $pictures = Photo::where('user_id', $user->id)->get();
+            $files = [$profile->photo_path, ...$posts->pluck('cover_path'), ...$pictures->flatMap->files()];
             $phone = $user->phone;
 
             $user->registrations()->whereDoesntHave('payments')->delete();
@@ -58,6 +62,8 @@ class AccountRemoval
             RoleAssignment::where('user_id', $user->id)->delete();
             RepresentativeOffer::where('user_id', $user->id)->delete();
             ContactRequest::where('from_user_id', $user->id)->orWhere('to_user_id', $user->id)->delete();
+            Post::whereKey($posts->modelKeys())->delete();
+            Photo::whereKey($pictures->modelKeys())->delete();
             $user->notifications()->delete();
             DB::table('phone_codes')->where('phone', $phone)->delete();
             DB::table('sessions')->where('user_id', $user->id)->delete();
@@ -76,9 +82,9 @@ class AccountRemoval
             ActivityLog::record('member.deleted', $profile);
             ActivityLog::where('user_id', $user->id)->update(['ip_address' => null]);
 
-            return $photo;
+            return array_values(array_filter($files));
         });
 
-        $photo && Storage::disk('local')->delete($photo);
+        Storage::disk('local')->delete($files);
     }
 }

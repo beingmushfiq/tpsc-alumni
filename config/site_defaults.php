@@ -42,6 +42,8 @@ return [
         'reunion' => ['on' => true, 'who' => 'everyone', 'year' => null],
         'members' => ['on' => true, 'who' => 'members', 'year' => null],
         'news' => ['on' => true, 'who' => 'everyone', 'year' => null],
+        'souvenir' => ['on' => true, 'who' => 'members', 'year' => null],
+        'batches' => ['on' => true, 'who' => 'members', 'year' => null],
     ],
     'page:home' => ['title' => $t('হোম', 'Home'), 'menu' => false, 'sections' => [
         $section('wall', 'wall', ['title' => $t('আপনার বছরে থামুন।', 'Stop at your year.'), 'button' => $t('{বছর} ব্যাচে যোগ দিন', 'Join the batch of {year}'), 'image' => $campus]),
@@ -91,6 +93,18 @@ return [
         $section('ticket', 'ticket', [
             'title' => $t('একবার স্ক্যান, তারপর ভেতরে', 'One scan and you are in'),
             'text' => $t('প্রতিটি কোড একবারই চলে। টিকিট হারালে নিজের অ্যাকাউন্ট থেকে নতুন কোড নিন, আগেরটি সঙ্গে সঙ্গে বাতিল হবে।', 'Each code works once. If you lose a ticket, get a new code from your account and the old one stops working.'),
+        ]),
+    ]],
+    'page:souvenir' => ['title' => $t('স্মরণিকা', 'Souvenir'), 'menu' => true, 'sections' => [
+        $section('writings', 'writings', [
+            'title' => $t('আশি বছরের লেখা', 'Eighty years in writing'),
+            'text' => $t('স্কুলের দিনের গল্প, কবিতা আর স্মৃতি। লিখেছেন আমাদেরই মানুষ।', 'Stories, poems and memories from our school days, written by our own people.'),
+            'button' => $t('লেখা বা ছবি পাঠান', 'Send writing or photos'),
+        ]),
+        $section('gallery', 'gallery', [
+            'title' => $t('পুরোনো দিনের ছবি', 'Photos from those days'),
+            'text' => $t('অ্যালবামের কোণে পড়ে থাকা ছবিটি খুঁজে পাঠান।', 'Find the photo lying in the corner of an album, and send it.'),
+            'button' => $t('সব ছবি দেখুন', 'See every photo'),
         ]),
     ]],
     'page:about' => ['title' => $t('আমাদের কথা', 'About us'), 'menu' => true, 'sections' => [

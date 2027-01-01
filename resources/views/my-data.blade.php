@@ -58,6 +58,13 @@ th { font-weight: 600; width: 40%; } img { width: 150px; }
 @foreach ($user->notifications as $item)<tr><th>{{ $item->data['text'] }}</th><td>{{ $item->data['answer'] ?? '' }}</td></tr>@endforeach
 </table>
 @endif
+@foreach ($writing as $post)
+<h2>{{ $post->title }}</h2>
+<p>{!! nl2br(e($post->body)) !!}</p>
+@endforeach
+@foreach ($pictures as $picture)
+<p><img src="data:image/jpeg;base64,{{ base64_encode(Storage::disk('local')->get($picture->path) ?? '') }}" alt="" style="width: 100%">{{ $picture->caption }}</p>
+@endforeach
 @if ($user->roles->isNotEmpty())
 <h2>{{ $t('admin.roles') }}</h2>
 <p>{{ $user->roles->map(fn ($role) => $t("role.{$role->role}").($role->batch ? ' '.$digits($role->batch->year) : ''))->implode(', ') }}</p>

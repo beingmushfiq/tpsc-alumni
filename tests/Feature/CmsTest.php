@@ -117,7 +117,7 @@ class CmsTest extends TestCase
         $this->postJson('/cms/pages', ['slug' => 'history', 'content' => $content])->assertOk();
         $this->get('/history')->assertNotFound();
         $this->publish();
-        $this->get('/history')->assertOk()->assertInertia(fn (AssertableInertia $show) => $show->has('site.menu', 5));
+        $this->get('/history')->assertOk()->assertInertia(fn (AssertableInertia $show) => $show->has('site.menu', 6));
 
         $this->deleteJson('/cms/pages', ['key' => 'page:home', 'revision' => 0])->assertUnprocessable();
         $this->deleteJson('/cms/pages', ['key' => 'page:history', 'revision' => 1])->assertOk();

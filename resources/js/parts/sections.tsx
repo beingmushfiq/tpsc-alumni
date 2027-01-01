@@ -3,7 +3,9 @@ import { type CSSProperties, type ReactNode, useEffect, useState } from 'react';
 import { keepStart } from '../lib/start';
 import { useShared, useText } from '../lib/text';
 import type { Live, Section, Words } from '../lib/types';
+import { PhotoWall } from './photo-wall';
 import { Qr } from './qr';
+import { WritingList } from './writing-list';
 
 const FIRST = 1947;
 type Row = Record<string, Words | string>;
@@ -36,7 +38,7 @@ function useJoinHref() {
 
 function Wall({ f, year, setYear, live }: Props) {
     const { say, t, num, locale } = useText();
-    const { lastYear } = useShared();
+    const { lastYear, site } = useShared();
     const join = useJoinHref();
     const joined = live.counts[year] ?? 0;
     const fact = { 1947: t('wall.1947'), 1991: t('wall.1991'), 2027: t('wall.2027') }[year];
@@ -66,6 +68,11 @@ function Wall({ f, year, setYear, live }: Props) {
                     <h1>
                         {say(words(f, 'title'))} <span>{fact ?? (joined > 0 ? t('wall.joined', { n: joined }) : '')}</span>
                     </h1>
+                    {site.modules.includes('batches') && (
+                        <Link href={`/batches/${year}`} className="more">
+                            {t('bp.page')}
+                        </Link>
+                    )}
                     {button && (
                         <Link href={join} className="btn" onClick={() => keepStart({ year })}>
                             {button}
@@ -402,6 +409,58 @@ function Notices({ f }: Props) {
     );
 }
 
+function Writings({ f, live }: Props) {
+    const { say, t } = useText();
+    const { me } = useShared();
+    const button = say(words(f, 'button'));
+
+    return (
+        <section className="sec white">
+            <h2 className="x big">{say(words(f, 'title'))}</h2>
+            <p className="lead" style={{ marginTop: 24 }}>
+                {say(words(f, 'text'))}
+            </p>
+            <WritingList items={live.writings} />
+            {live.writings.length === 0 && <p style={{ marginTop: 40, fontSize: 21 }}>{t('sv.none')}</p>}
+            <div className="act" style={{ marginTop: 40 }}>
+                {button && (me?.approved || !me) && (
+                    <Link href="/contribute" className="btn">
+                        {button}
+                    </Link>
+                )}
+                {live.writings.length > 0 && (
+                    <Link href="/souvenir/writings" className="btn dk">
+                        {t('sv.all')}
+                    </Link>
+                )}
+            </div>
+        </section>
+    );
+}
+
+function Gallery({ f, live }: Props) {
+    const { say, t } = useText();
+
+    return (
+        <section className="sec black dark">
+            <h2 className="x big">{say(words(f, 'title'))}</h2>
+            <p className="lead" style={{ marginTop: 24, marginBottom: 50 }}>
+                {say(words(f, 'text'))}
+            </p>
+            <PhotoWall photos={live.photos} />
+            {live.photos.length === 0 ? (
+                <p style={{ fontSize: 21 }}>{t('ph.none')}</p>
+            ) : (
+                say(words(f, 'button')) && (
+                    <Link href="/gallery" className="btn" style={{ marginTop: 40 }}>
+                        {say(words(f, 'button'))}
+                    </Link>
+                )
+            )}
+        </section>
+    );
+}
+
 function Contact({ f }: Props) {
     const { say } = useText();
     const { site } = useShared();
@@ -448,6 +507,8 @@ const KINDS: Record<string, (props: Props) => ReactNode> = {
     numbers: Numbers,
     people: People,
     notices: Notices,
+    writings: Writings,
+    gallery: Gallery,
     contact: Contact,
     closing: Closing,
 };

@@ -14,7 +14,7 @@ use Inertia\Response;
 class PageController extends Controller
 {
     /** Pages that belong to a module follow its switch. */
-    public const MODULES = ['reunion' => 'reunion', 'news' => 'news'];
+    public const MODULES = ['reunion' => 'reunion', 'news' => 'news', 'souvenir' => 'souvenir'];
 
     public function show(Request $request, SiteContent $site, Modules $modules, PageData $live, string $slug = 'home'): Response|RedirectResponse
     {
@@ -31,7 +31,7 @@ class PageController extends Controller
         return Inertia::render('page', [
             'slug' => $slug,
             'page' => [...$page, 'sections' => array_values(array_filter($page['sections'], fn (array $section) => ! $section['hidden']))],
-            'live' => $live->all(),
+            'live' => $live->all($request->user(), array_column($page['sections'], 'type')),
         ]);
     }
 
