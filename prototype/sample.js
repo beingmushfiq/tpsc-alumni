@@ -1,5 +1,6 @@
 /* Made-up people and content for the prototype. Nobody here is real. */
 import data from './data.json';
+import { english } from './english.js';
 import { community } from './sample-more.js';
 
 const day = 86400000;
@@ -60,7 +61,7 @@ export function sample() {
             password: null,
             profile: {
                 name_bn: name,
-                name_en: null,
+                name_en: english(name),
                 year,
                 approval,
                 phone_visibility,

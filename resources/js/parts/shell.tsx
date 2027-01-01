@@ -74,20 +74,29 @@ export function OwnPage({ id, count }: { id: TextId; count: number }) {
 
 const setLocale = (locale: string) => router.post('/locale', { locale }, { preserveScroll: true, preserveState: true });
 
+/** Both languages by name, the one in use marked. */
+export function Languages() {
+    const { t, locale } = useText();
+
+    return (
+        <div className="lang" role="group" aria-label={t('nav.language')}>
+            {(['bn', 'en'] as const).map((one) => (
+                <button type="button" key={one} lang={one} aria-pressed={one === locale} onClick={() => one === locale || setLocale(one)}>
+                    {one === 'bn' ? 'বাংলা' : 'English'}
+                </button>
+            ))}
+        </div>
+    );
+}
+
 export function Header() {
     const { site, me } = useShared();
-    const { t, say, locale } = useText();
+    const { t, say } = useText();
     const { url } = usePage();
     const path = url.split('?')[0];
     const own = useOwnPages();
     const sheet = useRef<HTMLDialogElement>(null);
     const current = (href: string) => (path === href ? 'page' : undefined);
-    const other = locale === 'bn' ? 'en' : 'bn';
-    const language = (
-        <button type="button" className="plain" lang={other} onClick={() => setLocale(other)}>
-            {other === 'en' ? 'English' : 'বাংলা'}
-        </button>
-    );
 
     useEffect(() => router.on('navigate', () => sheet.current?.close()), []);
 
@@ -103,8 +112,8 @@ export function Header() {
                         {say(item.title)}
                     </Link>
                 ))}
-                <span className="hid">{language}</span>
-                <Link href={me ? '/me' : '/login'} className={`plain ${me ? 'hid' : ''}`} aria-current={current(me ? '/me' : '/login')}>
+                <Languages />
+                <Link href={me ? '/me' : '/login'} className="plain hid" aria-current={current(me ? '/me' : '/login')}>
                     {me ? t('nav.me') : t('nav.login')}
                 </Link>
                 <button type="button" className={`plain ${me ? '' : 'only-ph'}`} onClick={() => sheet.current?.showModal()}>
@@ -113,7 +122,9 @@ export function Header() {
             </div>
             <dialog ref={sheet} className="sheet dark" aria-label={t('nav.menu')}>
                 <div className="wd hd-in">
-                    <span style={{ marginRight: 'auto' }}>{language}</span>
+                    <span style={{ marginRight: 'auto' }}>
+                        <Languages />
+                    </span>
                     <button type="button" className="plain" onClick={() => sheet.current?.close()}>
                         {t('nav.close')}
                     </button>
@@ -125,9 +136,14 @@ export function Header() {
                         </Link>
                     ))}
                     {!me && (
-                        <Link href="/join" className="x">
-                            {t('nav.join')}
-                        </Link>
+                        <>
+                            <Link href="/join" className="x">
+                                {t('nav.join')}
+                            </Link>
+                            <Link href="/login" className="x">
+                                {t('nav.login')}
+                            </Link>
+                        </>
                     )}
                     {own.map((page) => (
                         <Link key={page.href} href={page.href} className="s">

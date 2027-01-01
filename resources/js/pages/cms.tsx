@@ -9,7 +9,7 @@ import { ModulesTab } from '../cms/modules';
 import { PagesTab } from '../cms/pages';
 import type { CmsProps, Contents } from '../cms/types';
 import { useShared, useText } from '../lib/text';
-import { Root } from '../parts/shell';
+import { Languages, Root } from '../parts/shell';
 
 const TABS = ['pages', 'look', 'form', 'messages', 'modules'] as const;
 
@@ -74,6 +74,7 @@ function Editor({ documents, waiting, catalogue, live, tab, setTab, restart }: E
                     <span role="status" className={drafts.state === 'failed' ? 'who bad' : 'who'}>
                         {status}
                     </span>
+                    <Languages />
                     {drafts.waiting.length > 0 &&
                         (asking ? (
                             <span className="act">

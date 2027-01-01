@@ -4,9 +4,10 @@
  * people kept in this browser only. It checks far less than the real server and protects nothing.
  */
 import data from './data.json';
+import { bangla, inEnglish } from './english.js';
 import { sample } from './sample.js';
 
-const KEY = 'tpsc.prototype.4';
+const KEY = 'tpsc.prototype.5';
 const FIRST = 1947;
 export const LAST = 2027;
 const TYPES = ['alumnus', 'spouse', 'child', 'guest'];
@@ -77,7 +78,11 @@ const phoneOf = (value) => {
 const yes = (value) => value === true || value === 1 || value === '1' || value === 'true';
 const user = (key) => db.users.find((one) => one.id === Number(key));
 export const current = () => (db.session ? user(db.session) : null);
-const nameOf = (one) => one?.profile?.name_bn || one?.profile?.name_en || '';
+const nameOf = (one) => {
+    const { name_bn: bn, name_en: en } = one?.profile ?? {};
+
+    return (db.locale === 'en' ? en || bn : bn || en) || '';
+};
 const has = (one, ...roles) => db.roles.some((role) => role.user === one?.id && roles.includes(role.role));
 const approved = (one) => one?.profile?.approval === 'approved';
 const live = (key) => db.docs[key]?.live ?? null;
@@ -539,10 +544,10 @@ route('GET', '/members', 'approved module:members', ({ me, query }) => {
     const found = pages(
         all.filter(
             (one) =>
-                (!query.q || words(nameOf(one)).includes(words(query.q))) &&
+                (!query.q || words(`${one.profile.name_bn} ${one.profile.name_en}`).includes(words(query.q))) &&
                 (!query.year || one.profile.year === Number(query.year)) &&
-                (!query.city || one.profile.answers.city === query.city) &&
-                (!query.profession || one.profile.answers.profession === query.profession),
+                (!query.city || one.profile.answers.city === bangla(query.city)) &&
+                (!query.profession || one.profile.answers.profession === bangla(query.profession)),
         ),
         query,
         40,
@@ -1593,6 +1598,8 @@ export function source(address) {
 
 /* ---------- answering ---------- */
 
+/** Screens that save what they show keep it as it was written. */
+const EDITORS = /^(cms|.+\/form|join\/profile)$/;
 let here = '/';
 /** Runs one request and gives an Inertia page or a JSON answer. */
 export async function ask(method, address, input = {}) {
@@ -1631,7 +1638,7 @@ export async function ask(method, address, input = {}) {
         return {
             page: {
                 component: result.component,
-                props: { ...shared(null, null), ...result.props },
+                props: { ...shared(null, null), ...(db.locale === 'en' && !EDITORS.test(result.component) ? inEnglish(result.props) : result.props) },
                 url: here,
                 version: '1',
                 clearHistory: false,

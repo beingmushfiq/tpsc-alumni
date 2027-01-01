@@ -3314,5 +3314,9 @@
     "cd.sessions": {
         "bn": "আসর",
         "en": "Meetings"
+    },
+    "nav.language": {
+        "bn": "ভাষা",
+        "en": "Language"
     }
 }

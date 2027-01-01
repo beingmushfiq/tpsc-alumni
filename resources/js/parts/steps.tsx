@@ -1,7 +1,7 @@
 import { Link } from '@inertiajs/react';
 import type { FormEvent, ReactNode } from 'react';
 import { useText } from '../lib/text';
-import { Root } from './shell';
+import { Languages, Root } from './shell';
 
 type Props = { title: string; step?: number; back?: string; year?: number; submit?: () => void; foot?: ReactNode; children: ReactNode };
 
@@ -25,6 +25,7 @@ export function Steps({ title, step, back, year = 1947, submit, foot, children }
                         </Link>
                         <strong>{title}</strong>
                         {step && <span>{t('step.count', { n: step, all: 5 })}</span>}
+                        <Languages />
                     </div>
                     {step && (
                         <div className="rl" aria-hidden="true">

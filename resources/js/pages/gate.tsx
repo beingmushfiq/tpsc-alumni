@@ -4,7 +4,7 @@ import { type FormEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { api, ApiError } from '../lib/api';
 import { useText } from '../lib/text';
 import type { Words } from '../lib/types';
-import { Root } from '../parts/shell';
+import { Languages, Root } from '../parts/shell';
 
 type Guest = {
     name: string;
@@ -125,6 +125,9 @@ export default function Gate({ events }: { events: { id: number; title: Words }[
                         }
                     }}
                 >
+                    <div style={{ textAlign: 'right' }}>
+                        <Languages />
+                    </div>
                     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                         <h1 className="x h">{t('gate.which')}</h1>
                         {events.length > 1 && (
@@ -156,10 +159,16 @@ export default function Gate({ events }: { events: { id: number; title: Words }[
     }
 
     const bar = (
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600, minHeight: 44, alignItems: 'center' }}>
-            <button type="button" className="plain" style={{ minHeight: 44 }} onClick={() => setView({ at: 'gate' })}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 14, fontWeight: 600, minHeight: 44, alignItems: 'center' }}>
+            <button
+                type="button"
+                className="plain"
+                style={{ minHeight: 44, marginRight: 'auto', textAlign: 'left' }}
+                onClick={() => setView({ at: 'gate' })}
+            >
                 {[gate, events.length > 1 && say(events.find((item) => item.id === event)?.title)].filter(Boolean).join(', ')}
             </button>
+            <Languages />
             <Link href="/me">{t('gate.leave')}</Link>
         </div>
     );
