@@ -6,13 +6,14 @@ const ago = (days) => new Date(Date.now() - days * day).toISOString();
 const on = (days) => new Date(Date.now() + days * day + 6 * 3600000).toISOString().slice(0, 10);
 const t = (bn, en = '') => ({ bn, en });
 
+const MEMBER = import.meta.env.VITE_PROTOTYPE_MEMBER || 'Member';
 const people = [
     // id, name, batch, profession, city, approval, phone visibility
     [1, 'সুপার অ্যাডমিন', 1998, 'সংগঠক', 'টঙ্গী', 'approved', 'request'],
     [2, 'মাহবুব আলম', 2005, 'শিক্ষক', 'টঙ্গী', 'approved', 'members'],
     [3, 'তানভীর হাসান', 2019, 'শিক্ষার্থী', 'গাজীপুর', 'approved', 'batch'],
     [4, 'রহিম উদ্দিন', 2005, 'ব্যবসায়ী', 'ঢাকা', 'pending', 'request'],
-    [5, 'সালমা আক্তার', 1998, 'চিকিৎসক', 'ঢাকা', 'approved', 'request'],
+    [5, MEMBER, 1998, '', 'টঙ্গী', 'approved', 'request'],
     [6, 'আবদুল করিম', 1968, 'অবসরপ্রাপ্ত প্রকৌশলী', 'টঙ্গী', 'approved', 'members'],
     [7, 'নাসরিন সুলতানা', 1998, 'ব্যাংকার', 'ঢাকা', 'approved', 'batch'],
     [8, 'কামরুল ইসলাম', 1985, 'আইনজীবী', 'ঢাকা', 'approved', 'request'],
@@ -53,7 +54,7 @@ export function sample() {
         users: people.map(([id, name, year, profession, city, approval, phone_visibility]) => ({
             id,
             phone: `+88017000000${String(id).padStart(2, '0')}`,
-            username: id === 1 ? 'Super Admin' : null,
+            username: { 1: 'Super Admin', 5: MEMBER }[id] ?? null,
             password: null,
             profile: {
                 name_bn: name,
@@ -194,7 +195,7 @@ export function sample() {
             {
                 id: 2,
                 type: 'souvenir',
-                user: 5,
+                user: 7,
                 year: 1998,
                 title: 'শেষ ঘণ্টার পর',
                 body: 'শেষ ঘণ্টা পড়লেই মাঠের দিকে দৌড়। কে আগে গোলপোস্ট ধরবে, তাই নিয়ে রোজ ঝগড়া।\n\nপরীক্ষার আগের রাতে যে বন্ধুটি খাতা দিয়ে গিয়েছিল, তার সঙ্গে আজও কথা হয়।\n\nএটি একটি নমুনা লেখা।',

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class Registration extends Model
 {
@@ -12,6 +13,15 @@ class Registration extends Model
     public const HOLDING = ['submitted', 'confirmed', 'cancelling'];
 
     protected $fillable = ['event_id', 'user_id', 'reference', 'status', 'total_amount'];
+
+    public static function newReference(): string
+    {
+        do {
+            $reference = 'TP'.strtoupper(Str::random(8));
+        } while (static::where('reference', $reference)->exists());
+
+        return $reference;
+    }
 
     public function event(): BelongsTo
     {

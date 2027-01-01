@@ -2,7 +2,8 @@ import { Link, useForm } from '@inertiajs/react';
 import { useText } from '../lib/text';
 import { Problem, Steps } from '../parts/steps';
 
-export default function Login() {
+/** The prototype also signs members in by username. On the real site members use their number. */
+export default function Login({ byName = false }: { byName?: boolean }) {
     const { t } = useText();
     const form = useForm({ phone: '', password: '' });
 
@@ -24,13 +25,14 @@ export default function Login() {
             <h1 className="x">{t('login.heading')}</h1>
             <p className="mu">{t('login.note')}</p>
             <label className="fd">
-                {t('person.phone')}
+                {byName ? `${t('sa.username')} / ${t('person.phone')}` : t('person.phone')}
                 <input
                     className="in"
-                    type="tel"
-                    inputMode="tel"
+                    type={byName ? 'text' : 'tel'}
+                    inputMode={byName ? 'text' : 'tel'}
+                    autoCapitalize="none"
                     autoComplete="username"
-                    placeholder="01XXXXXXXXX"
+                    placeholder={byName ? undefined : '01XXXXXXXXX'}
                     value={form.data.phone}
                     onChange={(event) => form.setData('phone', event.target.value)}
                     aria-invalid={!!form.errors.phone}

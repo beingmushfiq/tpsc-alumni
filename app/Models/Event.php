@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Event extends Model
 {
+    public const REUNION = 'reunion-2027';
+
     public const TYPES = ['alumnus', 'spouse', 'child', 'guest'];
 
     protected $fillable = ['slug', 'title_bn', 'title_en', 'about', 'venue', 'starts_at', 'ends_at', 'registration_opens_at', 'registration_closes_at', 'refund_until', 'seat_limit', 'status'];
@@ -28,7 +30,19 @@ class Event extends Model
 
     public static function reunion(): self
     {
-        return static::where('slug', 'reunion-2027')->firstOrFail();
+        return static::where('slug', self::REUNION)->firstOrFail();
+    }
+
+    /** @return array{bn: string, en: string} */
+    public function title(): array
+    {
+        return ['bn' => $this->title_bn, 'en' => $this->title_en];
+    }
+
+    /** The module that opens or closes this event's pages. */
+    public function module(): string
+    {
+        return $this->slug === self::REUNION ? 'reunion' : 'events';
     }
 
     public function priceFor(string $type, int $batchYear): ?int
@@ -72,7 +86,8 @@ class Event extends Model
     {
         $today = now('Asia/Dhaka')->format('Y-m-d');
 
-        return $this->status === 'published'
+        // Nobody loses money to an event that is called off.
+        return $this->status === 'cancelled' || $this->status === 'published'
             && ($this->refund_until === null || $today <= $this->refund_until->format('Y-m-d'))
             && ($this->starts_at === null || $this->starts_at->isFuture());
     }

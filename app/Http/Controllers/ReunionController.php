@@ -6,16 +6,12 @@ use App\Models\ActivityLog;
 use App\Models\Attendee;
 use App\Models\CheckIn;
 use App\Models\Event;
-use App\Models\Payment;
 use App\Models\Registration;
-use App\Models\Setting;
+use App\Services\Collect;
 use App\Services\TicketService;
-use App\Support\Phone;
-use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
@@ -74,7 +70,7 @@ class ReunionController extends Controller
         DB::transaction(function () use ($request, $event, $data) {
             $registration = Registration::firstOrCreate(
                 ['event_id' => $event->id, 'user_id' => $request->user()->id],
-                ['reference' => $this->newReference()],
+                ['reference' => Registration::newReference()],
             );
             $registration = Registration::lockForUpdate()->find($registration->id);
             $this->ensureDraft($registration);
@@ -100,7 +96,7 @@ class ReunionController extends Controller
         }
 
         $year = $request->user()->profile->batch->year;
-        $numbers = array_filter(['bkash' => Setting::read('bkash_number'), 'nagad' => Setting::read('nagad_number')]);
+        $numbers = Collect::numbers();
         $ready = $event->pricesReadyFor($year) && $numbers !== [];
 
         return Inertia::render('reunion/payment', [
@@ -118,61 +114,39 @@ class ReunionController extends Controller
         $event = Event::reunion();
         $this->ensureOpen($event);
 
-        $data = $request->validate([
-            'method' => ['required', Rule::in(['bkash', 'nagad'])],
-            'transaction_id' => ['required', 'string', 'regex:/^[A-Za-z0-9]{6,20}$/'],
-            'sender_phone' => 'required|string|max:30',
-            'total' => 'required|integer',
-        ]);
-        $sender = Phone::normalize($data['sender_phone'])
-            ?? throw ValidationException::withMessages(['sender_phone' => __('Enter a correct mobile number.')]);
+        $shown = (int) $request->validate(['total' => 'required|integer'])['total'];
 
-        if (! Setting::read($data['method'].'_number')) {
-            throw ValidationException::withMessages(['method' => __('This payment method is not available.')]);
-        }
+        Collect::take($request, function () use ($request, $event, $shown) {
+            // Locking the event keeps two people from taking the last seat together.
+            $event = Event::with('prices')->lockForUpdate()->find($event->id);
+            $registration = Registration::with('attendees')
+                ->where('event_id', $event->id)
+                ->where('user_id', $request->user()->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+            $this->ensureDraft($registration);
 
-        try {
-            DB::transaction(function () use ($request, $event, $data, $sender) {
-                // Locking the event keeps two people from taking the last seat together.
-                $event = Event::with('prices')->lockForUpdate()->find($event->id);
-                $registration = Registration::with('attendees')
-                    ->where('event_id', $event->id)
-                    ->where('user_id', $request->user()->id)
-                    ->lockForUpdate()
-                    ->firstOrFail();
-                $this->ensureDraft($registration);
+            $year = $request->user()->profile->batch->year;
 
-                $year = $request->user()->profile->batch->year;
+            if (! $event->pricesReadyFor($year)) {
+                throw ValidationException::withMessages(['total' => __('Ticket prices are not set yet.')]);
+            }
 
-                if (! $event->pricesReadyFor($year)) {
-                    throw ValidationException::withMessages(['total' => __('Ticket prices are not set yet.')]);
-                }
+            $total = $this->total($registration, $event, $year);
 
-                $total = $this->total($registration, $event, $year);
+            if ($total !== $shown) {
+                throw ValidationException::withMessages(['total' => __('The price has changed. Please check the new total.')]);
+            }
 
-                if ($total !== (int) $data['total']) {
-                    throw ValidationException::withMessages(['total' => __('The price has changed. Please check the new total.')]);
-                }
+            if ($event->seat_limit !== null && $event->seatsTaken() + $registration->attendees->count() > $event->seat_limit) {
+                throw ValidationException::withMessages(['total' => __('There are not enough seats left.')]);
+            }
 
-                if ($event->seat_limit !== null && $event->seatsTaken() + $registration->attendees->count() > $event->seat_limit) {
-                    throw ValidationException::withMessages(['total' => __('There are not enough seats left.')]);
-                }
+            $registration->attendees->each(fn (Attendee $attendee) => $attendee->update(['price' => $event->priceFor($attendee->type, $year)]));
+            $registration->update(['status' => 'submitted', 'total_amount' => $total]);
 
-                $registration->attendees->each(fn (Attendee $attendee) => $attendee->update(['price' => $event->priceFor($attendee->type, $year)]));
-
-                Payment::create([
-                    'user_id' => $request->user()->id,
-                    'registration_id' => $registration->id,
-                    'method' => $data['method'],
-                    'transaction_id' => strtoupper($data['transaction_id']),
-                    'sender_phone' => $sender,
-                    'amount' => $total,
-                ]);
-                $registration->update(['status' => 'submitted', 'total_amount' => $total]);
-            });
-        } catch (UniqueConstraintViolationException) {
-            throw ValidationException::withMessages(['transaction_id' => __('This transaction ID has already been used. Please check it again.')]);
-        }
+            return ['registration_id' => $registration->id, 'amount' => $total];
+        });
 
         return redirect('/me')->with('notice', __('Your registration is submitted.'));
     }
@@ -258,14 +232,5 @@ class ReunionController extends Controller
         if ($registration->status !== 'draft') {
             throw ValidationException::withMessages(['people' => __('This registration can no longer be changed.')]);
         }
-    }
-
-    private function newReference(): string
-    {
-        do {
-            $reference = 'TP'.strtoupper(Str::random(8));
-        } while (Registration::where('reference', $reference)->exists());
-
-        return $reference;
     }
 }

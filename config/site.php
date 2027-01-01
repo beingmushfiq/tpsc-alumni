@@ -60,17 +60,20 @@ return [
     'fixed_pages' => ['home', 'reunion', 'about', 'committee', 'news', 'souvenir'],
 
     // Page addresses that belong to the platform itself.
-    'reserved' => ['admin', 'approvals', 'batches', 'blood', 'build', 'cms', 'contact-requests', 'contribute', 'gallery', 'gate', 'images', 'jobs', 'join', 'locale', 'login', 'logout', 'me', 'members', 'money', 'photos', 'pictures', 'representatives', 'review', 'share', 'storage', 'superadmin-login', 'tickets', 'up'],
+    'reserved' => ['admin', 'approvals', 'batches', 'blood', 'build', 'certificates', 'clubs', 'cms', 'contact-requests', 'contribute', 'board', 'events', 'funds', 'gallery', 'gate', 'giving', 'images', 'jobs', 'join', 'locale', 'login', 'logout', 'me', 'members', 'membership', 'mentors', 'money', 'photos', 'pictures', 'questions', 'representatives', 'review', 'share', 'storage', 'superadmin-login', 'tickets', 'up'],
 
     // SMS texts. "source" is the text used until a super admin writes another one.
     'sms' => [
-        'tickets' => ['name' => ['bn' => 'টিকিট তৈরি', 'en' => 'Tickets are ready'], 'source' => 'Your reunion tickets are ready: :url', 'tokens' => ['name', 'url'], 'needs' => ['url']],
+        'tickets' => ['name' => ['bn' => 'টিকিট তৈরি', 'en' => 'Tickets are ready'], 'source' => 'Your tickets are ready: :url', 'tokens' => ['name', 'url'], 'needs' => ['url']],
         'code' => ['name' => ['bn' => 'যোগ দেওয়ার কোড', 'en' => 'Joining code'], 'source' => 'Your Tongi Pilot Alumni code is :code. Do not share it.', 'tokens' => ['code'], 'needs' => ['code']],
-        'payment' => ['name' => ['bn' => 'পেমেন্ট মেলেনি', 'en' => 'Payment did not match'], 'source' => 'Your reunion payment did not match: :reason. Please correct it at :url', 'tokens' => ['name', 'reason', 'url'], 'needs' => ['url']],
+        'payment' => ['name' => ['bn' => 'পেমেন্ট মেলেনি', 'en' => 'Payment did not match'], 'source' => 'Your payment did not match: :reason. Please correct it at :url', 'tokens' => ['name', 'reason', 'url'], 'needs' => ['url']],
         'approved' => ['name' => ['bn' => 'ব্যাচ অনুমোদন দিয়েছে', 'en' => 'The batch approved'], 'source' => 'Your batch has approved you. Welcome: :url', 'tokens' => ['name', 'url'], 'needs' => []],
-        'refunded' => ['name' => ['bn' => 'টাকা ফেরত', 'en' => 'Money returned'], 'source' => 'Your reunion money, :amount taka, has been returned and the tickets are cancelled.', 'tokens' => ['name', 'amount'], 'needs' => []],
+        'refunded' => ['name' => ['bn' => 'টাকা ফেরত', 'en' => 'Money returned'], 'source' => 'Your money, :amount taka, has been returned and the tickets are cancelled.', 'tokens' => ['name', 'amount'], 'needs' => []],
         'waiting' => ['name' => ['bn' => 'অনুমোদনের অপেক্ষায় সহপাঠী', 'en' => 'Classmates waiting for approval'], 'source' => ':count members are waiting for your approval: :url', 'tokens' => ['name', 'count', 'url'], 'needs' => ['url']],
         'blood' => ['name' => ['bn' => 'রক্ত লাগবে, দাতাকে', 'en' => 'Blood needed, to a donor'], 'source' => ':group blood is needed at :hospital. If you can give, answer here: :url', 'tokens' => ['name', 'group', 'hospital', 'url'], 'needs' => ['group', 'url']],
+        'mentor' => ['name' => ['bn' => 'কেউ পরামর্শ চান', 'en' => 'Someone asks for advice'], 'source' => ':person would like your advice. Answer here: :url', 'tokens' => ['name', 'person', 'url'], 'needs' => ['url']],
+        'mentored' => ['name' => ['bn' => 'পরামর্শ দিতে রাজি', 'en' => 'A mentor said yes'], 'source' => ':person will advise you. Call :phone', 'tokens' => ['name', 'person', 'phone'], 'needs' => ['phone']],
+        'club' => ['name' => ['bn' => 'ক্লাব আপনাকে নিয়েছে', 'en' => 'A club said yes'], 'source' => 'Welcome to :club: :url', 'tokens' => ['name', 'club', 'url'], 'needs' => []],
         'donor' => ['name' => ['bn' => 'দাতা রাজি, অনুরোধকারীকে', 'en' => 'A donor agreed, to the requester'], 'source' => ':donor can give blood. Call :phone', 'tokens' => ['name', 'donor', 'phone'], 'needs' => ['phone']],
     ],
 
@@ -82,6 +85,8 @@ return [
         'group' => ['bn' => '{গ্রুপ}', 'en' => '{group}'],
         'hospital' => ['bn' => '{হাসপাতাল}', 'en' => '{hospital}'],
         'donor' => ['bn' => '{দাতা}', 'en' => '{donor}'],
+        'person' => ['bn' => '{সদস্য}', 'en' => '{member}'],
+        'club' => ['bn' => '{ক্লাব}', 'en' => '{club}'],
         'phone' => ['bn' => '{নম্বর}', 'en' => '{phone}'],
         'count' => ['bn' => '{সংখ্যা}', 'en' => '{count}'],
         'reason' => ['bn' => '{কারণ}', 'en' => '{reason}'],
@@ -97,8 +102,10 @@ return [
         'batches' => ['name' => ['bn' => 'ব্যাচের পাতা', 'en' => 'Batch pages'], 'about' => ['bn' => 'প্রতি ব্যাচের লেখা, ছবি ও স্মরণ', 'en' => 'Writing, photos and remembrance for each batch'], 'ready' => true, 'widest' => 'everyone'],
         'blood' => ['name' => ['bn' => 'রক্তদান', 'en' => 'Blood bank'], 'about' => ['bn' => 'রক্তের অনুরোধ ও দাতাদের খবর দেওয়া', 'en' => 'Blood requests and alerts to donors'], 'ready' => true, 'widest' => 'members'],
         'jobs' => ['name' => ['bn' => 'চাকরির খবর', 'en' => 'Jobs'], 'about' => ['bn' => 'সদস্যদের জানা খালি পদের খবর', 'en' => 'Openings that members know of'], 'ready' => true, 'widest' => 'members'],
-        'mentoring' => ['name' => ['bn' => 'পরামর্শ ও প্রশ্ন', 'en' => 'Mentoring and questions'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'members'],
-        'clubs' => ['name' => ['bn' => 'ক্লাব', 'en' => 'Clubs'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'members'],
-        'giving' => ['name' => ['bn' => 'অনুদান ও তহবিল', 'en' => 'Giving and funds'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'everyone'],
+        'events' => ['name' => ['bn' => 'অনুষ্ঠান', 'en' => 'Events'], 'about' => ['bn' => 'পুনর্মিলনী ছাড়া অন্য অনুষ্ঠান, নিবন্ধন ও টিকিট', 'en' => 'Events other than the reunion, with places and tickets'], 'ready' => true, 'widest' => 'everyone'],
+        'mentoring' => ['name' => ['bn' => 'পরামর্শ ও প্রশ্ন', 'en' => 'Mentoring and questions'], 'about' => ['bn' => 'বড়দের পরামর্শ আর সবার প্রশ্নের বোর্ড', 'en' => 'Advice from seniors and a question board for everyone'], 'ready' => true, 'widest' => 'members'],
+        'clubs' => ['name' => ['bn' => 'ক্লাব', 'en' => 'Clubs'], 'about' => ['bn' => 'ক্লাব, কোর্স, হাজিরা ও সনদ', 'en' => 'Clubs, courses, attendance and certificates'], 'ready' => true, 'widest' => 'members'],
+        'giving' => ['name' => ['bn' => 'অনুদান ও তহবিল', 'en' => 'Giving and funds'], 'about' => ['bn' => 'অনুদান, বৃত্তি, জরুরি সহায়তা ও খোলা হিসাব', 'en' => 'Gifts, scholarships, emergency help and open accounts'], 'ready' => true, 'widest' => 'everyone'],
+        'membership' => ['name' => ['bn' => 'সদস্য ফি', 'en' => 'Paid membership'], 'about' => ['bn' => 'বার্ষিক ও আজীবন সদস্য ফি, ইচ্ছা হলে', 'en' => 'Annual and lifetime membership, by choice'], 'ready' => true, 'widest' => 'members'],
     ],
 ];

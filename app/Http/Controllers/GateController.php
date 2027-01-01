@@ -16,7 +16,11 @@ class GateController extends Controller
 {
     public function show(): Response
     {
-        return Inertia::render('gate');
+        return Inertia::render('gate', [
+            'events' => Event::where('status', 'published')->orderByRaw('slug = ? DESC', [Event::REUNION])->orderBy('starts_at')->get()
+                ->reject(fn (Event $event) => $event->isOver())
+                ->map(fn (Event $event) => ['id' => $event->id, 'title' => $event->title()])->values(),
+        ]);
     }
 
     public function scan(Request $request, GateService $gate): JsonResponse
@@ -25,9 +29,10 @@ class GateController extends Controller
             'code' => 'required|string|max:100',
             'gate' => 'required|string|max:50',
             'scan_key' => 'required|uuid',
+            'event' => 'nullable|integer',
         ]);
 
-        return response()->json($gate->scan(Event::reunion(), $data['code'], $data['gate'], $request->user(), $data['scan_key']));
+        return response()->json($gate->scan($this->event($data['event'] ?? null), $data['code'], $data['gate'], $request->user(), $data['scan_key']));
     }
 
     public function handout(Request $request, int $id): JsonResponse
@@ -41,12 +46,14 @@ class GateController extends Controller
     /** The name list, for a guest whose phone is dead or lost. */
     public function search(Request $request): JsonResponse
     {
-        $term = trim($request->validate(['q' => 'required|string|min:3|max:100'])['q']);
+        $data = $request->validate(['q' => 'required|string|min:3|max:100', 'event' => 'nullable|integer']);
+        $term = trim($data['q']);
+        $event = $this->event($data['event'] ?? null);
         $like = '%'.addcslashes($term, '%_\\').'%';
         $phone = Phone::normalize($term);
 
         $people = Attendee::with('registration.user.profile.batch', 'validTicket', 'checkIn')
-            ->whereHas('registration', fn ($query) => $query->where('event_id', Event::reunion()->id)->where('status', 'confirmed'))
+            ->whereHas('registration', fn ($query) => $query->where('event_id', $event->id)->where('status', 'confirmed'))
             ->where(fn ($query) => $query
                 ->where('name', 'like', $like)
                 ->orWhereHas('registration', fn ($inner) => $inner
@@ -60,5 +67,10 @@ class GateController extends Controller
             'code' => $attendee->checkIn ? null : $attendee->validTicket?->code,
             'entered' => $attendee->checkIn !== null,
         ]));
+    }
+
+    private function event(?int $id): Event
+    {
+        return $id ? Event::where('status', 'published')->findOrFail($id) : Event::reunion();
     }
 }

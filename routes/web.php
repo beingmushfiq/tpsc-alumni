@@ -5,15 +5,22 @@ use App\Http\Controllers\ApprovalController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BatchController;
 use App\Http\Controllers\BloodController;
+use App\Http\Controllers\ClubController;
+use App\Http\Controllers\ClubDeskController;
 use App\Http\Controllers\CmsController;
 use App\Http\Controllers\ContributionController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\GateController;
+use App\Http\Controllers\GivingController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\MembershipController;
+use App\Http\Controllers\MentorController;
 use App\Http\Controllers\MyDataController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\RepresentativeController;
 use App\Http\Controllers\ReunionController;
 use App\Http\Controllers\ReviewController;
@@ -42,6 +49,16 @@ Route::middleware('module:souvenir')->group(function () {
     Route::get('/souvenir/{id}', [SouvenirController::class, 'read'])->whereNumber('id');
     Route::get('/gallery', [SouvenirController::class, 'gallery']);
 });
+Route::middleware('module:events')->prefix('events')->group(function () {
+    Route::get('/', [EventController::class, 'index']);
+    Route::get('/{id}', [EventController::class, 'show'])->whereNumber('id');
+});
+Route::middleware('module:giving')->prefix('giving')->group(function () {
+    Route::get('/', [GivingController::class, 'index']);
+    Route::get('/{id}', [GivingController::class, 'show'])->whereNumber('id');
+    Route::post('/{id}', [GivingController::class, 'give'])->whereNumber('id')->middleware('throttle:10,60');
+});
+Route::get('/certificates/{code}', [ClubController::class, 'certificate'])->middleware('throttle:60,1');
 Route::get('/batches/{year}', [BatchController::class, 'show'])->whereNumber('year')->middleware('module:batches');
 Route::get('/pictures/{kind}/{id}', [SouvenirController::class, 'picture'])->whereIn('kind', ['small', 'large', 'cover'])->whereNumber('id');
 
@@ -71,10 +88,10 @@ Route::middleware('auth')->group(function () {
 
             Route::post('/reunion/cancel', [ReunionController::class, 'cancel']);
             Route::post('/reunion/keep', [ReunionController::class, 'keep']);
-
-            Route::get('/tickets', [TicketController::class, 'index']);
-            Route::post('/tickets/{id}/reissue', [TicketController::class, 'reissue'])->middleware('throttle:5,60');
         });
+
+        Route::get('/tickets', [TicketController::class, 'index']);
+        Route::post('/tickets/{id}/reissue', [TicketController::class, 'reissue'])->middleware('throttle:5,60');
     });
 
     Route::middleware(['profile:approved', 'module:blood'])->prefix('blood')->group(function () {
@@ -99,6 +116,62 @@ Route::middleware('auth')->group(function () {
         Route::post('/{id}/close', [JobController::class, 'close'])->whereNumber('id');
         Route::post('/{id}/report', [JobController::class, 'report'])->whereNumber('id')->middleware('throttle:10,60');
         Route::post('/{id}/review', [JobController::class, 'review'])->whereNumber('id')->middleware('role:super_admin');
+    });
+
+    Route::middleware(['profile:approved', 'module:events'])->prefix('events')->group(function () {
+        Route::post('/{id}/register', [EventController::class, 'register'])->whereNumber('id')->middleware('throttle:10,1');
+        Route::post('/{id}/cancel', [EventController::class, 'cancel'])->whereNumber('id');
+    });
+
+    Route::middleware(['profile:approved', 'module:mentoring'])->group(function () {
+        Route::get('/mentors', [MentorController::class, 'index']);
+        Route::post('/mentors', [MentorController::class, 'save'])->middleware('throttle:20,60');
+        Route::post('/mentors/{id}/ask', [MentorController::class, 'ask'])->whereNumber('id')->middleware('throttle:10,60');
+        Route::post('/mentors/requests/{id}', [MentorController::class, 'answer'])->whereNumber('id');
+
+        Route::get('/questions', [QuestionController::class, 'index']);
+        Route::post('/questions', [QuestionController::class, 'store'])->middleware('throttle:10,60');
+        Route::get('/questions/{id}', [QuestionController::class, 'show'])->whereNumber('id');
+        Route::post('/questions/{id}/answers', [QuestionController::class, 'answer'])->whereNumber('id')->middleware('throttle:30,60');
+        Route::delete('/board/{kind}/{id}', [QuestionController::class, 'destroy'])->whereIn('kind', ['question', 'answer'])->whereNumber('id');
+        Route::post('/board/{kind}/{id}/report', [QuestionController::class, 'report'])->whereIn('kind', ['question', 'answer'])->whereNumber('id')->middleware('throttle:10,60');
+        Route::post('/board/{kind}/{id}/review', [QuestionController::class, 'review'])->whereIn('kind', ['question', 'answer'])->whereNumber('id')->middleware('role:super_admin');
+    });
+
+    Route::middleware(['profile:approved', 'module:clubs'])->prefix('clubs')->group(function () {
+        Route::get('/', [ClubController::class, 'index']);
+        Route::middleware('role:super_admin')->group(function () {
+            Route::get('/new', [ClubController::class, 'form']);
+            Route::get('/{id}/edit', [ClubController::class, 'form'])->whereNumber('id');
+            Route::post('/', [ClubController::class, 'save']);
+        });
+        Route::get('/{slug}', [ClubController::class, 'show'])->where('slug', '[a-z0-9-]+');
+        Route::post('/{id}/join', [ClubController::class, 'join'])->whereNumber('id')->middleware('throttle:20,60');
+        Route::post('/{id}/leave', [ClubController::class, 'leave'])->whereNumber('id');
+        Route::post('/courses/{id}/enrol', [ClubController::class, 'enrol'])->whereNumber('id')->middleware('throttle:10,60');
+
+        // Only the club's officers and super admins; the controller checks which club.
+        Route::prefix('{id}/desk')->whereNumber('id')->group(function () {
+            Route::get('/', [ClubDeskController::class, 'show']);
+            Route::post('/members/{memberId}', [ClubDeskController::class, 'member'])->whereNumber('memberId');
+            Route::post('/courses', [ClubDeskController::class, 'course']);
+            Route::post('/courses/{courseId}/certificates', [ClubDeskController::class, 'certificates'])->whereNumber('courseId');
+            Route::post('/sessions', [ClubDeskController::class, 'session']);
+            Route::post('/sessions/{sessionId}/cancel', [ClubDeskController::class, 'cancelSession'])->whereNumber('sessionId');
+            Route::post('/sessions/{sessionId}/attendance', [ClubDeskController::class, 'attendance'])->whereNumber('sessionId');
+            Route::post('/materials', [ClubDeskController::class, 'material']);
+            Route::delete('/materials/{materialId}', [ClubDeskController::class, 'removeMaterial'])->whereNumber('materialId');
+        });
+    });
+
+    Route::middleware(['profile:approved', 'module:giving'])->group(function () {
+        Route::get('/giving/help', [GivingController::class, 'help']);
+        Route::post('/giving/help', [GivingController::class, 'askHelp'])->middleware('throttle:10,60');
+    });
+
+    Route::middleware(['profile:approved', 'module:membership'])->group(function () {
+        Route::get('/membership', [MembershipController::class, 'show']);
+        Route::post('/membership', [MembershipController::class, 'buy'])->middleware('throttle:10,60');
     });
 
     Route::middleware(['profile:approved', 'module:souvenir'])->group(function () {
@@ -127,6 +200,14 @@ Route::middleware('auth')->group(function () {
         Route::get('/money/export', [PaymentController::class, 'export']);
     });
 
+    Route::middleware('role:treasurer,super_admin')->group(function () {
+        Route::get('/funds', [GivingController::class, 'desk']);
+        Route::post('/funds/help/{id}', [GivingController::class, 'decide'])->whereNumber('id');
+        Route::post('/funds/expenses', [GivingController::class, 'spend'])->middleware('role:treasurer');
+        Route::post('/funds', [GivingController::class, 'saveFund'])->middleware('role:super_admin');
+        Route::post('/membership/fees', [MembershipController::class, 'saveFees'])->middleware('role:super_admin');
+    });
+
     Route::middleware('role:gate_volunteer,event_manager,super_admin')->group(function () {
         Route::get('/gate', [GateController::class, 'show']);
         Route::post('/gate/scan', [GateController::class, 'scan']);
@@ -138,6 +219,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/admin', [AdminController::class, 'show']);
         Route::post('/admin/reunion', [AdminController::class, 'saveReunion']);
         Route::get('/admin/people/export', [AdminController::class, 'exportPeople']);
+        Route::middleware('module:events')->group(function () {
+            Route::get('/events/new', [EventController::class, 'form']);
+            Route::get('/events/{id}/edit', [EventController::class, 'form'])->whereNumber('id');
+            Route::get('/events/{id}/people', [EventController::class, 'export'])->whereNumber('id');
+            Route::post('/events', [EventController::class, 'save']);
+        });
     });
 
     Route::middleware('role:super_admin')->group(function () {

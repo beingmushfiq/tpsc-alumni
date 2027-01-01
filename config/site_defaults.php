@@ -46,6 +46,11 @@ return [
         'batches' => ['on' => true, 'who' => 'members', 'year' => null],
         'blood' => ['on' => false, 'who' => 'members', 'year' => null],
         'jobs' => ['on' => false, 'who' => 'members', 'year' => null],
+        'events' => ['on' => false, 'who' => 'everyone', 'year' => null],
+        'mentoring' => ['on' => false, 'who' => 'members', 'year' => null],
+        'clubs' => ['on' => false, 'who' => 'members', 'year' => null],
+        'giving' => ['on' => false, 'who' => 'everyone', 'year' => null],
+        'membership' => ['on' => false, 'who' => 'members', 'year' => null],
     ],
     'page:home' => ['title' => $t('হোম', 'Home'), 'menu' => false, 'sections' => [
         $section('wall', 'wall', ['title' => $t('আপনার বছরে থামুন।', 'Stop at your year.'), 'button' => $t('{বছর} ব্যাচে যোগ দিন', 'Join the batch of {year}'), 'image' => $campus, 'items' => [

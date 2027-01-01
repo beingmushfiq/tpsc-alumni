@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
+use App\Models\Event;
+use App\Models\Membership;
 use App\Models\Payment;
 use App\Models\Registration;
 use App\Models\Ticket;
@@ -19,9 +21,11 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PaymentController extends Controller
 {
+    private const WITH = ['user.profile.batch', 'registration.event', 'donation.fund', 'membership', 'enrolment.course'];
+
     public function index(): Response
     {
-        $waiting = Payment::where('status', 'submitted')->with('registration.user.profile.batch')->orderBy('id')->paginate(50);
+        $waiting = Payment::where('status', 'submitted')->with(self::WITH)->orderBy('id')->paginate(50);
 
         return Inertia::render('money', [
             'count' => $waiting->total(),
@@ -29,7 +33,7 @@ class PaymentController extends Controller
             'confirmed' => (int) Payment::where('status', 'confirmed')->sum('amount'),
             'refunds' => Payment::where('status', 'confirmed')
                 ->whereHas('registration', fn ($query) => $query->where('status', 'cancelling'))
-                ->with('registration.user.profile.batch')
+                ->with(self::WITH)
                 ->orderBy('id')
                 ->get()
                 ->map($this->row(...)),
@@ -44,8 +48,9 @@ class PaymentController extends Controller
     {
         return [
             ...$payment->only(['id', 'method', 'transaction_id', 'sender_phone', 'amount']),
-            'name' => $payment->registration->user->profile->displayName(),
-            'year' => $payment->registration->user->profile->batch->year,
+            'name' => $payment->payer(),
+            'year' => $payment->user?->profile->batch->year,
+            'for' => $payment->purpose(),
             'at' => $payment->created_at->toIso8601String(),
         ];
     }
@@ -84,41 +89,74 @@ class PaymentController extends Controller
             'reason' => 'required_if:decision,rejected|nullable|string|max:300',
         ]);
 
-        $registration = DB::transaction(function () use ($request, $id, $data) {
-            $payment = Payment::where('status', 'submitted')->whereNotNull('registration_id')->lockForUpdate()->findOrFail($id);
-            $registration = Registration::with('user')->lockForUpdate()->find($payment->registration_id);
-
+        $payment = DB::transaction(function () use ($request, $id, $data) {
+            $payment = Payment::where('status', 'submitted')->lockForUpdate()->findOrFail($id);
             $payment->update([
                 'status' => $data['decision'],
                 'reason' => $data['reason'] ?? null,
                 'reviewed_by' => $request->user()->id,
                 'reviewed_at' => now(),
             ]);
-            // A rejected registration reopens, so the member can correct the ID and send it again.
-            $registration->update(['status' => $data['decision'] === 'confirmed' ? 'confirmed' : 'draft']);
+            $this->settle($payment, $data['decision'] === 'confirmed');
             ActivityLog::record("payment.{$data['decision']}", $payment, $payment->only(['amount', 'method', 'transaction_id', 'reason']));
 
-            return $registration;
+            return $payment;
         });
 
-        if ($data['decision'] === 'confirmed') {
-            $tickets->issueIfReady($registration);
-        } else {
-            $sms->send($registration->user, 'payment', ['reason' => $data['reason'], 'url' => url('/me')]);
+        if ($data['decision'] === 'confirmed' && $payment->registration) {
+            $tickets->issueIfReady($payment->registration);
+        } elseif ($data['decision'] === 'rejected' && $payment->user) {
+            $sms->send($payment->user, 'payment', ['reason' => $data['reason'], 'url' => url($this->placeOf($payment))]);
         }
 
         return back();
+    }
+
+    /** What follows for the thing that was paid for. A refusal leaves it open, so the ID can be corrected and sent again. */
+    private function settle(Payment $payment, bool $confirmed): void
+    {
+        match (true) {
+            $payment->registration_id !== null => $payment->registration()->lockForUpdate()->first()->update(['status' => $confirmed ? 'confirmed' : 'draft']),
+            $payment->membership_id !== null => $confirmed ? $this->startMembership($payment->membership()->lockForUpdate()->first()) : $payment->membership->update(['status' => 'cancelled']),
+            $payment->enrolment_id !== null => $confirmed ? $payment->enrolment->update(['status' => 'enrolled']) : null,
+            default => null,
+        };
+    }
+
+    /** A year bought early is added after the one still running. */
+    private function startMembership(Membership $membership): void
+    {
+        $today = now('Asia/Dhaka')->startOfDay();
+        $running = Membership::current($membership->user);
+        $start = $running?->ends_on && $running->ends_on->gte($today) ? $running->ends_on->copy()->addDay() : $today;
+        $membership->update([
+            'status' => 'active',
+            'starts_on' => $start->format('Y-m-d'),
+            'ends_on' => $membership->plan === 'annual' ? $start->copy()->addYear()->subDay()->format('Y-m-d') : null,
+        ]);
+    }
+
+    private function placeOf(Payment $payment): string
+    {
+        return match (true) {
+            $payment->donation_id !== null => "/giving/{$payment->donation->fund_id}",
+            $payment->membership_id !== null => '/membership',
+            $payment->enrolment_id !== null => "/clubs/{$payment->enrolment->course->club->slug}",
+            $payment->registration->event->slug !== Event::REUNION => "/events/{$payment->registration->event_id}",
+            default => '/me',
+        };
     }
 
     public function export(): StreamedResponse
     {
         return Csv::download(
             'payments.csv',
-            ['Name', 'Batch', 'Amount', 'Method', 'Transaction ID', 'Sender', 'Status', 'Reason', 'Refund ID', 'Submitted'],
-            Payment::whereNotNull('registration_id')->with('registration.user.profile.batch'),
+            ['Name', 'Batch', 'For', 'Amount', 'Method', 'Transaction ID', 'Sender', 'Status', 'Reason', 'Refund ID', 'Submitted'],
+            Payment::with(self::WITH),
             fn (Payment $payment) => [
-                $payment->registration->user->profile->displayName(),
-                $payment->registration->user->profile->batch->year,
+                $payment->payer(),
+                $payment->user?->profile->batch->year,
+                $payment->purpose()['bn'],
                 $payment->amount,
                 $payment->method,
                 $payment->transaction_id,

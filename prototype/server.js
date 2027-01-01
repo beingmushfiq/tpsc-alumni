@@ -6,7 +6,7 @@
 import data from './data.json';
 import { sample } from './sample.js';
 
-const KEY = 'tpsc.prototype.1';
+const KEY = 'tpsc.prototype.2';
 const FIRST = 1947;
 export const LAST = 2027;
 const TYPES = ['alumnus', 'spouse', 'child', 'guest'];
@@ -358,14 +358,15 @@ route('POST', '/join/code', 'guest', ({ input }) => {
 
     return enter(one);
 });
-route('GET', '/login', 'guest', () => page('login', {}));
+route('GET', '/login', 'guest', () => page('login', { byName: true }));
 route('POST', '/login', 'guest', ({ input }) => {
-    const phone =
-        phoneOf(input.phone) ?? fail('phone', 'Enter a correct mobile number. Numbers outside Bangladesh start with + and the country code.');
-    need(input, 'password');
-    const one = db.users.find((other) => other.phone === phone && !has(other, 'super_admin'));
+    need(input, 'phone', 'password');
+    const typed = words(input.phone).trim();
+    const one = db.users.find(
+        (other) => !has(other, 'super_admin') && ((other.username && words(other.username) === typed) || other.phone === phoneOf(input.phone)),
+    );
 
-    return one && input.password === (one.password ?? PASSWORD) ? enter(one) : fail('password', 'The number or password does not match.');
+    return one && input.password === (one.password ?? PASSWORD) ? enter(one) : fail('password', 'The username or password does not match.');
 });
 route('GET', '/superadmin-login', 'guest', () => page('superadmin', {}));
 route('POST', '/superadmin-login', 'guest', ({ input }) => {
@@ -478,7 +479,7 @@ route('DELETE', '/me/photo', 'profile', ({ me }) => {
     return back('Saved.');
 });
 route('GET', '/me/data', 'profile', ({ me }) =>
-    page('data', { obstacle: HOLDING.includes(mine(me)?.status) ? 'registration' : me.username ? 'admin' : null, hasPassword: true }),
+    page('data', { obstacle: HOLDING.includes(mine(me)?.status) ? 'registration' : has(me, 'super_admin') ? 'admin' : null, hasPassword: true }),
 );
 route('DELETE', '/me', 'profile', ({ me, input }) => {
     if (input.password !== (me.password ?? PASSWORD)) {

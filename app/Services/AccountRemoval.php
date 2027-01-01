@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\ActivityLog;
+use App\Models\AidApplication;
 use App\Models\Attendee;
 use App\Models\ContactRequest;
 use App\Models\Photo;
@@ -64,9 +65,18 @@ class AccountRemoval
             ContactRequest::where('from_user_id', $user->id)->orWhere('to_user_id', $user->id)->delete();
             Post::whereKey($posts->modelKeys())->delete();
             Photo::whereKey($pictures->modelKeys())->delete();
-            foreach (['donor_profiles', 'blood_requests', 'job_posts', 'saved_jobs', 'job_alerts', 'content_reports'] as $table) {
+            foreach (['donor_profiles', 'blood_requests', 'job_posts', 'saved_jobs', 'job_alerts', 'content_reports', 'mentor_requests', 'mentor_offers', 'club_members', 'club_attendance'] as $table) {
                 DB::table($table)->where('user_id', $user->id)->delete();
             }
+
+            // Questions and answers stay for the others, without a name. Gifts stay in the accounts, unnamed.
+            DB::table('questions')->where('user_id', $user->id)->update(['user_id' => null]);
+            DB::table('answers')->where('user_id', $user->id)->update(['user_id' => null]);
+            DB::table('donations')->where('user_id', $user->id)->update(['is_anonymous' => true]);
+            DB::table('club_enrolments')->where('user_id', $user->id)->whereNotExists(fn ($query) => $query->from('payments')->whereColumn('enrolment_id', 'club_enrolments.id'))->delete();
+            DB::table('club_enrolments')->where('user_id', $user->id)->update(['certificate_code' => null]);
+            AidApplication::where('submitted_by', $user->id)->where('status', '!=', 'paid')->delete();
+            AidApplication::where('submitted_by', $user->id)->get()->each->update(['applicant_name' => '—', 'details' => '']);
 
             DB::table('blood_responses')->where('donor_id', $user->id)->delete();
             $user->notifications()->delete();
