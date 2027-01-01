@@ -5,6 +5,7 @@ import { useShared, useText } from '../../lib/text';
 import type { Question } from '../../lib/types';
 import { type Answer, QuestionField } from '../../parts/questions';
 import { Problem, Steps } from '../../parts/steps';
+import { YearPicker } from '../../parts/year-picker';
 
 type Props = {
     profile: { name_bn: string | null; name_en: string | null; phone_visibility: string; year: number } | null;
@@ -51,17 +52,19 @@ export default function Profile({ profile, answers, questions, batchLocked, hasP
                     {num(form.data.year)}
                 </div>
             </div>
-            <label className="fd" htmlFor="year">
-                {t('batch.ssc')}: <strong style={{ fontSize: 24 }}>{num(form.data.year)}</strong>
-            </label>
+            <div style={{ marginTop: 22 }}>
+                <YearPicker label={t('batch.ssc')} year={form.data.year} disabled={batchLocked} onChange={(year) => form.setData('year', year)} />
+            </div>
             <input
                 id="year"
                 type="range"
                 className="line"
+                style={{ marginTop: 14 }}
                 min={1947}
                 max={lastYear}
                 disabled={batchLocked}
                 value={form.data.year}
+                aria-label={t('batch.ssc')}
                 aria-valuetext={num(form.data.year)}
                 aria-describedby="year-problem"
                 onChange={(event) => form.setData('year', Number(event.target.value))}

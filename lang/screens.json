@@ -179,18 +179,6 @@
         "bn": "ধাপ :n/:all",
         "en": "Step :n of :all"
     },
-    "wall.1947": {
-        "bn": "নিয়মিত ক্লাস শুরু",
-        "en": "Regular classes begin"
-    },
-    "wall.1991": {
-        "bn": "মেয়েদের কলেজ শাখা চালু",
-        "en": "The girls’ college section opens"
-    },
-    "wall.2027": {
-        "bn": "আশি বছর পূর্তি",
-        "en": "Eighty years"
-    },
     "wall.joined": {
         "bn": ":n জন যোগ দিয়েছেন",
         "en": ":n joined so far"
@@ -1934,5 +1922,381 @@
     "ph.all": {
         "bn": "সব ছবি দেখুন",
         "en": "See every photo"
+    },
+    "nav.blood": {
+        "bn": "রক্তদান",
+        "en": "Blood bank"
+    },
+    "nav.jobs": {
+        "bn": "চাকরির খবর",
+        "en": "Jobs"
+    },
+    "ct.public": {
+        "bn": "সবাই এটি পড়তে পারবে, সঙ্গে আপনার নাম ও ব্যাচ থাকবে।",
+        "en": "Anyone can read it, with your name and batch."
+    },
+    "place.district": {
+        "bn": "জেলা",
+        "en": "District"
+    },
+    "place.area": {
+        "bn": "এলাকা",
+        "en": "Area"
+    },
+    "bl.heading": {
+        "bn": "রক্ত লাগবে?",
+        "en": "Need blood?"
+    },
+    "bl.ask": {
+        "bn": "রক্তের অনুরোধ করুন",
+        "en": "Ask for blood"
+    },
+    "bl.be": {
+        "bn": "রক্তদাতা হন",
+        "en": "Become a donor"
+    },
+    "bl.you": {
+        "bn": "আপনি :group দাতা, :place",
+        "en": "You are a :group donor in :place"
+    },
+    "bl.off": {
+        "bn": "এখন অনুরোধ পাঠানো বন্ধ আছে",
+        "en": "You are not getting requests now"
+    },
+    "bl.rest": {
+        "bn": ":date পর্যন্ত আপনাকে খবর পাঠানো হবে না।",
+        "en": "You will not be asked until :date."
+    },
+    "bl.change": {
+        "bn": "তথ্য বদলান",
+        "en": "Change details"
+    },
+    "bl.now": {
+        "bn": "এখন যাঁদের রক্ত লাগবে",
+        "en": "Who needs blood now"
+    },
+    "bl.none": {
+        "bn": "এখন কোনো অনুরোধ নেই।",
+        "en": "There are no requests now."
+    },
+    "bl.forYou": {
+        "bn": "আপনার গ্রুপ",
+        "en": "Your group"
+    },
+    "bl.bags": {
+        "bn": ":n ব্যাগ",
+        "en": "Bags: :n"
+    },
+    "bl.by": {
+        "bn": ":when এর মধ্যে",
+        "en": "By :when"
+    },
+    "bl.agreed": {
+        "bn": ":n জন রাজি",
+        "en": "Agreed: :n"
+    },
+    "bl.enough": {
+        "bn": "প্রয়োজনমতো দাতা পাওয়া গেছে",
+        "en": "Enough donors have agreed"
+    },
+    "bl.can": {
+        "bn": "আমি দিতে পারব",
+        "en": "I can give"
+    },
+    "bl.cannot": {
+        "bn": "এবার পারছি না",
+        "en": "Not this time"
+    },
+    "bl.share": {
+        "bn": "রাজি হলে আপনার নম্বর অনুরোধকারীকে দেখানো হবে।",
+        "en": "If you agree, your number is shown to the person who asked."
+    },
+    "bl.call": {
+        "bn": "ফোন করুন",
+        "en": "Call"
+    },
+    "bl.gave": {
+        "bn": "রক্ত দিয়েছি",
+        "en": "I gave blood"
+    },
+    "bl.thanks": {
+        "bn": "আপনি রক্ত দিয়েছেন। ধন্যবাদ।",
+        "en": "You gave blood. Thank you."
+    },
+    "bl.withdraw": {
+        "bn": "আর পারছি না",
+        "en": "I can no longer give"
+    },
+    "bl.mine": {
+        "bn": "আপনার অনুরোধ",
+        "en": "Your requests"
+    },
+    "bl.told": {
+        "bn": ":n জন দাতাকে জানানো হয়েছে",
+        "en": "Donors told: :n"
+    },
+    "bl.noneYet": {
+        "bn": "এখনো কেউ রাজি হননি।",
+        "en": "Nobody has agreed yet."
+    },
+    "bl.closeDone": {
+        "bn": "রক্ত পাওয়া গেছে",
+        "en": "We have the blood"
+    },
+    "bl.closeOff": {
+        "bn": "আর লাগবে না",
+        "en": "No longer needed"
+    },
+    "bl.open": {
+        "bn": "চলছে",
+        "en": "Open"
+    },
+    "bl.fulfilled": {
+        "bn": "রক্ত পাওয়া গেছে",
+        "en": "Blood found"
+    },
+    "bl.cancelled": {
+        "bn": "বাতিল",
+        "en": "Cancelled"
+    },
+    "bl.expired": {
+        "bn": "সময় শেষ",
+        "en": "Time has passed"
+    },
+    "bl.group": {
+        "bn": "রক্তের গ্রুপ",
+        "en": "Blood group"
+    },
+    "bl.hospital": {
+        "bn": "হাসপাতাল",
+        "en": "Hospital"
+    },
+    "bl.hospitalDistrict": {
+        "bn": "হাসপাতাল কোন জেলায়",
+        "en": "Which district is the hospital in"
+    },
+    "bl.howMany": {
+        "bn": "কত ব্যাগ",
+        "en": "How many bags"
+    },
+    "bl.when": {
+        "bn": "কখন লাগবে",
+        "en": "When is it needed"
+    },
+    "bl.contact": {
+        "bn": "যোগাযোগের মোবাইল নম্বর",
+        "en": "Mobile number to call"
+    },
+    "bl.contactNote": {
+        "bn": "যিনি দিতে রাজি হবেন, কেবল তিনিই নম্বরটি দেখবেন।",
+        "en": "Only a person who agrees to give sees this number."
+    },
+    "bl.note": {
+        "bn": "আর কিছু জানানোর থাকলে",
+        "en": "Anything else to say"
+    },
+    "bl.send": {
+        "bn": "দাতাদের জানান",
+        "en": "Tell the donors"
+    },
+    "bl.emergency": {
+        "bn": "খুব জরুরি হলে হাসপাতালের ব্লাড ব্যাংকেও খোঁজ নিন।",
+        "en": "If it is very urgent, also ask the hospital's blood bank."
+    },
+    "bl.donorNote": {
+        "bn": "আপনার জেলায় এই গ্রুপের রক্ত লাগলে এসএমএস পাবেন। রাজি না হওয়া পর্যন্ত কেউ আপনার নাম বা নম্বর দেখবে না।",
+        "en": "You get an SMS when your group is needed in your district. Nobody sees your name or number until you agree."
+    },
+    "bl.last": {
+        "bn": "শেষ কবে রক্ত দিয়েছেন",
+        "en": "When you last gave blood"
+    },
+    "bl.available": {
+        "bn": "এখন অনুরোধ পেতে চাই",
+        "en": "Send me requests now"
+    },
+    "bl.stop": {
+        "bn": "দাতার তালিকা থেকে বাদ দিন",
+        "en": "Stop being a donor"
+    },
+    "jb.heading": {
+        "bn": "চাকরির খবর",
+        "en": "Jobs"
+    },
+    "jb.post": {
+        "bn": "খালি পদের খবর দিন",
+        "en": "Share an opening"
+    },
+    "jb.search": {
+        "bn": "পদ, প্রতিষ্ঠান বা কাজের কথা",
+        "en": "Role, company or words in the post"
+    },
+    "jb.field": {
+        "bn": "কাজের ধরন",
+        "en": "Field"
+    },
+    "jb.place": {
+        "bn": "জায়গা",
+        "en": "Place"
+    },
+    "jb.all": {
+        "bn": "সব খবর",
+        "en": "All jobs"
+    },
+    "jb.saved": {
+        "bn": "জমানো",
+        "en": "Saved"
+    },
+    "jb.mine": {
+        "bn": "আমার দেওয়া",
+        "en": "Mine"
+    },
+    "jb.reported": {
+        "bn": "অভিযোগ আসা",
+        "en": "Reported"
+    },
+    "jb.none": {
+        "bn": "এখন কোনো খবর নেই।",
+        "en": "No jobs here now."
+    },
+    "jb.until": {
+        "bn": "আবেদনের শেষ দিন :date",
+        "en": "Apply by :date"
+    },
+    "jb.by": {
+        "bn": "জানিয়েছেন :name, :year",
+        "en": "Shared by :name, :year"
+    },
+    "jb.new": {
+        "bn": "নতুন",
+        "en": "New"
+    },
+    "jb.apply": {
+        "bn": "যেভাবে আবেদন করবেন",
+        "en": "How to apply"
+    },
+    "jb.warning": {
+        "bn": "চাকরির জন্য কাউকে টাকা দেবেন না। কেউ টাকা চাইলে এখানে জানান।",
+        "en": "Never pay anyone for a job. If someone asks for money, report it here."
+    },
+    "jb.keep": {
+        "bn": "জমিয়ে রাখুন",
+        "en": "Save"
+    },
+    "jb.unkeep": {
+        "bn": "জমানো থেকে বাদ দিন",
+        "en": "Remove from saved"
+    },
+    "jb.report": {
+        "bn": "অভিযোগ জানান",
+        "en": "Report"
+    },
+    "jb.why": {
+        "bn": "সমস্যাটি কী?",
+        "en": "What is wrong?"
+    },
+    "jb.edit": {
+        "bn": "বদলান",
+        "en": "Change"
+    },
+    "jb.close": {
+        "bn": "খবরটি বন্ধ করুন",
+        "en": "Close this post"
+    },
+    "jb.closed": {
+        "bn": "এটি আর খোলা নেই",
+        "en": "This is no longer open"
+    },
+    "jb.removed": {
+        "bn": "একজন অ্যাডমিন এটি সরিয়েছেন",
+        "en": "An admin removed this"
+    },
+    "jb.remove": {
+        "bn": "সরিয়ে ফেলুন",
+        "en": "Remove the post"
+    },
+    "jb.fine": {
+        "bn": "ঠিক আছে, থাকুক",
+        "en": "It is fine, keep it"
+    },
+    "jb.title": {
+        "bn": "পদের নাম",
+        "en": "Role"
+    },
+    "jb.company": {
+        "bn": "প্রতিষ্ঠান",
+        "en": "Company"
+    },
+    "jb.type": {
+        "bn": "চাকরির ধরন",
+        "en": "Type of job"
+    },
+    "jb.about": {
+        "bn": "কাজ ও যোগ্যতা",
+        "en": "The work and who it suits"
+    },
+    "jb.deadline": {
+        "bn": "আবেদনের শেষ দিন",
+        "en": "Last day to apply"
+    },
+    "jb.applyNote": {
+        "bn": "ঠিকানা, ইমেইল, লিংক বা ফোন নম্বর। সদস্যরা এটি দেখবেন।",
+        "en": "An address, email, link or phone number. Members will see it."
+    },
+    "jb.send": {
+        "bn": "খবরটি দিন",
+        "en": "Post it"
+    },
+    "jt.full_time": {
+        "bn": "পূর্ণকালীন",
+        "en": "Full time"
+    },
+    "jt.part_time": {
+        "bn": "খণ্ডকালীন",
+        "en": "Part time"
+    },
+    "jt.internship": {
+        "bn": "ইন্টার্নশিপ",
+        "en": "Internship"
+    },
+    "jt.contract": {
+        "bn": "চুক্তিভিত্তিক",
+        "en": "Contract"
+    },
+    "jt.remote": {
+        "bn": "ঘরে বসে কাজ",
+        "en": "Remote"
+    },
+    "ja.heading": {
+        "bn": "নতুন খবর এলে জানতে চান?",
+        "en": "Want to know about new jobs?"
+    },
+    "ja.note": {
+        "bn": "মিলে গেলে মেনুতে নতুন খবরের সংখ্যা দেখাবে।",
+        "en": "The menu shows how many new jobs match."
+    },
+    "ja.on": {
+        "bn": "জানান",
+        "en": "Tell me"
+    },
+    "ja.off": {
+        "bn": "আর জানাতে হবে না",
+        "en": "Stop telling me"
+    },
+    "batch.pick": {
+        "bn": "তালিকা থেকে ব্যাচ বেছে নিন",
+        "en": "Pick your batch from the list"
+    },
+    "batch.range": {
+        "bn": ":from থেকে :to এর মধ্যে একটি বছর দিন।",
+        "en": "Choose a year from :from to :to."
+    },
+    "batch.yours": {
+        "bn": "আপনার এসএসসি ব্যাচ",
+        "en": "Your SSC batch"
+    },
+    "wall.first": {
+        "bn": "আপনিই প্রথম যোগ দিন",
+        "en": "Be the first to join"
     }
 }

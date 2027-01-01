@@ -41,9 +41,10 @@ class SouvenirController extends Controller
         ]);
     }
 
-    public function read(int $id): Response
+    public function read(Request $request, int $id, Modules $modules): Response
     {
         $post = Post::whereIn('type', ['souvenir', 'memorial'])->where('status', 'published')->with('user.profile', 'batch')->findOrFail($id);
+        abort_if($post->type === 'memorial' && ! $modules->allows('batches', $request->user()), 404);
         $near = fn (string $sign, string $order) => Post::shown('souvenir')->where('id', $sign, $id)->orderBy('id', $order)->first(['id', 'title']);
 
         return Inertia::render('souvenir/read', [
@@ -78,7 +79,8 @@ class SouvenirController extends Controller
     {
         $item = $kind === 'cover' ? Post::whereNotNull('cover_path')->findOrFail($id) : Photo::findOrFail($id);
         $user = $request->user();
-        $public = $item->status === 'published' && ($modules->allows('souvenir', $user) || $modules->allows('batches', $user));
+        $souvenir = $modules->allows('souvenir', $user) && ! ($item instanceof Post && $item->type === 'memorial');
+        $public = $item->status === 'published' && ($souvenir || $modules->allows('batches', $user));
         abort_unless($public || ($user && ($user->id === $item->user_id || $user->hasRole('super_admin'))), 404);
 
         $path = match ($kind) {

@@ -12,6 +12,8 @@ export function useOwnPages() {
         ['/me', 'nav.me', !!me],
         ['/tickets', 'nav.tickets', !!me && site.modules.includes('reunion')],
         ['/members', 'nav.members', me?.approved && site.modules.includes('members')],
+        ['/blood', 'nav.blood', me?.approved && site.modules.includes('blood')],
+        ['/jobs', 'nav.jobs', me?.approved && site.modules.includes('jobs')],
         ['/contribute', 'nav.contribute', me?.approved && site.modules.includes('souvenir')],
         ['/approvals', 'nav.approvals', has('batch_representative', 'super_admin')],
         ['/money', 'nav.money', has('treasurer')],
@@ -21,9 +23,7 @@ export function useOwnPages() {
         ['/cms', 'nav.cms', has('super_admin')],
     ];
 
-    return all
-        .filter(([, , shown]) => shown)
-        .map(([href, id]) => ({ href, id, count: { '/approvals': me?.waiting, '/review': me?.toReview }[href] ?? 0 }));
+    return all.filter(([, , shown]) => shown).map(([href, id]) => ({ href, id, count: me?.counts[href] ?? 0 }));
 }
 
 export function Root({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {

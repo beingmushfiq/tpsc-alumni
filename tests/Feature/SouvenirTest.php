@@ -78,6 +78,9 @@ class SouvenirTest extends TestCase
         $this->delete("/contribute/photo/{$photo->id}")->assertNotFound();
 
         $this->app['auth']->forgetGuards();
+        $this->get("/pictures/small/{$photo->id}")->assertOk();
+        $this->openTo('members');
+        $this->app['auth']->forgetGuards();
         $this->get("/pictures/small/{$photo->id}")->assertNotFound();
         $this->actingAs($this->member)->delete("/contribute/photo/{$photo->id}")->assertRedirect();
         $this->assertSame([], Storage::disk('local')->allFiles());
@@ -99,20 +102,27 @@ class SouvenirTest extends TestCase
         $post = $this->write();
         $post->update(['status' => 'published', 'published_at' => now()]);
         $this->app['auth']->forgetGuards();
+        $this->get("/souvenir/{$post->id}")->assertOk();
+
+        $this->openTo('members');
+        $this->app['auth']->forgetGuards();
         $this->get('/souvenir')->assertRedirect('/login');
         $this->get("/souvenir/{$post->id}")->assertRedirect('/login');
 
-        $site = app(SiteContent::class);
-        $modules = config('site_defaults.modules');
-        $modules['souvenir']['who'] = $modules['batches']['who'] = 'everyone';
-        $draft = $site->drafts()['modules'];
-        $site->saveDraft('modules', $modules, $draft['revision'], $this->admin->id);
-        $site->publish($this->admin->id);
-
+        $this->openTo('everyone');
         $this->app['auth']->forgetGuards();
         $this->get("/souvenir/{$post->id}")->assertOk();
         // Names of living members stay with approved members.
         $this->get('/batches/1998')->assertInertia(fn (AssertableInertia $page) => $page->component('batch', false)->where('people', null)->where('count', 1)->has('writings', 1));
+    }
+
+    private function openTo(string $who): void
+    {
+        $site = app(SiteContent::class);
+        $modules = $site->get('modules');
+        $modules['souvenir']['who'] = $modules['batches']['who'] = $who;
+        $site->saveDraft('modules', $modules, $site->drafts()['modules']['revision'], $this->admin->id);
+        $site->publish($this->admin->id);
     }
 
     public function test_sending_stops_after_the_last_day_but_corrections_do_not(): void

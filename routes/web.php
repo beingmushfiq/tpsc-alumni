@@ -4,9 +4,11 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ApprovalController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BatchController;
+use App\Http\Controllers\BloodController;
 use App\Http\Controllers\CmsController;
 use App\Http\Controllers\ContributionController;
 use App\Http\Controllers\GateController;
+use App\Http\Controllers\JobController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\MyDataController;
 use App\Http\Controllers\PageController;
@@ -69,6 +71,30 @@ Route::middleware('auth')->group(function () {
             Route::get('/tickets', [TicketController::class, 'index']);
             Route::post('/tickets/{id}/reissue', [TicketController::class, 'reissue'])->middleware('throttle:5,60');
         });
+    });
+
+    Route::middleware(['profile:approved', 'module:blood'])->prefix('blood')->group(function () {
+        Route::get('/', [BloodController::class, 'index']);
+        Route::get('/donor', [BloodController::class, 'donor']);
+        Route::post('/donor', [BloodController::class, 'saveDonor']);
+        Route::delete('/donor', [BloodController::class, 'stopDonor']);
+        Route::get('/request', [BloodController::class, 'create']);
+        Route::post('/request', [BloodController::class, 'store'])->middleware('throttle:5,1440');
+        Route::post('/requests/{id}/answer', [BloodController::class, 'answer'])->whereNumber('id')->middleware('throttle:30,60');
+        Route::post('/requests/{id}/close', [BloodController::class, 'close'])->whereNumber('id');
+    });
+
+    Route::middleware(['profile:approved', 'module:jobs'])->prefix('jobs')->group(function () {
+        Route::get('/', [JobController::class, 'index']);
+        Route::post('/', [JobController::class, 'save'])->middleware('throttle:20,1440');
+        Route::get('/new', [JobController::class, 'form']);
+        Route::post('/alert', [JobController::class, 'alert']);
+        Route::get('/{id}', [JobController::class, 'show'])->whereNumber('id');
+        Route::get('/{id}/edit', [JobController::class, 'form'])->whereNumber('id');
+        Route::post('/{id}/keep', [JobController::class, 'keep'])->whereNumber('id');
+        Route::post('/{id}/close', [JobController::class, 'close'])->whereNumber('id');
+        Route::post('/{id}/report', [JobController::class, 'report'])->whereNumber('id')->middleware('throttle:10,60');
+        Route::post('/{id}/review', [JobController::class, 'review'])->whereNumber('id')->middleware('role:super_admin');
     });
 
     Route::middleware(['profile:approved', 'module:souvenir'])->group(function () {

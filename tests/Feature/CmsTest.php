@@ -102,7 +102,7 @@ class CmsTest extends TestCase
         $page['sections'][1]['hidden'] = true;
         $this->save('page:home', $page)->assertOk();
         $this->publish();
-        $this->get('/')->assertInertia(fn (AssertableInertia $show) => $show->has('page.sections', 5));
+        $this->get('/')->assertInertia(fn (AssertableInertia $show) => $show->has('page.sections', 4));
     }
 
     public function test_pages_are_added_and_removed_but_fixed_ones_stay(): void
@@ -130,8 +130,8 @@ class CmsTest extends TestCase
     public static function badContent(): array
     {
         return [
-            'script link' => ['page:home', fn (array $page) => tap($page, fn (&$copy) => $copy['sections'][5]['fields']['href'] = 'javascript:alert(1)')],
-            'link to another host' => ['page:home', fn (array $page) => tap($page, fn (&$copy) => $copy['sections'][5]['fields']['href'] = '//evil.example')],
+            'script link' => ['page:home', fn (array $page) => tap($page, fn (&$copy) => $copy['sections'][] = ['id' => 'x', 'type' => 'closing', 'fields' => ['href' => 'javascript:alert(1)']])],
+            'link to another host' => ['page:home', fn (array $page) => tap($page, fn (&$copy) => $copy['sections'][] = ['id' => 'x', 'type' => 'closing', 'fields' => ['href' => '//evil.example']])],
             'unknown section' => ['page:home', fn (array $page) => tap($page, fn (&$copy) => $copy['sections'][0]['type'] = 'html')],
             'no Bangla title' => ['page:home', fn (array $page) => tap($page, fn (&$copy) => $copy['title']['bn'] = ' ')],
             'broken colour' => ['look', fn (array $look) => [...$look, 'main' => 'red;}']],

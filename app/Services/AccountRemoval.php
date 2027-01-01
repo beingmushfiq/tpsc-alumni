@@ -64,6 +64,11 @@ class AccountRemoval
             ContactRequest::where('from_user_id', $user->id)->orWhere('to_user_id', $user->id)->delete();
             Post::whereKey($posts->modelKeys())->delete();
             Photo::whereKey($pictures->modelKeys())->delete();
+            foreach (['donor_profiles', 'blood_requests', 'job_posts', 'saved_jobs', 'job_alerts', 'content_reports'] as $table) {
+                DB::table($table)->where('user_id', $user->id)->delete();
+            }
+
+            DB::table('blood_responses')->where('donor_id', $user->id)->delete();
             $user->notifications()->delete();
             DB::table('phone_codes')->where('phone', $phone)->delete();
             DB::table('sessions')->where('user_id', $user->id)->delete();

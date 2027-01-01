@@ -30,7 +30,8 @@ $count = ['kind' => 'choice', 'name' => ['bn' => 'বাকি দিন ও আ
 
 return [
     'sections' => [
-        'wall' => ['name' => ['bn' => 'বছরের দেয়াল', 'en' => 'Wall of years'], 'fields' => ['title' => $title, 'button' => $text('বোতামের লেখা, {বছর} বসবে', 'Button text, {year} is filled in'), 'image' => $image('ছবি', 'Photo')]],
+        'wall' => ['name' => ['bn' => 'বছরের দেয়াল', 'en' => 'Wall of years'], 'fields' => ['title' => $title, 'button' => $text('বোতামের লেখা, {বছর} বসবে', 'Button text, {year} is filled in'), 'image' => $image('ছবি', 'Photo'), 'items' => $list('বছরের কথা ও পুরোনো ছবি', 'Facts and old photos', ['title' => $text('বছর, যেমন ১৯৯০', 'Year, such as 1990'), 'text' => $text('স্কুলে কী হয়েছিল, শুধু ওই বছরে দেখা যাবে', 'What happened at school, shown on that year only'), 'image' => $image('পুরোনো ছবি, ওই বছর থেকে পরের ছবি পর্যন্ত', 'Old photo, from that year until the next photo')])]],
+        'strip' => ['name' => ['bn' => 'পুনর্মিলনীর ফিতা', 'en' => 'Reunion strip'], 'fields' => ['title' => $title, 'button' => $button, 'count' => $count]],
         'ledger' => ['name' => ['bn' => 'ব্যাচের খাতা', 'en' => 'Batch ledger'], 'fields' => ['title' => $title, 'text' => $body, 'button' => $button]],
         'months' => ['name' => ['bn' => 'বড় ধাপের তালিকা', 'en' => 'Large steps'], 'fields' => ['title' => $title, 'items' => $list('ধাপ', 'Steps', ['title' => $text('বড় লেখা', 'Large words'), 'text' => $body]), 'text' => $long('নিচের লেখা', 'Text below')]],
         'ticket' => ['name' => ['bn' => 'টিকিটের নিয়ম', 'en' => 'How the ticket works'], 'fields' => ['title' => $title, 'text' => $body]],
@@ -59,7 +60,7 @@ return [
     'fixed_pages' => ['home', 'reunion', 'about', 'committee', 'news', 'souvenir'],
 
     // Page addresses that belong to the platform itself.
-    'reserved' => ['admin', 'approvals', 'batches', 'build', 'cms', 'contact-requests', 'contribute', 'gallery', 'gate', 'images', 'join', 'locale', 'login', 'logout', 'me', 'members', 'money', 'photos', 'pictures', 'representatives', 'review', 'storage', 'tickets', 'up'],
+    'reserved' => ['admin', 'approvals', 'batches', 'blood', 'build', 'cms', 'contact-requests', 'contribute', 'gallery', 'gate', 'images', 'jobs', 'join', 'locale', 'login', 'logout', 'me', 'members', 'money', 'photos', 'pictures', 'representatives', 'review', 'storage', 'tickets', 'up'],
 
     // SMS texts. "source" is the text used until a super admin writes another one.
     'sms' => [
@@ -69,6 +70,8 @@ return [
         'approved' => ['name' => ['bn' => 'ব্যাচ অনুমোদন দিয়েছে', 'en' => 'The batch approved'], 'source' => 'Your batch has approved you. Welcome: :url', 'tokens' => ['name', 'url'], 'needs' => []],
         'refunded' => ['name' => ['bn' => 'টাকা ফেরত', 'en' => 'Money returned'], 'source' => 'Your reunion money, :amount taka, has been returned and the tickets are cancelled.', 'tokens' => ['name', 'amount'], 'needs' => []],
         'waiting' => ['name' => ['bn' => 'অনুমোদনের অপেক্ষায় সহপাঠী', 'en' => 'Classmates waiting for approval'], 'source' => ':count members are waiting for your approval: :url', 'tokens' => ['name', 'count', 'url'], 'needs' => ['url']],
+        'blood' => ['name' => ['bn' => 'রক্ত লাগবে, দাতাকে', 'en' => 'Blood needed, to a donor'], 'source' => ':group blood is needed at :hospital. If you can give, answer here: :url', 'tokens' => ['name', 'group', 'hospital', 'url'], 'needs' => ['group', 'url']],
+        'donor' => ['name' => ['bn' => 'দাতা রাজি, অনুরোধকারীকে', 'en' => 'A donor agreed, to the requester'], 'source' => ':donor can give blood. Call :phone', 'tokens' => ['name', 'donor', 'phone'], 'needs' => ['phone']],
     ],
 
     // How each filled-in value is written in the CMS.
@@ -76,6 +79,10 @@ return [
         'name' => ['bn' => '{নাম}', 'en' => '{name}'],
         'url' => ['bn' => '{লিংক}', 'en' => '{link}'],
         'code' => ['bn' => '{কোড}', 'en' => '{code}'],
+        'group' => ['bn' => '{গ্রুপ}', 'en' => '{group}'],
+        'hospital' => ['bn' => '{হাসপাতাল}', 'en' => '{hospital}'],
+        'donor' => ['bn' => '{দাতা}', 'en' => '{donor}'],
+        'phone' => ['bn' => '{নম্বর}', 'en' => '{phone}'],
         'count' => ['bn' => '{সংখ্যা}', 'en' => '{count}'],
         'reason' => ['bn' => '{কারণ}', 'en' => '{reason}'],
         'amount' => ['bn' => '{টাকা}', 'en' => '{amount}'],
@@ -88,8 +95,8 @@ return [
         'news' => ['name' => ['bn' => 'খবর ও নোটিশ', 'en' => 'News and notices'], 'about' => ['bn' => 'কমিটির ঘোষণা', 'en' => 'Announcements from the committee'], 'ready' => true, 'widest' => 'everyone'],
         'souvenir' => ['name' => ['bn' => 'স্মরণিকা ও গ্যালারি', 'en' => 'Souvenir and gallery'], 'about' => ['bn' => 'সদস্যদের লেখা আর ছবি', 'en' => 'Writing and photos from members'], 'ready' => true, 'widest' => 'everyone'],
         'batches' => ['name' => ['bn' => 'ব্যাচের পাতা', 'en' => 'Batch pages'], 'about' => ['bn' => 'প্রতি ব্যাচের লেখা, ছবি ও স্মরণ', 'en' => 'Writing, photos and remembrance for each batch'], 'ready' => true, 'widest' => 'everyone'],
-        'blood' => ['name' => ['bn' => 'রক্তদান', 'en' => 'Blood bank'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'members'],
-        'jobs' => ['name' => ['bn' => 'চাকরির খবর', 'en' => 'Jobs'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'members'],
+        'blood' => ['name' => ['bn' => 'রক্তদান', 'en' => 'Blood bank'], 'about' => ['bn' => 'রক্তের অনুরোধ ও দাতাদের খবর দেওয়া', 'en' => 'Blood requests and alerts to donors'], 'ready' => true, 'widest' => 'members'],
+        'jobs' => ['name' => ['bn' => 'চাকরির খবর', 'en' => 'Jobs'], 'about' => ['bn' => 'সদস্যদের জানা খালি পদের খবর', 'en' => 'Openings that members know of'], 'ready' => true, 'widest' => 'members'],
         'mentoring' => ['name' => ['bn' => 'পরামর্শ ও প্রশ্ন', 'en' => 'Mentoring and questions'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'members'],
         'clubs' => ['name' => ['bn' => 'ক্লাব', 'en' => 'Clubs'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'members'],
         'giving' => ['name' => ['bn' => 'অনুদান ও তহবিল', 'en' => 'Giving and funds'], 'about' => ['bn' => 'এখনো তৈরি হয়নি', 'en' => 'Not built yet'], 'ready' => false, 'widest' => 'everyone'],

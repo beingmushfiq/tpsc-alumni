@@ -85,7 +85,7 @@ class MyDataTest extends TestCase
         $this->travel(3)->days();
         $this->artisan('members:remind');
         $this->assertCount(5, $this->sent);
-        $this->actingAs($rep)->get('/me')->assertInertia(fn (AssertableInertia $page) => $page->component('me', false)->where('me.waiting', 3));
+        $this->actingAs($rep)->get('/me')->assertInertia(fn (AssertableInertia $page) => $page->component('me', false)->where('me.counts./approvals', 3));
     }
 
     public function test_the_reunion_page_knows_the_seats_left(): void

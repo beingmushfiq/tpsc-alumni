@@ -9,6 +9,7 @@ export type MenuItem = { slug: string; title: Words };
 export type Writing = { id: number; title: string; writer: string; year: number | null; start: string };
 export type Picture = { id: number; width: number; height: number; caption: string | null; taken: number | null; year: number | null };
 export type Page<T> = { total: number; prev: string | null; next: string | null; items: T[] };
+export type Places = Record<string, Words>;
 export type Live = {
     counts: Record<string, number>;
     open: boolean;
@@ -32,7 +33,7 @@ export type Shared = {
     site: SiteInfo & { look: Look; words: Record<string, Words>; menu: MenuItem[]; modules: string[] };
     lastYear: number;
     notice: string | null;
-    me: { name: string | null; approved: boolean; roles: string[]; waiting: number; toReview: number } | null;
+    me: { name: string | null; approved: boolean; roles: string[]; counts: Record<string, number> } | null;
     errors: Record<string, string>;
     [key: string]: unknown;
 };

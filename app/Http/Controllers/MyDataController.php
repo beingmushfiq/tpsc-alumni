@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BloodRequest;
+use App\Models\DonorProfile;
+use App\Models\JobPost;
 use App\Models\Photo;
 use App\Models\Post;
 use App\Models\Profile;
@@ -68,6 +71,9 @@ class MyDataController extends Controller
             'answers' => $answers,
             'writing' => Post::where('user_id', $user->id)->get(),
             'pictures' => Photo::where('user_id', $user->id)->get(),
+            'donor' => DonorProfile::find($user->id),
+            'bloodRequests' => BloodRequest::where('user_id', $user->id)->get(),
+            'jobs' => JobPost::where('user_id', $user->id)->get(),
             't' => ScreenText::say(...),
         ])->render(), 200, [
             'Content-Type' => 'text/html; charset=UTF-8',

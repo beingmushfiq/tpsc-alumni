@@ -71,5 +71,15 @@
     "The last day for sending has passed.": "পাঠানোর শেষ দিন পেরিয়ে গেছে।",
     "Please wait until the earlier ones are checked.": "আগেরগুলো যাচাই হওয়া পর্যন্ত অপেক্ষা করুন।",
     "The writer has just changed this. Please read it again.": "লেখক এইমাত্র এটি বদলেছেন। আবার পড়ে দেখুন।",
-    "Removed.": "মুছে ফেলা হয়েছে।"
+    "Removed.": "মুছে ফেলা হয়েছে।",
+    ":group blood is needed at :hospital. If you can give, answer here: :url": ":hospital এ :group রক্ত লাগবে। দিতে পারলে জানান: :url",
+    ":donor can give blood. Call :phone": ":donor রক্ত দিতে পারবেন। ফোন: :phone",
+    "Donors are being told now.": "দাতাদের এখনই খবর দেওয়া হচ্ছে।",
+    "Thank you. Please call the number shown.": "ধন্যবাদ। দেখানো নম্বরে ফোন করুন।",
+    "Enough donors have already agreed. Thank you.": "প্রয়োজনমতো দাতা রাজি হয়েছেন। ধন্যবাদ।",
+    "This request is closed.": "এই অনুরোধটি বন্ধ হয়েছে।",
+    "Close an earlier request first.": "আগে পুরোনো একটি অনুরোধ বন্ধ করুন।",
+    "Your job post is live.": "চাকরির খবরটি উঠেছে।",
+    "Thank you. An admin will look at it.": "ধন্যবাদ। একজন অ্যাডমিন দেখবেন।",
+    "Choose a time within the next 30 days.": "আগামী ৩০ দিনের মধ্যে একটি সময় বেছে নিন।"
 }

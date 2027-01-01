@@ -4,9 +4,8 @@ namespace App\Http\Middleware;
 
 use App\Http\Controllers\PageController;
 use App\Models\Batch;
-use App\Models\Photo;
-use App\Models\Post;
 use App\Models\User;
+use App\Services\MenuCounts;
 use App\Site\Modules;
 use App\Site\SiteContent;
 use Illuminate\Http\Request;
@@ -32,8 +31,7 @@ class HandleInertiaRequests extends Middleware
                 'name' => $user->profile?->displayName(),
                 'approved' => $user->isApproved(),
                 'roles' => $user->roles->pluck('role')->unique()->values(),
-                'waiting' => $user->waitingForApproval(),
-                'toReview' => $user->hasRole('super_admin') ? Post::where('status', 'submitted')->count() + Photo::where('status', 'submitted')->count() : 0,
+                'counts' => (object) app(MenuCounts::class)->for($user),
             ] : null,
         ];
     }

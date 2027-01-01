@@ -6,6 +6,7 @@ import type { Live, Section, Words } from '../lib/types';
 import { PhotoWall } from './photo-wall';
 import { Qr } from './qr';
 import { WritingList } from './writing-list';
+import { YearPicker, yearIn } from './year-picker';
 
 const FIRST = 1947;
 type Row = Record<string, Words | string>;
@@ -41,16 +42,28 @@ function Wall({ f, year, setYear, live }: Props) {
     const { lastYear, site } = useShared();
     const join = useJoinHref();
     const joined = live.counts[year] ?? 0;
-    const fact = { 1947: t('wall.1947'), 1991: t('wall.1991'), 2027: t('wall.2027') }[year];
+    const notes = rows(f).map((row) => ({ year: yearIn((row.title as Words).bn), fact: say(row.text as Words), image: row.image as string }));
+    const fact = notes.find((note) => note.year === year && note.fact)?.fact;
+    // An old photo stays from its year until the next one. The first photo covers everything before it.
+    const old = notes.filter((note) => note.image && note.year).sort((a, b) => a.year - b.year);
+    const current = (old.filter((note) => note.year <= year).pop() ?? old[0])?.image ?? '';
+    const [seen, setSeen] = useState<string[]>([]);
+
+    if (current && !seen.includes(current)) {
+        setSeen([...seen, current]);
+    }
+
+    const shift = { transform: `translateX(${-((year - FIRST) / (lastYear - FIRST)) * 10}%)` };
     const numerals = [...Array(10).keys()].map((digit) => num(digit));
     const button = say(words(f, 'button')).replace(/\{(বছর|year)\}/g, num(year));
 
     return (
         <section className="wall dark">
             <div className="win">
-                {line(f, 'image') && (
-                    <img src={line(f, 'image')} alt="" style={{ transform: `translateX(${-((year - FIRST) / (lastYear - FIRST)) * 10}%)` }} />
-                )}
+                {line(f, 'image') && <img src={line(f, 'image')} alt="" style={shift} />}
+                {seen.map((image) => (
+                    <img key={image} src={image} alt="" className="old" style={{ ...shift, opacity: image === current ? 1 : 0 }} />
+                ))}
                 <div className="mask x" aria-hidden="true">
                     {[...String(year)].map((digit, place) => (
                         <span className="col" key={place}>
@@ -66,18 +79,22 @@ function Wall({ f, year, setYear, live }: Props) {
             <div className="wall-in">
                 <div className="bar">
                     <h1>
-                        {say(words(f, 'title'))} <span>{fact ?? (joined > 0 ? t('wall.joined', { n: joined }) : '')}</span>
+                        {say(words(f, 'title'))} <span>{joined > 0 ? t('wall.joined', { n: joined }) : t('wall.first')}</span>
+                        <small key={year}>{fact}</small>
                     </h1>
                     {site.modules.includes('batches') && (
                         <Link href={`/batches/${year}`} className="more">
                             {t('bp.page')}
                         </Link>
                     )}
-                    {button && (
-                        <Link href={join} className="btn" onClick={() => keepStart({ year })}>
-                            {button}
-                        </Link>
-                    )}
+                    <div className="go">
+                        <YearPicker label={t('batch.yours')} year={year} onChange={setYear} />
+                        {button && (
+                            <Link href={join} className="btn" onClick={() => keepStart({ year })}>
+                                {button}
+                            </Link>
+                        )}
+                    </div>
                 </div>
                 <div className="rul">
                     <div className="tk" aria-hidden="true">
@@ -242,6 +259,26 @@ function Left({ live }: { live: Live }) {
                 </p>
             )}
         </div>
+    );
+}
+
+function Strip({ f, live }: Props) {
+    const { say, t, date } = useText();
+    const { me } = useShared();
+
+    return (
+        <section className="strip">
+            <h2 className="x">{say(words(f, 'title'))}</h2>
+            <p>{live.date ? date(live.date) : t('reunion.month')}</p>
+            {f.count !== 'hide' && <Left live={live} />}
+            {live.open ? (
+                <Link href={me ? '/reunion/register' : '/reunion'} className="btn dk">
+                    {say(words(f, 'button')) || t('reunion.register')}
+                </Link>
+            ) : (
+                <p>{t('reunion.closed')}</p>
+            )}
+        </section>
     );
 }
 
@@ -497,6 +534,7 @@ function Closing({ f }: Props) {
 
 const KINDS: Record<string, (props: Props) => ReactNode> = {
     wall: Wall,
+    strip: Strip,
     ledger: Ledger,
     months: Months,
     ticket: TicketRules,

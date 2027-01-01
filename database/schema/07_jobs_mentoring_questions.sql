@@ -16,6 +16,13 @@ CREATE TABLE saved_jobs (
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   FOREIGN KEY (job_post_id) REFERENCES job_posts(id) ON DELETE CASCADE
 );
+CREATE TABLE job_alerts (
+  user_id BIGINT UNSIGNED PRIMARY KEY,
+  field VARCHAR(100) NULL COMMENT 'Empty means every field', city VARCHAR(100) NULL COMMENT 'Empty means everywhere',
+  seen_at TIMESTAMP NOT NULL COMMENT 'Jobs posted after this are new to the member',
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
 CREATE TABLE mentor_offers (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   user_id BIGINT UNSIGNED NOT NULL,

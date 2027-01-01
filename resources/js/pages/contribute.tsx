@@ -20,6 +20,7 @@ type Post = Status & {
 type Props = {
     open: boolean;
     until: string | null;
+    public: boolean;
     year: number;
     mayName: boolean;
     writing: Post[];
@@ -328,7 +329,7 @@ function Remove({ href }: { href: string }) {
     );
 }
 
-export default function Contribute({ open, until, year, mayName, writing, photos }: Props) {
+export default function Contribute({ open, until, public: isPublic, year, mayName, writing, photos }: Props) {
     const { t, date } = useText();
     const [kind, setKind] = useState<Kind>('souvenir');
     const [editing, setEditing] = useState<Post | null>(null);
@@ -341,7 +342,7 @@ export default function Contribute({ open, until, year, mayName, writing, photos
         <Screen title={t('nav.contribute')}>
             <h1 className="x h">{t('nav.contribute')}</h1>
             <p style={{ fontSize: 21, marginTop: 14, maxWidth: '34em' }}>
-                {open ? t('ct.note') : t('ct.closed')} {open && until && t('ct.until', { date: date(until) })}
+                {open ? t('ct.note') : t('ct.closed')} {open && isPublic && t('ct.public')} {open && until && t('ct.until', { date: date(until) })}
             </p>
             <div className="halves">
                 <section ref={form} style={{ scrollMarginTop: 90 }}>

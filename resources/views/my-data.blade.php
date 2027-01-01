@@ -58,6 +58,17 @@ th { font-weight: 600; width: 40%; } img { width: 150px; }
 @foreach ($user->notifications as $item)<tr><th>{{ $item->data['text'] }}</th><td>{{ $item->data['answer'] ?? '' }}</td></tr>@endforeach
 </table>
 @endif
+@if ($donor)
+<h2>{{ $t('nav.blood') }}</h2>
+<p>{{ implode(', ', array_filter([$donor->blood_group, config("community.districts.{$donor->district}")[app()->getLocale()] ?? '', $donor->area, $donor->last_donated_on ? $t('bl.last').': '.$digits($donor->last_donated_on->format('d/m/Y')) : null])) }}</p>
+@endif
+@foreach ($bloodRequests as $item)
+<p>{{ $day($item->created_at) }}: {{ $item->blood_group }}, {{ $item->hospital }}, {{ $item->contact_phone }}. {{ $item->note }}</p>
+@endforeach
+@foreach ($jobs as $job)
+<h2>{{ $job->title }}, {{ $job->company }}</h2>
+<p>{!! nl2br(e($job->description."\n".$job->how_to_apply)) !!}</p>
+@endforeach
 @foreach ($writing as $post)
 <h2>{{ $post->title }}</h2>
 <p>{!! nl2br(e($post->body)) !!}</p>

@@ -463,6 +463,127 @@ textarea.in {
     display: inline-block;
     color: var(--gold);
 }
+.bar h1 small {
+    display: block;
+    font-size: 21px;
+    animation: rise 500ms var(--ease);
+}
+.win .old {
+    transition:
+        opacity 700ms var(--ease),
+        transform 900ms var(--ease);
+}
+@starting-style {
+    .win .old {
+        opacity: 0 !important;
+    }
+}
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+.strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 40px;
+    padding: 26px max(40px, calc((100cqw - 1280px) / 2));
+    background: var(--gold);
+    color: #16110e;
+}
+.strip h2 {
+    font-size: 40px;
+}
+.strip > p {
+    font-size: 24px;
+    font-weight: 600;
+}
+.strip .left {
+    margin: 0;
+    align-items: center;
+}
+.strip .left .x {
+    display: inline;
+    color: inherit;
+    font-size: 56px;
+    vertical-align: -6px;
+}
+.strip .btn {
+    margin-left: auto;
+}
+.bar .more {
+    margin: 0;
+}
+.bar .go {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    margin-left: auto;
+}
+.go .btn {
+    min-height: 68px;
+}
+.yp {
+    position: relative;
+}
+.yp label {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+.yp > div {
+    display: flex;
+    width: 236px;
+    height: 68px;
+    border: 2px solid currentColor;
+}
+.yp > div:has(input:disabled) {
+    opacity: 0.55;
+}
+.yp input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    padding: 4px 0 0 16px;
+    background: transparent;
+    font-size: 44px;
+    letter-spacing: 0.02em;
+}
+.yp-list {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 62px;
+    border-left: 2px solid currentColor;
+}
+.yp-list:focus-within {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+.yp-list select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+.yp-list option {
+    color: #16110e;
+    background: #fff;
+}
+.yp-wrong {
+    position: absolute;
+    top: 100%;
+    white-space: nowrap;
+    margin-top: 6px;
+    font-weight: 600;
+}
+.dark .yp-wrong {
+    color: var(--gold);
+}
 .rul {
     position: relative;
     height: 84px;
@@ -880,19 +1001,38 @@ input[type='range'].line::-moz-range-track {
         font-size: 20px;
     }
     .wall {
-        --h: 62cqw;
-        --w: 47cqw;
-        --fs: 78cqw;
+        --h: 51cqw;
+        --w: 44cqw;
+        --fs: 64cqw;
     }
     .win {
         height: calc(var(--h) * 2);
     }
+    .strip {
+        padding: 24px 20px;
+    }
+    .strip .btn {
+        flex: 1 0 100%;
+        margin: 0;
+    }
     .wall-in {
-        padding: 24px 20px 0;
+        padding: 18px 20px 0;
     }
     .bar {
         flex-direction: column;
         align-items: stretch;
+    }
+    .bar .go {
+        flex-direction: column;
+        align-items: stretch;
+        margin: 0;
+    }
+    .yp > div {
+        width: 100%;
+    }
+    .yp-wrong {
+        position: static;
+        white-space: normal;
     }
     .tk i:nth-child(20n + 14) b {
         display: none;
@@ -1332,6 +1472,48 @@ input[type='range'].line::-moz-range-track {
     }
     .part {
         margin-top: 64px;
+    }
+}
+
+/* Blood bank and jobs */
+.narrow {
+    max-width: 680px;
+}
+.need {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 4px 40px;
+    border-top: 2px solid var(--ink);
+    padding: 22px 0 38px;
+}
+.need > .x {
+    font-size: 110px;
+    line-height: 1;
+    color: var(--main);
+}
+.bg {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+.bg button {
+    height: 84px;
+    border: 2px solid var(--ink);
+    background: #fff;
+    font-size: 38px;
+}
+.bg button[aria-pressed='true'] {
+    background: var(--main);
+    border-color: var(--main);
+    color: var(--on-main);
+}
+@media (max-width: 760px) {
+    .need {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .need > .x {
+        font-size: 84px;
     }
 }
 

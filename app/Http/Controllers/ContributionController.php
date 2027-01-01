@@ -8,6 +8,7 @@ use App\Models\Photo;
 use App\Models\Post;
 use App\Models\Setting;
 use App\Services\Pictures;
+use App\Site\Modules;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -42,6 +43,7 @@ class ContributionController extends Controller
         return Inertia::render('contribute', [
             'open' => self::isOpen(),
             'until' => self::until(),
+            'public' => app(Modules::class)->allows('souvenir', null),
             'year' => $user->profile->batch->year,
             'mayName' => $user->hasRole('super_admin'),
             'writing' => Post::where('user_id', $user->id)->whereIn('type', ['souvenir', 'memorial'])->with('batch')->latest('id')->get()
